@@ -39,7 +39,7 @@ const cinzel = localFont({
     { path: "../../public/fonts/Cinzel-700.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-cinzel",
-  display: "optional",
+  display: "swap",
 });
 
 export const viewport: Viewport = {

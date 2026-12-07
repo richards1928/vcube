@@ -60,7 +60,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
           if (lenisRef.current) {
             lenisRef.current.scrollTo(targetEl as HTMLElement, {
               offset: -80,
-              duration: 1.15,
+              duration: 0.7,
               easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             });
           } else {
@@ -94,8 +94,8 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       if (isCancelled) return;
 
       const lenis = new LenisClass({
-        lerp: 0.09,
-        wheelMultiplier: 0.95,
+        lerp: 0.14,
+        wheelMultiplier: 1.0,
         touchMultiplier: 1,
         syncTouch: false,
         autoRaf: false,
@@ -109,6 +109,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
         ScrollTrigger.update();
       };
       lenis.on("scroll", handleScroll);
+      ScrollTrigger.refresh();
 
       tickerUpdate = (time: number) => {
         lenis.raf(time * 1000);
@@ -122,7 +123,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
             lenis.scrollTo(initialEl as HTMLElement, {
               offset: -80,
               immediate: false,
-              duration: 1.2,
+              duration: 0.7,
             });
           }
         }, 350);

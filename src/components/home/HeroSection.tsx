@@ -46,36 +46,35 @@ export function HeroSection() {
         return;
       }
 
-      // Master entrance timeline: fast initial response without delaying content
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      // Master entrance timeline: snappy initial response without delaying content
+      const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
 
-      // 1. Cinematic Background Image Reveal
+      // 1. Cinematic Background Image Parallax
       if (bgImageContainerRef.current) {
-        // Gentle background parallax on desktop; bypass on mobile touch to preserve native 120Hz momentum
         if (!isMobile) {
           gsap.to(bgImageContainerRef.current, {
-            yPercent: 10,
+            yPercent: 8,
             ease: "none",
             force3D: true,
             scrollTrigger: {
               trigger: section,
               start: "top top",
               end: "bottom top",
-              scrub: 0.6,
+              scrub: 0.4,
             },
           });
         }
       }
 
-      // 2. Eyebrow animation (using GPU transform scaleX to eliminate layout shift on sibling text)
+      // 2. Eyebrow animation
       if (eyebrowRef.current) {
         const line = eyebrowRef.current.querySelector(".eyebrow-line");
         const text = eyebrowRef.current.querySelector(".eyebrow-text");
         if (line) {
-          tl.fromTo(line, { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.6 }, 0.05);
+          tl.fromTo(line, { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.35 }, 0);
         }
         if (text) {
-          tl.fromTo(text, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.6 }, 0.1);
+          tl.fromTo(text, { opacity: 0.2, x: -6 }, { opacity: 1, x: 0, duration: 0.35 }, 0.02);
         }
       }
 
@@ -84,9 +83,9 @@ export function HeroSection() {
         const lines = headlineRef.current.querySelectorAll(".headline-line");
         tl.fromTo(
           lines,
-          { yPercent: isMobile ? 50 : 105, opacity: isMobile ? 0.3 : 0 },
-          { yPercent: 0, opacity: 1, duration: isMobile ? 0.6 : 0.85, stagger: 0.08, ease: "power3.out" },
-          isMobile ? 0.05 : 0.15
+          { y: 14, opacity: 0.2 },
+          { y: 0, opacity: 1, duration: 0.45, stagger: 0.04, ease: "power2.out" },
+          0.04
         );
       }
 
@@ -94,9 +93,9 @@ export function HeroSection() {
       if (textRef.current) {
         tl.fromTo(
           textRef.current,
-          { y: 16, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.7 },
-          isMobile ? 0.25 : 0.4
+          { y: 10, opacity: 0.3 },
+          { y: 0, opacity: 1, duration: 0.4 },
+          0.1
         );
       }
 
@@ -105,9 +104,9 @@ export function HeroSection() {
         const btns = buttonsRef.current.children;
         tl.fromTo(
           btns,
-          { y: 14, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.6, stagger: 0.08 },
-          isMobile ? 0.35 : 0.5
+          { y: 10, opacity: 0.3 },
+          { y: 0, opacity: 1, duration: 0.35, stagger: 0.04 },
+          0.15
         );
       }
 
@@ -115,9 +114,9 @@ export function HeroSection() {
       if (scrollIndicatorRef.current && !isMobile) {
         tl.fromTo(
           scrollIndicatorRef.current,
-          { opacity: 0, y: -10 },
-          { opacity: 1, y: 0, duration: 0.7 },
-          0.7
+          { opacity: 0, y: -6 },
+          { opacity: 1, y: 0, duration: 0.4 },
+          0.3
         );
       }
     }, section);
@@ -141,7 +140,7 @@ export function HeroSection() {
         <div
           ref={bgImageContainerRef}
           style={{ width: "100%", height: "100%" }}
-          className="hero-bg-scale relative w-full h-full origin-center transform-gpu"
+          className="relative w-full h-full origin-center transform-gpu"
         >
           <Image
             src="/images/hero-indian-morning.webp"
@@ -149,7 +148,7 @@ export function HeroSection() {
             fill
             priority
             sizes="100vw"
-            quality={85}
+            quality={82}
             className="object-cover object-[75%_center] sm:object-center"
           />
 

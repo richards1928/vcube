@@ -38,7 +38,7 @@ export function ServicesPreviewSection() {
     {
       data: branding,
       href: "/services/branding",
-      image: "/images/service-branding.webp",
+      image: "/images/branding/branding-01-honeywell-acrylic-3d-signage.webp",
       number: "03",
       tagline: "ENVIRONMENTAL & FACADE SIGNAGE",
       description:
@@ -61,63 +61,55 @@ export function ServicesPreviewSection() {
         return;
       }
 
+      // Unified Section Entrance Timeline
+      const masterTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top 85%",
+          toggleActions: "play none none none",
+          fastScrollEnd: true,
+        },
+        defaults: { ease: "power2.out" },
+      });
+
       // 1. Header Reveal
       if (headerRef.current) {
         const eyebrow = headerRef.current.querySelector(".services-eyebrow");
         const title = headerRef.current.querySelector(".services-title");
         const desc = headerRef.current.querySelector(".services-desc");
 
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: headerRef.current,
-            start: "top 85%",
-            toggleActions: "play none none none",
-          },
-          defaults: { ease: "power3.out" },
-        });
-
-        if (eyebrow) tl.fromTo(eyebrow, { opacity: 0, x: -15 }, { opacity: 1, x: 0, duration: 0.7 });
-        if (title) tl.fromTo(title, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.85 }, "-=0.4");
-        if (desc) tl.fromTo(desc, { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.75 }, "-=0.5");
+        if (eyebrow) masterTl.fromTo(eyebrow, { opacity: 0.2, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 0);
+        if (title) masterTl.fromTo(title, { opacity: 0.2, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 0.02);
+        if (desc) masterTl.fromTo(desc, { opacity: 0.2, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 0.05);
       }
 
-      // 2. Sequential Service Cards Reveal
+      // 2. Responsive Service Cards Reveal
       if (cardsContainerRef.current) {
         const cards = cardsContainerRef.current.children;
         const cardImages = cardsContainerRef.current.querySelectorAll(".service-card-img");
 
-        gsap.fromTo(
+        masterTl.fromTo(
           cards,
-          { opacity: 0, y: 35 },
+          { opacity: 0.2, y: 16 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.9,
-            stagger: 0.16,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: cardsContainerRef.current,
-              start: "top 82%",
-              toggleActions: "play none none none",
-            },
-          }
+            duration: 0.42,
+            stagger: 0.04,
+          },
+          0.08
         );
 
         if (cardImages.length) {
-          gsap.fromTo(
+          masterTl.fromTo(
             cardImages,
-            { scale: 1.08 },
+            { scale: 1.03 },
             {
               scale: 1.0,
-              duration: 1.3,
-              stagger: 0.16,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: cardsContainerRef.current,
-                start: "top 82%",
-                toggleActions: "play none none none",
-              },
-            }
+              duration: 0.45,
+              stagger: 0.04,
+            },
+            0.08
           );
         }
       }

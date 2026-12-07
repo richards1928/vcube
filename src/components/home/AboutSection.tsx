@@ -30,7 +30,16 @@ export function AboutSection() {
         return;
       }
 
-      // 1. Narrative Content Reveal
+      const masterTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top 85%",
+          toggleActions: "play none none none",
+          fastScrollEnd: true,
+        },
+        defaults: { ease: "power2.out" },
+      });
+
       if (narrativeRef.current) {
         const eyebrow = narrativeRef.current.querySelector(".about-eyebrow");
         const heading = narrativeRef.current.querySelector(".about-heading");
@@ -38,69 +47,47 @@ export function AboutSection() {
         const pillars = narrativeRef.current.querySelectorAll(".about-pillar");
         const cta = narrativeRef.current.querySelector(".about-cta");
 
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: narrativeRef.current,
-            start: "top 82%",
-            toggleActions: "play none none none",
-          },
-          defaults: { ease: "power3.out" },
-        });
-
-        if (eyebrow) {
-          tl.fromTo(eyebrow, { opacity: 0, x: -15 }, { opacity: 1, x: 0, duration: 0.7 });
-        }
-        if (heading) {
-          tl.fromTo(heading, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.85 }, "-=0.4");
-        }
+        if (eyebrow) masterTl.fromTo(eyebrow, { opacity: 0.2, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 0);
+        if (heading) masterTl.fromTo(heading, { opacity: 0.2, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 0.02);
         if (paragraphs.length) {
-          tl.fromTo(
+          masterTl.fromTo(
             paragraphs,
-            { opacity: 0, y: 20 },
-            { opacity: 1, y: 0, duration: 0.75, stagger: 0.12 },
-            "-=0.5"
+            { opacity: 0.2, y: 12 },
+            { opacity: 1, y: 0, duration: 0.38, stagger: 0.04 },
+            0.06
           );
         }
         if (pillars.length) {
-          tl.fromTo(
+          masterTl.fromTo(
             pillars,
-            { opacity: 0, y: 15 },
-            { opacity: 1, y: 0, duration: 0.6, stagger: 0.08 },
-            "-=0.4"
+            { opacity: 0.2, y: 10 },
+            { opacity: 1, y: 0, duration: 0.35, stagger: 0.03 },
+            0.12
           );
         }
         if (cta) {
-          tl.fromTo(cta, { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.6 }, "-=0.3");
+          masterTl.fromTo(cta, { opacity: 0.2, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 0.18);
         }
       }
 
       // 2. Architectural Image Reveal & Champagne Frame
       if (imageMaskRef.current) {
-        const maskTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: imageMaskRef.current,
-            start: "top 80%",
-            toggleActions: "play none none none",
-          },
-          defaults: { ease: "power3.out" },
-        });
-
-        maskTl.fromTo(
+        masterTl.fromTo(
           imageMaskRef.current,
-          { opacity: 0.3 },
+          { opacity: 0.4 },
           {
             opacity: 1,
-            duration: 1.0,
-            ease: "power3.out",
-          }
+            duration: 0.45,
+          },
+          0.06
         );
 
         if (imageFrameRef.current) {
-          maskTl.fromTo(
+          masterTl.fromTo(
             imageFrameRef.current,
-            { opacity: 0, x: 15, y: -15 },
-            { opacity: 1, x: 0, y: 0, duration: 0.9, ease: "power3.out" },
-            0.2
+            { opacity: 0.3, x: 8, y: -8 },
+            { opacity: 1, x: 0, y: 0, duration: 0.42 },
+            0.1
           );
         }
       }

@@ -63,20 +63,6 @@ body {
   aspect-ratio: 4 / 3;
 }
 
-@keyframes heroScale {
-  0% {
-    transform: scale(1.05);
-  }
-  100% {
-    transform: scale(1.01);
-  }
-}
-
-.hero-bg-scale {
-  animation: heroScale 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  will-change: transform;
-  transform-origin: center center;
-}
 
 .font-serif {
   font-family: var(--font-cinzel), Georgia, serif;
@@ -162,4 +148,128 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #C6A36A;
+}
+
+/* Infinite Horizontal Marquee — Glass Films Gallery */
+@keyframes glass-films-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.glass-marquee-track {
+  animation: glass-films-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.glass-marquee-viewport:hover .glass-marquee-track,
+.glass-marquee-viewport:focus-within .glass-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-marquee-track {
+    animation: none;
+    will-change: auto;
+  }
+
+  .glass-marquee-viewport {
+    overflow-x: auto;
+  }
+}
+
+/* Infinite Horizontal Marquee — Wallpapers Gallery (Independent) */
+@keyframes wallpapers-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.wallpapers-marquee-track {
+  animation: wallpapers-marquee 44s linear infinite;
+  will-change: transform;
+}
+
+.wallpapers-marquee-viewport:hover .wallpapers-marquee-track,
+.wallpapers-marquee-viewport:focus-within .wallpapers-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wallpapers-marquee-track {
+    animation: none;
+    will-change: auto;
+  }
+
+  .wallpapers-marquee-viewport {
+    overflow-x: auto;
+  }
+}
+
+/* Infinite Horizontal Marquee — External Signages Gallery (Independent) */
+@keyframes external-signages-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.external-signages-marquee-track {
+  animation: external-signages-marquee 58s linear infinite;
+  will-change: transform;
+}
+
+.external-signages-marquee-viewport:hover .external-signages-marquee-track,
+.external-signages-marquee-viewport:focus-within .external-signages-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .external-signages-marquee-track {
+    animation: none;
+    will-change: auto;
+  }
+
+  .external-signages-marquee-viewport {
+    overflow-x: auto;
+  }
+}
+
+/* Infinite Horizontal Marquee — Internal Signages Gallery (Independent) */
+@keyframes internal-signages-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.internal-signages-marquee-track {
+  animation: internal-signages-marquee 58s linear infinite;
+  will-change: transform;
+}
+
+.internal-signages-marquee-viewport:hover .internal-signages-marquee-track,
+.internal-signages-marquee-viewport:has(:focus-visible) .internal-signages-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .internal-signages-marquee-track {
+    animation: none;
+    will-change: auto;
+  }
+
+  .internal-signages-marquee-viewport {
+    overflow-x: auto;
+  }
 }

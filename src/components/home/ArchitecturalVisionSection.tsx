@@ -46,20 +46,20 @@ export function ArchitecturalVisionSection({
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl space-y-4 mb-16 sm:mb-24">
-          <ScrollReveal direction="up" distance={20} duration={0.6}>
+          <ScrollReveal direction="up" distance={12} duration={0.4}>
             <div className="inline-flex items-center gap-2 rounded-full border border-[#C6A36A]/30 bg-[#171A1D] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#C6A36A]">
               <span>04 // INTEGRATED ARCHITECTURAL DELIVERY</span>
             </div>
           </ScrollReveal>
 
-          <ScrollReveal direction="up" distance={30} duration={0.8} delay={0.1}>
+          <ScrollReveal direction="up" distance={14} duration={0.45} delay={0.03}>
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light tracking-tight text-[#F3F0E8] font-heading leading-[1.1]">
               BUILT WITH VISION. <br />
               <span className="text-[#C6A36A] font-normal">EXECUTED WITH PRECISION.</span>
             </h2>
           </ScrollReveal>
 
-          <ScrollReveal direction="up" distance={25} duration={0.8} delay={0.2}>
+          <ScrollReveal direction="up" distance={12} duration={0.42} delay={0.06}>
             <p className="text-base sm:text-xl text-[#A0A4A8] font-light leading-relaxed max-w-2xl">
               From planning and structural execution to interiors and architectural branding, Vcube brings different aspects of building development together into one seamless standard.
             </p>
@@ -69,7 +69,7 @@ export function ArchitecturalVisionSection({
         {/* Editorial Asymmetric Dual-Image Composition */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-20">
           {/* Main Primary Building Photography (7 Columns) */}
-          <ScrollReveal direction="up" distance={35} scale={0.98} duration={0.9} className="lg:col-span-7">
+          <ScrollReveal direction="up" distance={16} scale={0.99} duration={0.48} className="lg:col-span-7">
             <div className="group relative w-full h-[380px] sm:h-[480px] lg:h-[580px] rounded-2xl overflow-hidden border border-white/10 bg-[#171A1D] shadow-2xl">
               <Image
                 src={mainImage}
@@ -101,7 +101,7 @@ export function ArchitecturalVisionSection({
           {/* Secondary Close-Up Detail & Editorial Narrative (5 Columns) */}
           <div className="lg:col-span-5 space-y-6">
             {/* Secondary Detail Image Card */}
-            <ScrollReveal direction="up" distance={30} scale={0.98} duration={0.85} delay={0.15}>
+            <ScrollReveal direction="up" distance={14} scale={0.99} duration={0.45} delay={0.04}>
               <div className="group relative w-full h-[240px] sm:h-[280px] rounded-2xl overflow-hidden border border-[#C6A36A]/20 bg-[#171A1D] shadow-xl">
                 <Image
                   src={detailImage}
@@ -123,7 +123,7 @@ export function ArchitecturalVisionSection({
             </ScrollReveal>
 
             {/* Narrative Box */}
-            <ScrollReveal direction="up" distance={25} duration={0.8} delay={0.25}>
+            <ScrollReveal direction="up" distance={14} duration={0.45} delay={0.06}>
               <div className="rounded-2xl border border-white/10 bg-[#171A1D]/80 p-6 sm:p-7 backdrop-blur-md space-y-4">
                 <div className="flex items-center gap-3 text-[#C6A36A]">
                   <Compass className="h-5 w-5" />
@@ -155,7 +155,7 @@ export function ArchitecturalVisionSection({
 
         {/* 3 Unified Pillar Grid */}
         <div className="border-t border-[#C6A36A]/20 pt-16">
-          <ScrollReveal direction="up" distance={30} stagger={0.12} duration={0.8} className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <ScrollReveal direction="up" distance={14} stagger={0.05} duration={0.45} className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {pillars.map((pillar) => {
               const Icon = pillar.icon;
               return (

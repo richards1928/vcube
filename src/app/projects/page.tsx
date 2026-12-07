@@ -1,7 +1,9 @@
 import React from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
+import Image from "next/image";
 import { ProjectsSection } from "@/components/home/ProjectsSection";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, ArrowUpRight } from "lucide-react";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
@@ -46,6 +48,103 @@ export default function ProjectsPage() {
         {/* Full Portfolio with Working Filters */}
         <div className="border-t border-[#C6A36A]/20 pt-6">
           <ProjectsSection theme="dark" showHeading={false} embedded />
+        </div>
+
+        {/* Verified Physical Environmental Branding Installations */}
+        <div className="border-t border-[#C6A36A]/20 pt-16 mt-16">
+          <ScrollReveal direction="up" distance={16} duration={0.45} className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#C6A36A]/30 bg-[#171A1D] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#C6A36A]">
+                <span>VERIFIED PHYSICAL IMPLEMENTATION</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-light text-[#F3F0E8] font-heading">
+                Authentic Environmental Branding Works
+              </h2>
+              <p className="text-xs sm:text-sm text-[#A0A4A8] max-w-2xl leading-relaxed">
+                Selected on-site installations across custom architectural murals, tensile canopies, 3D dimensional signs, and commercial graphics executed by Vcube.
+              </p>
+            </div>
+            <Link
+              href="/services/branding"
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#C6A36A] hover:text-[#DFC293] transition-colors shrink-0"
+            >
+              <span>Explore Complete 15-Work Gallery</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                title: "Architectural Office Wall Mural",
+                category: "Custom Wall Graphics",
+                src: "/images/branding/branding-12-plymouth-dumbo-office-wall-mural.webp",
+                aspect: "aspect-[4/3]",
+                desc: "Handcrafted urban line-art illustration integrated with timber ceiling pergolas.",
+              },
+              {
+                title: "Tensile Membrane Parking Canopy",
+                category: "Exterior Structures",
+                src: "/images/branding/branding-05-tensile-membrane-parking-canopy.webp",
+                aspect: "aspect-[4/3]",
+                desc: "High-tensile waterproof architectural membrane roofing over multi-bay parking.",
+              },
+              {
+                title: "Precision 3D Acrylic Lettering",
+                category: "Dimensional Signage",
+                src: "/images/branding/branding-01-honeywell-acrylic-3d-signage.webp",
+                aspect: "aspect-[3/4]",
+                desc: "Laser-cut dual-color acrylic corporate dimensional emblem and entrance plaque.",
+              },
+              {
+                title: "Financial ATM Kiosk Wall Wrap",
+                category: "Commercial Graphics",
+                src: "/images/branding/branding-09-bank-of-baroda-atm-wall-wrap.webp",
+                aspect: "aspect-[4/3]",
+                desc: "Interior architectural vinyl wrap with hexagonal geometric brand motifs.",
+              },
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                className="group relative rounded-2xl border border-white/10 bg-[#16191D] overflow-hidden transition-all duration-300 hover:border-[#C6A36A]/50 flex flex-col justify-between"
+              >
+                <div>
+                  <div className={`relative w-full ${item.aspect} overflow-hidden bg-[#0A0C0E]`}>
+                    <Image
+                      src={item.src}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      loading="lazy"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#16191D] via-transparent to-transparent opacity-80" />
+                  </div>
+                  <div className="p-5 space-y-2">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#C6A36A] block">
+                      {item.category}
+                    </span>
+                    <h3 className="font-serif text-base font-normal text-[#F3F0E8] group-hover:text-[#C6A36A] transition-colors leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-[11px] text-[#A0A4A8] leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+                <div className="p-5 pt-0 border-t border-white/5 mt-4 pt-3 flex items-center justify-between text-[10px] font-mono text-[#A0A4A8]">
+                  <span>On-Site Execution</span>
+                  <Link
+                    href="/services/branding"
+                    className="text-[#C6A36A] hover:underline inline-flex items-center gap-1"
+                  >
+                    <span>Details</span>
+                    <ArrowUpRight className="h-3 w-3" />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Bottom Banner */}

@@ -52,40 +52,40 @@ export function WhyChooseSection() {
         return;
       }
 
+      const masterTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top 85%",
+          toggleActions: "play none none none",
+          fastScrollEnd: true,
+        },
+        defaults: { ease: "power2.out" },
+      });
+
       if (headerRef.current) {
-        gsap.fromTo(
+        masterTl.fromTo(
           headerRef.current,
-          { opacity: 0, y: 30 },
+          { opacity: 0.2, y: 14 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.85,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: headerRef.current,
-              start: "top 85%",
-              toggleActions: "play none none none",
-            },
-          }
+            duration: 0.4,
+          },
+          0
         );
       }
 
       if (cardsRef.current) {
-        gsap.fromTo(
+        masterTl.fromTo(
           cardsRef.current.children,
-          { opacity: 0, y: 30 },
+          { opacity: 0.2, y: 14 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.8,
-            stagger: 0.12,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: cardsRef.current,
-              start: "top 82%",
-              toggleActions: "play none none none",
-            },
-          }
+            duration: 0.42,
+            stagger: 0.04,
+          },
+          0.08
         );
       }
     }, section);

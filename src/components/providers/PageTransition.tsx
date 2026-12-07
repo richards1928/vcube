@@ -36,11 +36,11 @@ export function PageTransition({ children }: PageTransitionProps) {
       gsap.fromTo(
         el,
         {
-          opacity: 0.4,
+          opacity: 0.6,
         },
         {
           opacity: 1,
-          duration: 0.35,
+          duration: 0.22,
           ease: "power2.out",
           onComplete: () => {
             ScrollTrigger.refresh();

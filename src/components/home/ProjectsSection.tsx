@@ -43,7 +43,7 @@ export function ProjectsSection({
     "proj-2": "/images/project-independent-house.webp",
     "proj-3": "/images/project-residential-interior.webp",
     "proj-4": "/images/project-construction-site.webp",
-    "proj-5": "/images/service-branding.webp",
+    "proj-5": "/images/branding/branding-14-zensar-frosted-glass-privacy-film.webp",
     "proj-6": "/images/project-commercial.webp",
   };
 
@@ -75,55 +75,52 @@ export function ProjectsSection({
         return;
       }
 
+      const masterTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top 85%",
+          toggleActions: "play none none none",
+          fastScrollEnd: true,
+        },
+        defaults: { ease: "power2.out" },
+      });
+
       if (headerRef.current) {
-        gsap.fromTo(
+        masterTl.fromTo(
           headerRef.current,
-          { opacity: 0 },
+          { opacity: 0.2, y: 14 },
           {
             opacity: 1,
-            duration: 0.85,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: headerRef.current,
-              start: "top 85%",
-              toggleActions: "play none none none",
-            },
-          }
+            y: 0,
+            duration: 0.4,
+          },
+          0
         );
       }
 
       if (filterBarRef.current) {
-        gsap.fromTo(
+        masterTl.fromTo(
           filterBarRef.current,
-          { opacity: 0 },
+          { opacity: 0.2 },
           {
             opacity: 1,
-            duration: 0.7,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: filterBarRef.current,
-              start: "top 85%",
-              toggleActions: "play none none none",
-            },
-          }
+            duration: 0.35,
+          },
+          0.05
         );
       }
 
       if (gridRef.current) {
-        gsap.fromTo(
+        masterTl.fromTo(
           gridRef.current.children,
-          { opacity: 0 },
+          { opacity: 0.2, y: 14 },
           {
             opacity: 1,
-            duration: 0.8,
-            stagger: 0.08,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: gridRef.current,
-              start: "top 85%",
-              toggleActions: "play none none none",
-            },
-          }
+            y: 0,
+            duration: 0.42,
+            stagger: 0.03,
+          },
+          0.08
         );
       }
     }, section);

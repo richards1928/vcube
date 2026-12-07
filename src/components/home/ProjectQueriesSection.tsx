@@ -46,37 +46,39 @@ export function ProjectQueriesSection({
         return;
       }
 
+      const masterTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top 85%",
+          toggleActions: "play none none none",
+          fastScrollEnd: true,
+        },
+        defaults: { ease: "power2.out" },
+      });
+
       if (leftColRef.current) {
-        gsap.fromTo(
+        masterTl.fromTo(
           leftColRef.current,
-          { opacity: 0 },
+          { opacity: 0.2, y: 14 },
           {
             opacity: 1,
-            duration: 0.85,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: leftColRef.current,
-              start: "top 85%",
-              toggleActions: "play none none none",
-            },
-          }
+            y: 0,
+            duration: 0.4,
+          },
+          0
         );
       }
 
       if (formCardRef.current) {
-        gsap.fromTo(
+        masterTl.fromTo(
           formCardRef.current,
-          { opacity: 0 },
+          { opacity: 0.2, y: 14 },
           {
             opacity: 1,
-            duration: 0.9,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: formCardRef.current,
-              start: "top 85%",
-              toggleActions: "play none none none",
-            },
-          }
+            y: 0,
+            duration: 0.42,
+          },
+          0.06
         );
       }
     }, section);

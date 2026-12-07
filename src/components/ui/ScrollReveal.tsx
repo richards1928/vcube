@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 interface ScrollRevealProps {
   children: React.ReactNode;
@@ -21,12 +20,12 @@ export function ScrollReveal({
   children,
   className = "",
   direction = "up",
-  distance = 28,
-  duration = 0.85,
+  distance = 14,
+  duration = 0.48,
   delay = 0,
   stagger,
   scale,
-  start = "top 85%",
+  start = "top 92%",
   as: Component = "div",
 }: ScrollRevealProps) {
   const elementRef = useRef<HTMLElement>(null);
@@ -54,7 +53,7 @@ export function ScrollReveal({
       gsap.fromTo(
         targets,
         {
-          opacity: 0,
+          opacity: 0.15,
           x,
           y,
           scale: scale !== undefined ? scale : 1,
@@ -67,11 +66,12 @@ export function ScrollReveal({
           duration,
           delay,
           stagger: stagger || 0,
-          ease: "power3.out",
+          ease: "power2.out",
           scrollTrigger: {
             trigger: el,
             start,
             toggleActions: "play none none none",
+            fastScrollEnd: true,
           },
         }
       );
@@ -82,7 +82,7 @@ export function ScrollReveal({
     };
   }, [direction, distance, duration, delay, stagger, scale, start]);
 
-  const Comp = Component as any;
+  const Comp = Component;
 
   return (
     <Comp ref={elementRef} className={className}>
