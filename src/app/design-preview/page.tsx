@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function DesignPreviewPage() {
   return (
-    <div className="w-full min-h-screen bg-[#FAF8F5] text-[#111315] selection:bg-[#0E3D6E] selection:text-white">
+    <div className="w-full min-h-screen bg-[#FAF8F5] text-[#FFFFFF] selection:bg-[#0E3D6E] selection:text-white">
       {/* 1. Preview Navbar & Top Ribbon */}
       <PreviewNavbar />
 

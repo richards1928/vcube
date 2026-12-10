@@ -88,7 +88,7 @@ export function BrandingSolutionsSection() {
     <section
       id="branding-solutions"
       aria-labelledby="branding-solutions-heading"
-      className="border-t border-white/10 py-20 sm:py-24"
+      className="border-t border-[#C5A253]/25 py-20 sm:py-24"
     >
       {/* Editorial Section Heading */}
       <ScrollReveal
@@ -98,21 +98,21 @@ export function BrandingSolutionsSection() {
         className="mx-auto max-w-3xl text-center space-y-4 mb-14 sm:mb-16"
       >
         <div className="inline-flex items-center justify-center gap-3">
-          <span className="h-px w-6 bg-[#C6A36A]" aria-hidden="true" />
-          <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.28em] text-[#C6A36A]">
+          <span className="h-px w-6 bg-[#C5A253]" aria-hidden="true" />
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.28em] text-[#C5A253]">
             OUR BRANDING SOLUTIONS
           </span>
-          <span className="h-px w-6 bg-[#C6A36A]" aria-hidden="true" />
+          <span className="h-px w-6 bg-[#C5A253]" aria-hidden="true" />
         </div>
 
         <h2
           id="branding-solutions-heading"
-          className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#F3F0E8] leading-[1.12]"
+          className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#252525] leading-[1.12]"
         >
           Transforming Spaces Through Branding.
         </h2>
 
-        <p className="mx-auto max-w-2xl text-sm sm:text-base text-[#A0A4A8] font-light leading-relaxed">
+        <p className="mx-auto max-w-2xl text-sm sm:text-base text-[#666666] font-light leading-relaxed">
           From elegant interior finishes to impactful exterior signage, we deliver branding solutions that bring spaces and businesses to life.
         </p>
       </ScrollReveal>
@@ -143,16 +143,16 @@ export function BrandingSolutionsSection() {
             <article
               key={item.id}
               id={item.id}
-              className={`${placementClasses} group flex flex-col rounded-lg border border-white/10 bg-[#121417] overflow-hidden transition-colors duration-300 hover:border-[#C6A36A]/45`}
+              className={`${placementClasses} group flex flex-col rounded-lg border border-[#C5A253]/25 bg-[#FAF9F6] overflow-hidden transition-colors duration-300 hover:border-[#C5A253]/45`}
             >
               <a
                 href="#editorial-portfolio"
                 onClick={() => handleExploreService(item.portfolioCategory)}
-                className="flex flex-1 flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A36A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090B0D]"
+                className="flex flex-1 flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A253] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF]"
                 aria-label={`Explore ${item.title} branding service`}
               >
                 {/* Rectangular Image Container with Consistent 4:3 Aspect Ratio */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0A0C0E]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#FAF9F6]">
                   <Image
                     src={item.image}
                     alt={item.alt}
@@ -163,33 +163,33 @@ export function BrandingSolutionsSection() {
 
                   {/* Subtle Dark Gradient Overlay for Crisp Title Legibility */}
                   <div
-                    className="absolute inset-0 bg-gradient-to-t from-[#090B0D]/90 via-[#090B0D]/25 to-transparent transition-opacity duration-300 group-hover:from-[#090B0D]/85"
+                    className="absolute inset-0 bg-gradient-to-t from-[#FFFFFF]/90 via-[#FFFFFF]/25 to-transparent transition-opacity duration-300 group-hover:from-[#FFFFFF]/85"
                     aria-hidden="true"
                   />
 
                   {/* Category Title Positioned Near Bottom of the Image */}
                   <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                    <span className="block text-[10px] font-mono tracking-[0.22em] text-[#C6A36A] mb-1">
+                    <span className="block text-[10px] font-mono tracking-[0.22em] text-[#C5A253] mb-1">
                       {item.number}
                     </span>
-                    <h3 className="font-serif text-xl sm:text-2xl font-normal tracking-wide text-[#F3F0E8] leading-snug transition-colors duration-300 group-hover:text-[#DFC293]">
+                    <h3 className="font-serif text-xl sm:text-2xl font-normal tracking-wide text-[#252525] leading-snug transition-colors duration-300 group-hover:text-[#D6BC83]">
                       {item.title}
                     </h3>
                   </div>
                 </div>
 
                 {/* Architectural Supporting Content */}
-                <div className="flex flex-1 flex-col justify-between p-5 sm:p-6 space-y-5 bg-[#121417]">
-                  <p className="text-sm text-[#A0A4A8] font-light leading-relaxed">
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-6 space-y-5 bg-[#FAF9F6]">
+                  <p className="text-sm text-[#666666] font-light leading-relaxed">
                     {item.description}
                   </p>
 
-                  <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                    <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#C6A36A] group-hover:text-[#F3F0E8] transition-colors duration-300">
+                  <div className="pt-4 border-t border-[#C5A253]/25 flex items-center justify-between">
+                    <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#C5A253] group-hover:text-[#252525] transition-colors duration-300">
                       Explore Service
                     </span>
                     <ArrowRight
-                      className="h-4 w-4 text-[#C6A36A] transition-transform duration-300 ease-out group-hover:translate-x-1.5"
+                      className="h-4 w-4 text-[#C5A253] transition-transform duration-300 ease-out group-hover:translate-x-1.5"
                       aria-hidden="true"
                     />
                   </div>

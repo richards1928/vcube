@@ -84,7 +84,7 @@ export function PreviewContact() {
                 </span>
                 <div className="sm:text-right">
                   <a
-                    href={`tel:${whatsapp.phoneNumber}`}
+                    href={`tel:+${whatsapp.phoneNumber}`}
                     className="font-serif text-xl sm:text-2xl text-[#111315] hover:text-[#0E3D6E] transition-colors block"
                   >
                     {whatsapp.displayNumber}

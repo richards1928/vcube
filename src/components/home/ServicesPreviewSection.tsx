@@ -3,11 +3,9 @@
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SITE_CONFIG } from "@/config/site";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { CapabilityChip } from "@/components/ui/CapabilityChip";
 
 export function ServicesPreviewSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -124,23 +122,23 @@ export function ServicesPreviewSection() {
     <section
       ref={sectionRef}
       id="services"
-      className="relative py-28 bg-[#111315] text-[#F3F0E8] overflow-hidden"
+      className="relative py-16 bg-[#FFFFFF] text-[#252525] overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div ref={headerRef} className="max-w-2xl mb-16 space-y-4">
           <div className="services-eyebrow inline-flex items-center gap-2.5">
-            <span className="h-px w-6 bg-[#C6A36A]" />
-            <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#C6A36A]">
+            <span className="h-px w-6 bg-[#C5A253]" />
+            <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#C5A253]">
               OUR SERVICES
             </span>
           </div>
 
-          <h2 className="services-title font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#F3F0E8] leading-[1.08]">
+          <h2 className="services-title font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#252525] leading-[1.08]">
             Everything Your Space Needs
           </h2>
 
-          <p className="services-desc text-base text-[#A0A4A8] font-light leading-relaxed">
+          <p className="services-desc text-base text-[#666666] font-light leading-relaxed">
             Follow the verified scopes of work conceived in the original project specifications: Structural Civil Construction, Architectural Interiors, and Environmental Branding.
           </p>
         </div>
@@ -152,11 +150,24 @@ export function ServicesPreviewSection() {
             return (
               <div
                 key={data.id}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/10 bg-[#16191D] overflow-hidden transition-all duration-500 hover:border-[#C6A36A]/50 hover:shadow-2xl"
+                onMouseMove={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+                  e.currentTarget.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+                }}
+                className="group relative flex flex-col justify-between rounded-2xl border border-[#C5A253]/25 bg-[#FAF9F6] overflow-hidden transition-all duration-300 hover:border-[#C5A253]/50 hover:shadow-xl"
               >
+                {/* Subtle cursor-follow gold glow */}
+                <div
+                  className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  style={{
+                    background:
+                      "radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(197, 162, 83, 0.12), transparent 60%)",
+                  }}
+                />
                 <div>
                   {/* Top Image Banner */}
-                  <div style={{ aspectRatio: "16 / 11" }} className="relative aspect-16-11 w-full overflow-hidden bg-[#0A0C0E]">
+                  <div style={{ aspectRatio: "16 / 11" }} className="relative aspect-16-11 w-full overflow-hidden bg-[#FAF9F6]">
                     <Image
                       src={card.image}
                       alt={`${data.title} services and architectural execution`}
@@ -166,10 +177,10 @@ export function ServicesPreviewSection() {
                       className="service-card-img w-full h-auto aspect-[16/11] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     {/* Dark gradient over image */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#16191D] via-[#16191D]/30 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#FAF9F6] via-[#FAF9F6]/30 to-transparent" />
 
                     {/* Discipline Badge */}
-                    <div className="absolute top-4 left-4 bg-[#090B0D]/85 backdrop-blur-md border border-white/10 px-3 py-1 rounded-full text-[10px] font-mono tracking-widest text-[#C6A36A]">
+                    <div className="absolute top-4 left-4 bg-[#FFFFFF]/85 backdrop-blur-md border border-[#C5A253]/25 px-3 py-1 rounded-full text-[10px] font-mono tracking-widest text-[#C5A253]">
                       DIVISION {card.number}
                     </div>
                   </div>
@@ -177,32 +188,26 @@ export function ServicesPreviewSection() {
                   {/* Card Content */}
                   <div className="p-7 space-y-4">
                     <div>
-                      <span className="text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#C6A36A] block mb-1">
+                      <span className="text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#C5A253] block mb-1">
                         {card.tagline}
                       </span>
-                      <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#F3F0E8] group-hover:text-[#C6A36A] transition-colors">
+                      <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#252525] group-hover:text-[#C5A253] transition-colors">
                         {data.title}
                       </h3>
                     </div>
 
-                    <p className="text-xs text-[#A0A4A8] leading-relaxed line-clamp-2">
+                    <p className="text-xs text-[#666666] leading-relaxed line-clamp-2">
                       {card.description}
                     </p>
 
                     {/* Complete Exact Services Scope from Handwritten Notes */}
-                    <div className="pt-4 border-t border-white/10 space-y-2">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#F3F0E8]/70 block mb-2">
+                    <div className="pt-4 border-t border-[#C5A253]/25 space-y-2">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#555555] block mb-2">
                         Included Capabilities:
                       </span>
                       <div className="flex flex-wrap gap-1.5">
                         {data.items.map((item) => (
-                          <span
-                            key={item.id}
-                            className="inline-flex items-center gap-1.5 rounded-md bg-[#0D0F11] border border-white/5 px-2.5 py-1 text-[11px] text-[#F3F0E8] group-hover:border-[#C6A36A]/20 transition-colors"
-                          >
-                            <span className="h-1 w-1 rounded-full bg-[#C6A36A]" />
-                            <span>{item.name}</span>
-                          </span>
+                          <CapabilityChip key={item.id} label={item.name} />
                         ))}
                       </div>
                     </div>
@@ -210,20 +215,13 @@ export function ServicesPreviewSection() {
                 </div>
 
                 {/* Bottom Actions */}
-                <div className="p-7 pt-0 flex items-center justify-between border-t border-white/10 mt-6 pt-5">
+                <div className="p-7 pt-5 flex items-center justify-between border-t border-[#C5A253]/25 mt-6">
                   <Link
                     href={card.href}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#F3F0E8] group-hover:text-[#C6A36A] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#252525] group-hover:text-[#A48337] transition-colors"
                   >
-                    <span>Explore {data.title}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#C6A36A]" />
+                    <span>Explore {data.title} →</span>
                   </Link>
-
-                  <WhatsAppButton
-                    service={data.id}
-                    label="Enquire"
-                    variant="compact"
-                  />
                 </div>
               </div>
             );

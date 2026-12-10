@@ -17,7 +17,6 @@ export function SectionHeading({
   title,
   subtitle,
   align = "left",
-  theme = "dark",
   as: Component = "h2",
   className = "",
 }: SectionHeadingProps) {
@@ -28,33 +27,38 @@ export function SectionHeading({
       ? "text-right items-end"
       : "text-left items-start";
 
-  const isLight = theme === "light";
+  const rawEyebrow = badge || tagline || "";
+  const cleanEyebrow = rawEyebrow.replace(/^0[1-9]\s*\/\/\s*/i, "");
 
   return (
     <div className={`flex flex-col ${alignClass} ${className}`}>
-      {/* Architectural Index / Badge */}
-      {(badge || tagline) && (
+      {/* Unified Gold Eyebrow */}
+      {cleanEyebrow && (
         <div className="flex items-center gap-3 mb-3">
-          <div className="h-px w-6 bg-[#C6A36A]/60" />
-          <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#C6A36A]">
-            {badge || tagline}
+          <div className="h-px w-6 bg-[#C5A253]" />
+          <span className="text-[length:var(--text-eyebrow)] font-sans font-semibold uppercase tracking-[0.25em] text-[#A48337]">
+            {cleanEyebrow}
           </span>
-          {align === "center" && <div className="h-px w-6 bg-[#C6A36A]/60" />}
+          {align === "center" && <div className="h-px w-6 bg-[#C5A253]" />}
         </div>
       )}
 
-      {/* Main Heading */}
-      <Component className={`text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight font-heading ${
-        isLight ? "text-[#111315]" : "text-[#F3F0E8]"
-      }`}>
+      {/* Unified Serif Section Heading */}
+      <Component
+        className={`font-serif text-[length:var(--text-h2)] font-normal tracking-tight leading-[1.15] ${
+          "text-[#252525]"
+        }`}
+      >
         {title}
       </Component>
 
-      {/* Subtitle / Architectural note */}
+      {/* Subtitle */}
       {subtitle && (
-        <p className={`mt-4 max-w-2xl text-sm sm:text-base font-normal leading-relaxed ${
-          isLight ? "text-[#4A4F55]" : "text-[#A0A4A8]"
-        }`}>
+        <p
+          className={`mt-4 max-w-2xl text-[length:var(--text-body)] font-sans font-normal leading-relaxed ${
+            "text-[#555555]"
+          }`}
+        >
           {subtitle}
         </p>
       )}

@@ -2,25 +2,31 @@
 @import "lenis/dist/lenis.css";
 
 @theme {
-  --color-obsidian: #090B0D;
-  --color-graphite: #171A1D;
-  --color-graphite-light: #212529;
-  --color-warm-ivory: #F3F0E8;
-  --color-champagne: #C6A36A;
-  --color-champagne-light: #DFC293;
-  --color-champagne-dark: #A58349;
-  --color-concrete: #858782;
-  --color-concrete-light: #A3A6A0;
-  --color-charcoal: #121417;
+  --color-obsidian: #FFFFFF;
+  --color-graphite: #FFFFFF;
+  --color-graphite-light: #F3EFE6;
+  --color-warm-ivory: #252525;
+  --color-champagne: #C5A253;
+  --color-champagne-light: #D6BC83;
+  --color-champagne-dark: #9E7B2F;
+  --color-concrete: #666666;
+  --color-concrete-light: #555555;
+  --color-charcoal: #FAF9F6;
 
   --font-heading: var(--font-outfit), system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-cinzel), Georgia, serif;
   --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;
+
+  --text-eyebrow: 0.75rem;
+  --text-h2: clamp(1.875rem, 3.2vw, 2.75rem);
+  --text-h3: 1.375rem;
+  --text-body: 1rem;
+  --text-caption: 0.875rem;
 }
 
 :root {
-  --background: #090B0D;
-  --foreground: #F3F0E8;
+  --background: #FFFFFF;
+  --foreground: #252525;
 }
 
 * {
@@ -28,8 +34,8 @@
 }
 
 html {
-  background-color: #090B0D;
-  color: #F3F0E8;
+  background-color: #FFFFFF;
+  color: #252525;
   overflow-x: clip;
 }
 
@@ -41,13 +47,13 @@ div[id],
 }
 
 body {
-  background-color: #090B0D;
-  color: #F3F0E8;
+  background-color: #FFFFFF;
+  color: #252525;
   font-family: var(--font-body), sans-serif;
   overflow-x: clip;
   max-width: 100vw;
-  selection-background-color: #C6A36A;
-  selection-color: #090B0D;
+  selection-background-color: #C5A253;
+  selection-color: #FFFFFF;
 }
 
 /* Explicit aspect ratio utilities to guarantee zero layout shifts */
@@ -73,40 +79,41 @@ body {
 }
 
 ::selection {
-  background-color: #C6A36A;
-  color: #090B0D;
+  background-color: #C5A253;
+  color: #FFFFFF;
 }
 
 /* Architectural grid line utilities */
 .architectural-grid {
   background-size: 40px 40px;
   background-image: 
-    linear-gradient(to right, rgba(198, 163, 106, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(198, 163, 106, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(197, 162, 83, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(197, 162, 83, 0.08) 1px, transparent 1px);
 }
 
 .architectural-grid-fine {
   background-size: 20px 20px;
   background-image: 
-    linear-gradient(to right, rgba(133, 135, 130, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(133, 135, 130, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgba(119, 119, 119, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(119, 119, 119, 0.08) 1px, transparent 1px);
 }
 
 /* Glass & metallic panels */
 .glass-panel {
-  background: rgba(23, 26, 29, 0.75);
+  background: #FFFFFF;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(198, 163, 106, 0.15);
+  border: 1px solid rgba(197, 162, 83, 0.35);
+  box-shadow: 0 10px 30px -10px rgba(37, 37, 37, 0.08);
 }
 
 .glass-panel-hover {
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .glass-panel-hover:hover {
-  background: rgba(27, 31, 35, 0.88);
-  border-color: rgba(198, 163, 106, 0.35);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 20px -5px rgba(198, 163, 106, 0.12);
+  background: #FFFFFF;
+  border-color: #C5A253;
+  box-shadow: 0 16px 40px -12px rgba(37, 37, 37, 0.14), 0 0 24px -6px rgba(197, 162, 83, 0.22);
 }
 
 /* Architectural borders with corner marks */
@@ -271,5 +278,49 @@ body {
 
   .internal-signages-marquee-viewport {
     overflow-x: auto;
+  }
+}
+
+/* Hero Ken Burns slow zoom */
+@keyframes hero-ken-burns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.hero-ken-burns {
+  animation: hero-ken-burns 20s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ken-burns {
+    animation: none;
+  }
+}
+
+/* Clients Logo Marquee */
+@keyframes clients-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.clients-marquee-track {
+  animation: clients-marquee 32s linear infinite;
+}
+
+.clients-marquee-viewport:hover .clients-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clients-marquee-track {
+    animation: none;
   }
 }

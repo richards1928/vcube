@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
-import { ArrowDown, MessageSquare, ArrowUpRight } from "lucide-react";
+import { ArrowDown, MessageSquare } from "lucide-react";
 import gsap from "gsap";
 import { generateWhatsAppLink } from "@/config/site";
 

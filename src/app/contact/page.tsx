@@ -11,25 +11,25 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="w-full pt-28 pb-24 bg-[#090B0D] text-[#F3F0E8] architectural-grid">
+    <div className="w-full pt-28 pb-24 bg-[#FFFFFF] text-[#252525] architectural-grid">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Page Top Header */}
         <ScrollReveal direction="up" distance={30} duration={0.85} className="max-w-3xl mb-12 space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#C6A36A]/30 bg-[#171A1D] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#C6A36A]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A253]/30 bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#C5A253]">
             <span>COMMUNICATION & HEADQUARTERS</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-[#F3F0E8] font-heading">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-[#252525] font-serif">
             Contact Vcube Infra Projects
           </h1>
 
-          <p className="text-base sm:text-lg text-[#A0A4A8] leading-relaxed">
+          <p className="text-base sm:text-lg text-[#666666] leading-relaxed">
             Reach out to our engineering and design desk for turnkey project consultations, drawings review, and site inspections.
           </p>
         </ScrollReveal>
 
         {/* Contact Section Component */}
-        <div className="border-t border-[#C6A36A]/20 pt-8">
+        <div className="border-t border-[#C5A253]/20 pt-8">
           <ContactSection showHeading={false} embedded />
         </div>
       </div>

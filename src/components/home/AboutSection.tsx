@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -102,7 +101,7 @@ export function AboutSection() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative py-28 bg-[#F5F3EC] text-[#111315] overflow-hidden"
+      className="relative py-16 bg-[#FAF9F6] text-[#252525] overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -110,43 +109,43 @@ export function AboutSection() {
           <div ref={narrativeRef} className="lg:col-span-6 space-y-6 lg:space-y-8">
             {/* Eyebrow */}
             <div className="about-eyebrow inline-flex items-center gap-2.5">
-              <span className="h-px w-6 bg-[#C6A36A]" />
-              <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#C6A36A]">
+              <span className="h-px w-6 bg-[#C5A253]" />
+              <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#C5A253]">
                 ABOUT VCUBE
               </span>
             </div>
 
             {/* Headline in Elegant Serif */}
-            <h2 className="about-heading font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#111315] leading-[1.1]">
+            <h2 className="about-heading font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#252525] leading-[1.1]">
               Building More Than Structures.
             </h2>
 
             {/* Company Introduction */}
             <div className="about-text space-y-4 text-base text-[#4A4F55] leading-relaxed font-light">
               <p>
-                At Vcube Infra Projects, our primary civil construction practice delivers multi-story residential apartment buildings, custom multi-level residences, and commercial developments, complemented by turnkey interior environments and architectural branding.
+                We build multi-story apartments, independent homes, and commercial spaces across Hyderabad.
               </p>
               <p>
-                From initial quantity estimations, architectural working drawings, and structural RCC framework execution to false ceilings, bespoke joinery, and building signage, our multidisciplinary engineering ensures complete architectural continuity from foundation to turnkey handover.
+                From quantity estimates and structural work to interiors and signage, one team handles every stage through handover.
               </p>
             </div>
 
             {/* Verified Pillars */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#111315]/10">
-              <div className="about-pillar flex items-start gap-2.5 text-xs text-[#111315]">
-                <CheckCircle2 className="h-4 w-4 text-[#C6A36A] shrink-0 mt-0.5" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#252525]/10">
+              <div className="about-pillar flex items-start gap-2.5 text-xs text-[#252525]">
+                <CheckCircle2 className="h-4 w-4 text-[#C5A253] shrink-0 mt-0.5" />
                 <span>Multi-Story Residential Apartments</span>
               </div>
-              <div className="about-pillar flex items-start gap-2.5 text-xs text-[#111315]">
-                <CheckCircle2 className="h-4 w-4 text-[#C6A36A] shrink-0 mt-0.5" />
+              <div className="about-pillar flex items-start gap-2.5 text-xs text-[#252525]">
+                <CheckCircle2 className="h-4 w-4 text-[#C5A253] shrink-0 mt-0.5" />
                 <span>Multi-Level Independent Residences</span>
               </div>
-              <div className="about-pillar flex items-start gap-2.5 text-xs text-[#111315]">
-                <CheckCircle2 className="h-4 w-4 text-[#C6A36A] shrink-0 mt-0.5" />
+              <div className="about-pillar flex items-start gap-2.5 text-xs text-[#252525]">
+                <CheckCircle2 className="h-4 w-4 text-[#C5A253] shrink-0 mt-0.5" />
                 <span>Turnkey Architectural Interiors</span>
               </div>
-              <div className="about-pillar flex items-start gap-2.5 text-xs text-[#111315]">
-                <CheckCircle2 className="h-4 w-4 text-[#C6A36A] shrink-0 mt-0.5" />
+              <div className="about-pillar flex items-start gap-2.5 text-xs text-[#252525]">
+                <CheckCircle2 className="h-4 w-4 text-[#C5A253] shrink-0 mt-0.5" />
                 <span>Exterior Signage & Facade Finishes</span>
               </div>
             </div>
@@ -155,7 +154,7 @@ export function AboutSection() {
             <div className="about-cta pt-2">
               <Link
                 href="/about"
-                className="group inline-flex items-center gap-2 rounded-full border border-[#111315] bg-transparent px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#111315] transition-all duration-300 hover:bg-[#111315] hover:text-[#F3F0E8] active:scale-[0.98]"
+                className="group inline-flex items-center gap-2 rounded-full border border-[#252525] bg-transparent px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#252525] transition-all duration-300 hover:bg-[#FFFFFF] hover:text-[#252525] active:scale-[0.98]"
               >
                 <span>Know More About Us</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -169,7 +168,7 @@ export function AboutSection() {
               {/* Decorative Champagne Offset Frame */}
               <div
                 ref={imageFrameRef}
-                className="absolute -top-4 -right-4 w-full h-full border border-[#C6A36A]/50 rounded-2xl pointer-events-none hidden sm:block"
+                className="absolute -top-4 -right-4 w-full h-full border border-[#C5A253]/50 rounded-2xl pointer-events-none hidden sm:block"
               />
 
               {/* Main Image Container with Mask Reveal — Explicit 4/5 Aspect Ratio & Dimensions */}
@@ -191,11 +190,11 @@ export function AboutSection() {
                 </div>
 
                 {/* Subtle bottom gradient & architectural caption */}
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-6 text-[#F3F0E8]">
-                  <span className="text-[10px] font-sans font-medium uppercase tracking-[0.25em] text-[#C6A36A] block">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-6 text-[#252525]">
+                  <span className="text-[10px] font-sans font-medium uppercase tracking-[0.25em] text-[#C5A253] block">
                     FOUNDATION TO FINISHING
                   </span>
-                  <p className="text-sm font-serif italic text-[#F3F0E8]/90 mt-1">
+                  <p className="text-sm font-serif italic text-[#333333] mt-1">
                     Multi-floor residential houses & apartment developments.
                   </p>
                 </div>

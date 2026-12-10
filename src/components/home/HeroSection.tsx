@@ -3,10 +3,10 @@
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MessageSquare, ArrowDown } from "lucide-react";
+import { ArrowUpRight, MessageSquare } from "lucide-react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { generateWhatsAppLink } from "@/config/site";
+import { HERO_STATS } from "@/config/trust";
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -130,7 +130,7 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       style={{ minHeight: "100vh", height: "100vh" }}
-      className="relative min-h-screen h-screen w-full flex items-center justify-center overflow-hidden bg-[#090B0D]"
+      className="relative min-h-screen h-screen w-full flex items-center justify-center overflow-hidden bg-[#FFFFFF]"
     >
       {/* Background Hero Image — Absolute Inset Locked to Viewport Dimensions */}
       <div
@@ -140,7 +140,7 @@ export function HeroSection() {
         <div
           ref={bgImageContainerRef}
           style={{ width: "100%", height: "100%" }}
-          className="relative w-full h-full origin-center transform-gpu"
+          className="relative w-full h-full origin-center transform-gpu hero-ken-burns"
         >
           <Image
             src="/images/hero-indian-morning.webp"
@@ -152,10 +152,10 @@ export function HeroSection() {
             className="object-cover object-[75%_center] sm:object-center"
           />
 
-          {/* Sophisticated Editorial Gradient Overlays */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#090B0D] via-[#090B0D]/80 via-45% to-transparent lg:to-transparent" />
-          <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#090B0D]/90 via-[#090B0D]/40 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#090B0D] to-transparent" />
+          {/* Left-to-right gradient from cream 95% to 0% between 0% and 50% width */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#FAF9F6]/95 via-[#FAF9F6]/85 via-30% to-transparent to-50%" />
+          <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#FFFFFF]/55 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#FFFFFF]/75 to-transparent" />
         </div>
       </div>
 
@@ -163,17 +163,17 @@ export function HeroSection() {
       <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 pt-32 pb-20 flex flex-col justify-center">
         <div className="max-w-2xl space-y-6 sm:space-y-8">
           {/* Eyebrow */}
-          <div ref={eyebrowRef} className="inline-flex items-center gap-2">
-            <span className="eyebrow-line h-px w-8 bg-[#C6A36A]" />
-            <span className="eyebrow-text text-xs sm:text-sm font-sans font-medium uppercase tracking-[0.28em] text-[#C6A36A]">
-              CONSTRUCTION · INTERIORS · BRANDING
+          <div ref={eyebrowRef} className="inline-flex items-center gap-2.5">
+            <span className="eyebrow-line h-px w-8 bg-[#C5A253]" />
+            <span className="eyebrow-text text-xs sm:text-sm font-sans font-semibold uppercase tracking-[0.22em] text-[#A48337]">
+              Construction · Interiors · Branding
             </span>
           </div>
 
           {/* Headline in Elegant Serif Display with line-by-line reveal */}
           <h1
             ref={headlineRef}
-            className="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal tracking-tight text-[#F3F0E8] leading-[1.02]"
+            className="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal tracking-tight text-[#252525] leading-[1.02]"
           >
             <span className="block overflow-hidden">
               <span className="headline-line block">SPACES</span>
@@ -189,16 +189,16 @@ export function HeroSection() {
           {/* Supporting Text */}
           <p
             ref={textRef}
-            className="text-base sm:text-lg text-[#F3F0E8]/85 max-w-lg font-light leading-relaxed"
+            className="text-[18px] text-[#3A3A3A] max-w-lg font-normal leading-relaxed"
           >
-            Specializing in multi-story residential apartments, custom independent residences, commercial structures, and turnkey interiors from foundation to form.
+            We build apartments, independent homes and commercial spaces, with construction, interiors and branding under one roof.
           </p>
 
           {/* Action Buttons */}
           <div ref={buttonsRef} className="flex flex-wrap items-center gap-4 pt-2">
             <Link
               href="/#projects"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F3F0E8] px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#090B0D] transition-all duration-300 hover:bg-[#C6A36A] hover:text-[#090B0D] active:scale-[0.98] shadow-lg shadow-black/40"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#252525] px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#FFFFFF] transition-all duration-300 hover:bg-[#C5A253] hover:text-[#FFFFFF] active:scale-[0.98] shadow-lg shadow-black/40"
             >
               <span>Explore Our Work</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -206,21 +206,39 @@ export function HeroSection() {
 
             <button
               onClick={handleDiscussProject}
-              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-white/30 bg-[#090B0D]/50 px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#F3F0E8] backdrop-blur-md transition-all duration-300 hover:border-[#C6A36A] hover:text-[#C6A36A] hover:bg-[#090B0D]/80 active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-[#C5A253]/50 bg-[#FFFFFF]/85 px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#252525] backdrop-blur-md transition-all duration-300 hover:border-[#C5A253] hover:text-[#A48337] hover:bg-[#FFFFFF] active:scale-[0.98]"
             >
               <MessageSquare className="h-4 w-4 text-[#25D366]" />
               <span>Discuss Your Project</span>
             </button>
           </div>
+          {/* Stat Strip (hidden when HERO_STATS is empty) */}
+          {HERO_STATS.length > 0 && (
+            <div className="grid grid-cols-3 gap-4 sm:gap-8 rounded-xl border border-[#C5A253]/25 bg-white/95 px-5 py-4 shadow-sm max-w-lg">
+              {HERO_STATS.map((stat) => (
+                <div key={stat.label}>
+                  <div className="font-serif text-xl sm:text-2xl font-normal text-[#252525]">
+                    {stat.value}
+                  </div>
+                  <div className="text-[11px] sm:text-xs font-medium text-[#555555] uppercase tracking-wider mt-0.5">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
-        {/* Scroll Indicator */}
+        {/* Animated Scroll Indicator */}
         <div
           ref={scrollIndicatorRef}
-          className="hidden lg:flex items-center gap-3 pt-16 text-xs text-[#F3F0E8]/50 font-light tracking-widest uppercase"
+          className="hidden lg:flex items-center gap-3 pt-10"
+          aria-hidden="true"
         >
-          <ArrowDown className="h-3.5 w-3.5 animate-bounce text-[#C6A36A]" />
-          <span>Scroll to explore</span>
+          <div className="w-5 h-8 rounded-full border border-[#C5A253]/70 flex items-start justify-center p-1.5 bg-[#FFFFFF]/60 backdrop-blur-sm">
+            <span className="w-1 h-1.5 rounded-full bg-[#C5A253] animate-bounce" />
+          </div>
+          <span className="h-px w-8 bg-gradient-to-r from-[#C5A253] to-transparent" />
         </div>
       </div>
     </section>

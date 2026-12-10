@@ -6,12 +6,14 @@ import Link from "next/link";
 import { ArrowUp, ArrowLeft } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 
-export function PreviewFooter() {
-  const [currentYear, setCurrentYear] = React.useState<number>(2026);
+const noopSubscribe = () => () => {};
 
-  React.useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
-  }, []);
+export function PreviewFooter() {
+  const currentYear = React.useSyncExternalStore(
+    noopSubscribe,
+    () => new Date().getFullYear(),
+    () => 2026
+  );
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -82,7 +84,7 @@ export function PreviewFooter() {
             <div className="space-y-2 text-xs text-[#5A5E63] font-light">
               <p>
                 <span className="font-mono uppercase text-[10px] text-[#7A7F85] block">Telephone:</span>
-                <a href={`tel:${SITE_CONFIG.whatsapp.phoneNumber}`} className="text-[#111315] hover:text-[#0E3D6E]">
+                <a href={`tel:+${SITE_CONFIG.whatsapp.phoneNumber}`} className="text-[#111315] hover:text-[#0E3D6E]">
                   {SITE_CONFIG.whatsapp.displayNumber}
                 </a>
               </p>

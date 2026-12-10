@@ -29,9 +29,9 @@ export function InternalSignagesMarquee({
           onSelectPhoto(photo);
         }}
         aria-label={`Inspect ${photo.title}`}
-        className="group block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A36A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080A0C] rounded-lg"
+        className="group block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A253] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080A0C] rounded-lg"
       >
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-white/10 bg-[#121417] transition-colors duration-300 group-hover:border-[#C6A36A]/55">
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#C5A253]/25 bg-[#FAF9F6] transition-colors duration-300 group-hover:border-[#C5A253]/55">
           <Image
             src={photo.src}
             alt={photo.title}
@@ -52,17 +52,17 @@ export function InternalSignagesMarquee({
             className="absolute top-3 right-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
             aria-hidden="true"
           >
-            <div className="rounded-md border border-[#C6A36A]/40 bg-[#080A0C]/80 p-1.5 text-[#C6A36A] backdrop-blur-sm">
+            <div className="rounded-md border border-[#C5A253]/40 bg-[#080A0C]/80 p-1.5 text-[#C5A253] backdrop-blur-sm">
               <Maximize2 className="h-3.5 w-3.5" />
             </div>
           </div>
 
           {/* Minimal architectural caption anchored near bottom */}
           <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-            <span className="block text-[10px] font-mono uppercase tracking-[0.22em] text-[#C6A36A] mb-1">
+            <span className="block text-[10px] font-mono uppercase tracking-[0.22em] text-[#C5A253] mb-1">
               {String(idx + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
             </span>
-            <h3 className="font-serif text-base sm:text-lg font-normal text-[#F3F0E8] leading-snug line-clamp-1 transition-colors duration-300 group-hover:text-[#DFC293]">
+            <h3 className="font-serif text-base sm:text-lg font-normal text-[#252525] leading-snug line-clamp-1 transition-colors duration-300 group-hover:text-[#D6BC83]">
               {photo.title}
             </h3>
           </div>
@@ -80,20 +80,20 @@ export function InternalSignagesMarquee({
       {/* Editorial Section Heading */}
       <div className="max-w-2xl space-y-3">
         <div className="inline-flex items-center gap-2.5">
-          <span className="h-px w-6 bg-[#C6A36A]" aria-hidden="true" />
-          <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.26em] text-[#C6A36A]">
+          <span className="h-px w-6 bg-[#C5A253]" aria-hidden="true" />
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.26em] text-[#C5A253]">
             INTERNAL SIGNAGE SOLUTIONS
           </span>
         </div>
 
         <h3
           id="internal-signages-gallery-heading"
-          className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-[#F3F0E8] leading-[1.15]"
+          className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-[#252525] leading-[1.15]"
         >
           Guiding Spaces with Purpose.
         </h3>
 
-        <p className="text-sm sm:text-base text-[#A0A4A8] font-light leading-relaxed">
+        <p className="text-sm sm:text-base text-[#666666] font-light leading-relaxed">
           From elegant reception branding to intuitive wayfinding systems, our internal signage solutions bring clarity, identity and sophistication to every interior.
         </p>
       </div>
@@ -136,7 +136,7 @@ export function InternalSignagesMarquee({
       {/* Subtle Interaction Hint */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#7E848C]">
         <span>HOVER TO PAUSE · CLICK ANY INSTALLATION TO EXPAND</span>
-        <span className="text-[#C6A36A]">{photos.length} CLIENT INSTALLATIONS</span>
+        <span className="text-[#C5A253]">{photos.length} CLIENT INSTALLATIONS</span>
       </div>
     </section>
   );

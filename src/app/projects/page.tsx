@@ -15,28 +15,28 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <div className="w-full pt-28 pb-24 bg-[#090B0D] text-[#F3F0E8] architectural-grid">
+    <div className="w-full pt-28 pb-24 bg-[#FFFFFF] text-[#252525] architectural-grid">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Page Top Header */}
         <ScrollReveal direction="up" distance={30} duration={0.85} className="max-w-3xl mb-8 space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#C6A36A]/30 bg-[#171A1D] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#C6A36A]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A253]/30 bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#C5A253]">
             <span>PROJECT REPERTORY & CASE STUDIES</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-[#F3F0E8] font-heading">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-[#252525] font-serif">
             Our Architectural Projects
           </h1>
 
-          <p className="text-base sm:text-lg text-[#A0A4A8] leading-relaxed">
+          <p className="text-base sm:text-lg text-[#666666] leading-relaxed">
             A curated portfolio demonstrating our civil construction frameworks, turnkey interior fit-outs, and architectural environmental branding.
           </p>
         </ScrollReveal>
 
         {/* Development Disclosure Callout */}
-        <ScrollReveal direction="up" distance={20} duration={0.7} className="mb-12 rounded-xl border border-[#C6A36A]/30 bg-[#171A1D]/80 p-5 flex items-start gap-3.5 text-xs text-[#A0A4A8]">
-          <AlertCircle className="h-5 w-5 text-[#C6A36A] shrink-0 mt-0.5" />
+        <ScrollReveal direction="up" distance={20} duration={0.7} className="mb-12 rounded-xl border border-[#C5A253]/30 bg-[#FFFFFF]/80 p-5 flex items-start gap-3.5 text-xs text-[#666666]">
+          <AlertCircle className="h-5 w-5 text-[#C5A253] shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <span className="text-[#F3F0E8] font-semibold block">
+            <span className="text-[#252525] font-semibold block">
               Development Phase Demonstration Archive
             </span>
             <span>
@@ -46,27 +46,27 @@ export default function ProjectsPage() {
         </ScrollReveal>
 
         {/* Full Portfolio with Working Filters */}
-        <div className="border-t border-[#C6A36A]/20 pt-6">
+        <div className="border-t border-[#C5A253]/20 pt-6">
           <ProjectsSection theme="dark" showHeading={false} embedded />
         </div>
 
         {/* Verified Physical Environmental Branding Installations */}
-        <div className="border-t border-[#C6A36A]/20 pt-16 mt-16">
+        <div className="border-t border-[#C5A253]/20 pt-16 mt-16">
           <ScrollReveal direction="up" distance={16} duration={0.45} className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#C6A36A]/30 bg-[#171A1D] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#C6A36A]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A253]/30 bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#C5A253]">
                 <span>VERIFIED PHYSICAL IMPLEMENTATION</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-light text-[#F3F0E8] font-heading">
+              <h2 className="text-2xl sm:text-3xl font-light text-[#252525] font-serif">
                 Authentic Environmental Branding Works
               </h2>
-              <p className="text-xs sm:text-sm text-[#A0A4A8] max-w-2xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#666666] max-w-2xl leading-relaxed">
                 Selected on-site installations across custom architectural murals, tensile canopies, 3D dimensional signs, and commercial graphics executed by Vcube.
               </p>
             </div>
             <Link
               href="/services/branding"
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#C6A36A] hover:text-[#DFC293] transition-colors shrink-0"
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#C5A253] hover:text-[#D6BC83] transition-colors shrink-0"
             >
               <span>Explore Complete 15-Work Gallery</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -106,10 +106,10 @@ export default function ProjectsPage() {
             ].map((item, idx) => (
               <div
                 key={idx}
-                className="group relative rounded-2xl border border-white/10 bg-[#16191D] overflow-hidden transition-all duration-300 hover:border-[#C6A36A]/50 flex flex-col justify-between"
+                className="group relative rounded-2xl border border-[#C5A253]/25 bg-[#FAF9F6] overflow-hidden transition-all duration-300 hover:border-[#C5A253]/50 flex flex-col justify-between"
               >
                 <div>
-                  <div className={`relative w-full ${item.aspect} overflow-hidden bg-[#0A0C0E]`}>
+                  <div className={`relative w-full ${item.aspect} overflow-hidden bg-[#FAF9F6]`}>
                     <Image
                       src={item.src}
                       alt={item.title}
@@ -118,25 +118,25 @@ export default function ProjectsPage() {
                       loading="lazy"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#16191D] via-transparent to-transparent opacity-80" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#FAF9F6] via-transparent to-transparent opacity-80" />
                   </div>
                   <div className="p-5 space-y-2">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#C6A36A] block">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#C5A253] block">
                       {item.category}
                     </span>
-                    <h3 className="font-serif text-base font-normal text-[#F3F0E8] group-hover:text-[#C6A36A] transition-colors leading-snug">
+                    <h3 className="font-serif text-base font-normal text-[#252525] group-hover:text-[#C5A253] transition-colors leading-snug">
                       {item.title}
                     </h3>
-                    <p className="text-[11px] text-[#A0A4A8] leading-relaxed">
+                    <p className="text-[11px] text-[#666666] leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
                 </div>
-                <div className="p-5 pt-0 border-t border-white/5 mt-4 pt-3 flex items-center justify-between text-[10px] font-mono text-[#A0A4A8]">
+                <div className="p-5 pt-0 border-t border-[#C5A253]/15 mt-4 pt-3 flex items-center justify-between text-[10px] font-mono text-[#666666]">
                   <span>On-Site Execution</span>
                   <Link
                     href="/services/branding"
-                    className="text-[#C6A36A] hover:underline inline-flex items-center gap-1"
+                    className="text-[#C5A253] hover:underline inline-flex items-center gap-1"
                   >
                     <span>Details</span>
                     <ArrowUpRight className="h-3 w-3" />
@@ -148,15 +148,15 @@ export default function ProjectsPage() {
         </div>
 
         {/* Bottom Banner */}
-        <ScrollReveal direction="up" distance={25} duration={0.85} className="mt-20 rounded-2xl border border-[#C6A36A]/30 bg-gradient-to-r from-[#171A1D] via-[#171A1D]/90 to-[#090B0D] p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+        <ScrollReveal direction="up" distance={25} duration={0.85} className="mt-20 rounded-2xl border border-[#C5A253]/30 bg-gradient-to-r from-[#FFFFFF] via-[#FFFFFF]/90 to-[#FFFFFF] p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-3">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#C6A36A]">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#C5A253]">
               Custom Project Commissioning
             </span>
-            <h2 className="text-2xl sm:text-3xl font-light text-[#F3F0E8] font-heading">
+            <h2 className="text-2xl sm:text-3xl font-light text-[#252525] font-serif">
               Have a residential or commercial project in mind?
             </h2>
-            <p className="text-sm text-[#A0A4A8] max-w-xl leading-relaxed">
+            <p className="text-sm text-[#666666] max-w-xl leading-relaxed">
               Contact our engineering and design team directly on WhatsApp to discuss feasibility, floor plans, and material BOQs.
             </p>
           </div>

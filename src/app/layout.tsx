@@ -43,7 +43,7 @@ const cinzel = localFont({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#090B0D",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
 };
@@ -137,7 +137,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#090B0D] text-[#F3F0E8] antialiased selection:bg-[#C6A36A] selection:text-[#090B0D] overflow-x-clip">
+      <body className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#252525] antialiased selection:bg-[#C5A253] selection:text-[#FFFFFF] overflow-x-clip">
         <SmoothScrollProvider>
           <Navbar />
           <main className="flex-1 flex flex-col overflow-x-clip">

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import gsap from "gsap";
 
 interface ScrollRevealProps {
   children: React.ReactNode;
@@ -19,13 +18,9 @@ interface ScrollRevealProps {
 export function ScrollReveal({
   children,
   className = "",
-  direction = "up",
-  distance = 14,
-  duration = 0.48,
+  duration = 0.5,
   delay = 0,
   stagger,
-  scale,
-  start = "top 92%",
   as: Component = "div",
 }: ScrollRevealProps) {
   const elementRef = useRef<HTMLElement>(null);
@@ -34,53 +29,80 @@ export function ScrollReveal({
     const el = elementRef.current;
     if (!el) return;
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const targets: HTMLElement[] =
+      stagger && el.children.length > 0
+        ? (Array.from(el.children) as HTMLElement[])
+        : [el];
+
+    const showImmediately = () => {
+      targets.forEach((target) => {
+        target.style.transition = "none";
+        target.style.opacity = "1";
+        target.style.transform = "translateY(0)";
+      });
+    };
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
     if (prefersReducedMotion) {
-      gsap.set(el, { opacity: 1, x: 0, y: 0, scale: 1 });
+      showImmediately();
       return;
     }
 
-    let x = 0;
-    let y = 0;
-    if (direction === "up") y = distance;
-    if (direction === "down") y = -distance;
-    if (direction === "left") x = distance;
-    if (direction === "right") x = -distance;
+    // Elements already in view (or above the fold) on page load render visible immediately
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.9 && rect.bottom > 0) {
+      showImmediately();
+      return;
+    }
+    if (rect.bottom <= 0) {
+      showImmediately();
+      return;
+    }
 
-    const ctx = gsap.context(() => {
-      const targets = stagger && el.children.length > 0 ? Array.from(el.children) : el;
+    const durationMs = Math.min(Math.max(duration * 1000, 150), 600);
+    const baseDelayMs = Math.max(delay * 1000, 0);
+    const staggerMs = stagger ? Math.min(Math.max(stagger * 1000, 0), 80) : 0;
 
-      gsap.fromTo(
-        targets,
-        {
-          opacity: 0.15,
-          x,
-          y,
-          scale: scale !== undefined ? scale : 1,
-        },
-        {
-          opacity: 1,
-          x: 0,
-          y: 0,
-          scale: 1,
-          duration,
-          delay,
-          stagger: stagger || 0,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: el,
-            start,
-            toggleActions: "play none none none",
-            fastScrollEnd: true,
-          },
+    // Set initial hidden state (opacity 0, translateY 24px)
+    targets.forEach((target) => {
+      target.style.opacity = "0";
+      target.style.transform = "translateY(24px)";
+      target.style.willChange = "opacity, transform";
+    });
+
+    const reveal = () => {
+      targets.forEach((target, index) => {
+        const totalDelay = baseDelayMs + index * staggerMs;
+        target.style.transition = `opacity ${durationMs}ms cubic-bezier(0.16, 1, 0.3, 1) ${totalDelay}ms, transform ${durationMs}ms cubic-bezier(0.16, 1, 0.3, 1) ${totalDelay}ms`;
+        target.style.opacity = "1";
+        target.style.transform = "translateY(0)";
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+            reveal();
+            observer.disconnect();
+            break;
+          }
         }
-      );
-    }, el);
+      },
+      {
+        threshold: 0,
+        rootMargin: "0px 0px -10% 0px",
+      }
+    );
+
+    observer.observe(el);
 
     return () => {
-      ctx.revert();
+      observer.disconnect();
     };
-  }, [direction, distance, duration, delay, stagger, scale, start]);
+  }, [duration, delay, stagger]);
 
   const Comp = Component;
 

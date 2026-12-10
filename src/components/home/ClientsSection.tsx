@@ -1,267 +1,113 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import { Building2, ShieldCheck, Lock, ArrowUpRight } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import React from "react";
+import Image from "next/image";
+import { ShieldCheck, Quote } from "lucide-react";
+import { CLIENT_LOGOS, CLIENT_TESTIMONIALS } from "@/config/trust";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 interface ClientsSectionProps {
-  theme?: "light" | "dark";
   showHeading?: boolean;
+  theme?: "light" | "dark";
   embedded?: boolean;
 }
 
-export function ClientsSection({
-  theme = "light",
-  showHeading = true,
-  embedded = false,
-}: ClientsSectionProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const headerRef = useRef<HTMLDivElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
-  const bannerRef = useRef<HTMLDivElement>(null);
-
-  const isDark = theme === "dark";
-
-  const clientCategories = [
-    {
-      title: "Residential Apartment Developers & Housing Projects",
-      scope: "Turnkey multi-story apartment construction, structural RCC frames, and elevation finishes.",
-      slot: "01",
-    },
-    {
-      title: "Independent Multi-Floor Homeowners",
-      scope: "Custom multi-level independent residences, stilt parking, balconies, and terrace pergolas.",
-      slot: "02",
-    },
-    {
-      title: "Retail Flagships & Storefronts",
-      scope: "Exterior ACP cladding, sun control films, and 3D illuminated branding.",
-      slot: "03",
-    },
-    {
-      title: "Institutional Infrastructure",
-      scope: "Structural RCC frameworks, architectural drawings, and MEP execution.",
-      slot: "04",
-    },
-  ];
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const ctx = gsap.context(() => {
-      if (prefersReducedMotion) {
-        const targets = [headerRef.current, gridRef.current?.children, bannerRef.current].filter(Boolean);
-        if (targets.length) {
-          gsap.set(targets, {
-            opacity: 1,
-            y: 0,
-          });
-        }
-        return;
-      }
-
-      const masterTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top 85%",
-          toggleActions: "play none none none",
-          fastScrollEnd: true,
-        },
-        defaults: { ease: "power2.out" },
-      });
-
-      if (headerRef.current) {
-        masterTl.fromTo(
-          headerRef.current,
-          { opacity: 0.2, y: 14 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.4,
-          },
-          0
-        );
-      }
-
-      if (gridRef.current) {
-        masterTl.fromTo(
-          gridRef.current.children,
-          { opacity: 0.2, y: 14 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.42,
-            stagger: 0.04,
-          },
-          0.08
-        );
-      }
-
-      if (bannerRef.current) {
-        masterTl.fromTo(
-          bannerRef.current,
-          { opacity: 0.2, y: 14 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.4,
-          },
-          0.16
-        );
-      }
-    }, section);
-
-    return () => {
-      ctx.revert();
-    };
-  }, []);
-
-  const content = (
-    <>
-      {/* Section Header (Homepage Only) */}
-      {showHeading && (
-        <div ref={headerRef} className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-          <div className="space-y-4 max-w-xl">
-            <div className="inline-flex items-center gap-2.5">
-              <span className="h-px w-6 bg-[#C6A36A]" />
-              <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#C6A36A]">
-                COLLABORATIONS
-              </span>
-            </div>
-
-            <h2 className={`font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight leading-[1.08] ${
-              isDark ? "text-[#F3F0E8]" : "text-[#111315]"
-            }`}>
-              Clients & Enterprise Partners
-            </h2>
-
-            <p className={`text-base font-light leading-relaxed ${
-              isDark ? "text-[#A0A4A8]" : "text-[#4A4F55]"
-            }`}>
-              We collaborate with private property developers, corporate landlords, and commercial procurement boards. Verified portfolio references are shared under institutional confidentiality compliance.
-            </p>
-          </div>
-
-          <div className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs shrink-0 shadow-sm ${
-            isDark
-              ? "border-white/10 bg-[#171A1D]/80 text-[#A0A4A8]"
-              : "border-[#111315]/10 bg-white/70 text-[#4A4F55]"
-          }`}>
-            <Lock className="h-4 w-4 text-[#C6A36A]" />
-            <span>CONFIDENTIALITY & NDA COMPLIANT</span>
-          </div>
-        </div>
-      )}
-
-      {/* Structured Corporate Roster Grid */}
-      <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {clientCategories.map((cat) => (
-          <div
-            key={cat.slot}
-            className={`group relative flex flex-col justify-between rounded-2xl border p-7 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${
-              isDark
-                ? "border-white/10 bg-[#171A1D]/80 backdrop-blur-md hover:border-[#C6A36A]/40 hover:bg-[#1A1E22]"
-                : "border-[#111315]/10 bg-white hover:border-[#C6A36A]/40"
-            }`}
-          >
-            <div>
-              <div className={`flex items-center justify-between text-[11px] font-mono mb-6 ${
-                isDark ? "text-[#A0A4A8]" : "text-[#5A5D62]"
-              }`}>
-                <span>PARTNER SECTOR</span>
-                <span className="text-[#C6A36A] font-bold">[{cat.slot}]</span>
-              </div>
-
-              <div className={`h-12 w-12 rounded-xl border flex items-center justify-center mb-5 transition-colors ${
-                isDark
-                  ? "bg-[#090B0D] border-white/10 text-[#F3F0E8] group-hover:text-[#C6A36A]"
-                  : "bg-[#F5F3EC] border-[#111315]/5 text-[#111315] group-hover:text-[#C6A36A]"
-              }`}>
-                <Building2 className="h-6 w-6" />
-              </div>
-
-              <h3 className={`font-serif text-lg font-normal leading-snug transition-colors group-hover:text-[#C6A36A] ${
-                isDark ? "text-[#F3F0E8]" : "text-[#111315]"
-              }`}>
-                {cat.title}
-              </h3>
-
-              <p className={`mt-2.5 text-xs leading-relaxed ${
-                isDark ? "text-[#A0A4A8]" : "text-[#4A4F55]"
-              }`}>
-                {cat.scope}
-              </p>
-            </div>
-
-            <div className={`mt-6 pt-4 border-t flex items-center justify-between text-[11px] ${
-              isDark ? "border-white/10 text-[#A0A4A8]" : "border-[#111315]/10 text-[#5A5D62]"
-            }`}>
-              <span>Verified Entity</span>
-              <ShieldCheck className="h-4 w-4 text-[#C6A36A]" />
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Commercial Tender Collaboration Banner */}
-      <div ref={bannerRef} className={`mt-12 rounded-2xl border p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm ${
-        isDark
-          ? "border-[#C6A36A]/30 bg-gradient-to-r from-[#171A1D] via-[#171A1D]/90 to-[#090B0D]"
-          : "border-[#111315]/10 bg-white"
-      }`}>
-        <div className="space-y-2">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#C6A36A] block">
-            Institutional & Commercial Tenders
-          </span>
-          <h3 className={`font-serif text-2xl font-normal ${
-            isDark ? "text-[#F3F0E8]" : "text-[#111315]"
-          }`}>
-            Initiate an Institutional Procurement Inquiry
-          </h3>
-          <p className={`text-xs sm:text-sm max-w-xl leading-relaxed ${
-            isDark ? "text-[#A0A4A8]" : "text-[#4A4F55]"
-          }`}>
-            We welcome private developers, architectural studios, and corporate procurement teams to review project documentation and schedule technical presentations.
-          </p>
-        </div>
-
-        <div className="shrink-0">
-          <WhatsAppButton
-            service="general"
-            label="Contact Enterprise Desk"
-            variant="primary"
-            className="rounded-full"
-          />
-        </div>
-      </div>
-    </>
-  );
-
-  if (embedded) {
-    return (
-      <div ref={sectionRef as any} id="clients" className="relative w-full text-[#F3F0E8]">
-        {content}
-      </div>
-    );
+export function ClientsSection({ showHeading = true }: ClientsSectionProps) {
+  if (CLIENT_LOGOS.length === 0 && CLIENT_TESTIMONIALS.length === 0) {
+    return null;
   }
 
   return (
     <section
-      ref={sectionRef}
       id="clients"
-      className={
-        isDark
-          ? "relative py-4 text-[#F3F0E8] overflow-hidden"
-          : "relative py-28 bg-[#F5F3EC] text-[#111315] overflow-hidden"
-      }
+      className="relative w-full py-16 lg:py-24 bg-[#FAF9F6] text-[#252525] overflow-hidden border-t border-[#C5A253]/20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {content}
+        {/* Header + NDA Badge */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          {showHeading && (
+            <SectionHeading
+              badge="OUR CLIENTS"
+              title="Trusted by Leading Enterprises & Homeowners"
+              subtitle="We work with developers, landlords and homeowners across Hyderabad, with full confidentiality."
+              className="max-w-2xl"
+            />
+          )}
+
+          <div className="inline-flex items-center gap-2 self-start lg:self-end rounded-full border border-[#C5A253]/35 bg-white px-4 py-2 text-xs font-medium text-[#252525] shadow-sm shrink-0">
+            <ShieldCheck className="h-4 w-4 text-[#C5A253]" />
+            <span>Confidentiality &amp; NDA compliant</span>
+          </div>
+        </div>
+
+        {/* Client Logo Marquee */}
+        {CLIENT_LOGOS.length > 0 && (
+          <div className="clients-marquee-viewport relative w-full overflow-hidden py-4 mb-14 border-y border-[#C5A253]/20 bg-white/70 rounded-xl">
+            <div className="clients-marquee-track flex w-max items-center gap-6 px-4">
+              {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((client, idx) => (
+                <div
+                  key={`${client.name}-${idx}`}
+                  aria-hidden={idx >= CLIENT_LOGOS.length}
+                  className="group flex h-20 w-52 shrink-0 items-center justify-center rounded-xl border border-[#C5A253]/20 bg-white px-5 transition-all duration-300 hover:border-[#C5A253]/60 hover:shadow-md grayscale hover:grayscale-0"
+                >
+                  {client.logo ? (
+                    <Image
+                      src={client.logo}
+                      alt={client.name}
+                      width={140}
+                      height={48}
+                      className="max-h-10 w-auto object-contain opacity-80 group-hover:opacity-100 transition-opacity"
+                    />
+                  ) : (
+                    <div className="text-center">
+                      <span className="font-serif text-sm font-semibold tracking-wide text-[#333333] group-hover:text-[#A48337] transition-colors block">
+                        {client.name}
+                      </span>
+                      <span className="text-[10px] font-medium uppercase tracking-wider text-[#777777] block mt-0.5">
+                        {client.sector}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Client Testimonials */}
+        {CLIENT_TESTIMONIALS.length > 0 && (
+          <ScrollReveal
+            stagger={0.08}
+            className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8"
+          >
+            {CLIENT_TESTIMONIALS.map((item) => (
+              <div
+                key={item.name}
+                className="flex flex-col justify-between rounded-2xl border border-[#C5A253]/25 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-[#C5A253]/50"
+              >
+                <div className="space-y-4">
+                  <Quote className="h-6 w-6 text-[#C5A253]/70" />
+                  <p className="text-sm text-[#555555] leading-relaxed">
+                    &ldquo;{item.quote}&rdquo;
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-[#C5A253]/15">
+                  <div className="font-serif text-base font-normal text-[#252525]">
+                    {item.name}
+                  </div>
+                  <div className="text-xs font-medium text-[#A48337] mt-0.5">
+                    {item.role}
+                  </div>
+                  <div className="text-[11px] text-[#666666] mt-0.5">
+                    {item.project}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </ScrollReveal>
+        )}
       </div>
     </section>
   );

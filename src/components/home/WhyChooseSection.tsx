@@ -3,7 +3,6 @@
 import React, { useEffect, useRef } from "react";
 import { CheckCircle2, ShieldCheck, Layers, Users, Sparkles } from "lucide-react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export function WhyChooseSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -98,23 +97,23 @@ export function WhyChooseSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-28 bg-[#111315] text-[#F3F0E8] overflow-hidden border-t border-white/5"
+      className="relative py-16 bg-[#FFFFFF] text-[#252525] overflow-hidden border-t border-[#C5A253]/15"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div ref={headerRef} className="max-w-2xl mb-16 space-y-4">
           <div className="inline-flex items-center gap-2.5">
-            <span className="h-px w-6 bg-[#C6A36A]" />
-            <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#C6A36A]">
+            <span className="h-px w-6 bg-[#C5A253]" />
+            <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#C5A253]">
               OUR FOUNDATION
             </span>
           </div>
 
-          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#F3F0E8] leading-[1.08]">
+          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#252525] leading-[1.08]">
             Driven by Design. Built on Trust.
           </h2>
 
-          <p className="text-base text-[#A0A4A8] font-light leading-relaxed">
+          <p className="text-base text-[#666666] font-light leading-relaxed">
             Our multidisciplinary practice is guided by four fundamental architectural and engineering principles.
           </p>
         </div>
@@ -126,28 +125,28 @@ export function WhyChooseSection() {
             return (
               <div
                 key={item.title}
-                className="group relative flex flex-col justify-between rounded-2xl border border-white/10 bg-[#16191D] p-7 transition-all duration-300 hover:border-[#C6A36A]/40 hover:bg-[#1A1E22]"
+                className="group relative flex flex-col justify-between rounded-2xl border border-[#C5A253]/25 bg-white p-7 shadow-sm transition-all duration-300 hover:border-[#C5A253]/50 hover:bg-[#FAF9F6] hover:shadow-lg"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0A0C0E] border border-white/10 text-[#C6A36A] group-hover:border-[#C6A36A]/40 transition-colors">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FAF9F6] border border-[#C5A253]/25 text-[#C5A253] group-hover:border-[#C5A253]/40 transition-colors">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <span className="text-xs font-mono text-[#A0A4A8]">
+                    <span className="text-xs font-mono text-[#666666]">
                       [{item.number}]
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-xl font-normal text-[#F3F0E8] group-hover:text-[#C6A36A] transition-colors">
+                  <h3 className="font-serif text-xl font-normal text-[#252525] group-hover:text-[#C5A253] transition-colors">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-xs text-[#A0A4A8] leading-relaxed">
+                  <p className="mt-3 text-xs text-[#666666] leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-white/5 flex items-center gap-2 text-[11px] text-[#C6A36A]">
+                <div className="mt-6 pt-4 border-t border-[#C5A253]/15 flex items-center gap-2 text-[11px] text-[#C5A253]">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   <span>Verified Standard</span>
                 </div>

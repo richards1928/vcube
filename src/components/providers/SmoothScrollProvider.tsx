@@ -184,7 +184,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     options?: { offset?: number; duration?: number }
   ) => {
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target as any, {
+      lenisRef.current.scrollTo(target, {
         offset: options?.offset ?? -80,
         duration: options?.duration ?? 1.15,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),

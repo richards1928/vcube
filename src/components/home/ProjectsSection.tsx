@@ -5,9 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, AlertCircle } from "lucide-react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SITE_CONFIG, ProjectItem } from "@/config/site";
+import { SITE_CONFIG } from "@/config/site";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { CapabilityChip } from "@/components/ui/CapabilityChip";
 
 interface ProjectsSectionProps {
   limit?: number;
@@ -149,7 +149,7 @@ export function ProjectsSection({
 
   if (embedded) {
     return (
-      <div ref={sectionRef as any} id="projects" className="relative w-full text-[#F3F0E8]">
+      <div ref={sectionRef as React.RefObject<HTMLDivElement>} id="projects" className="relative w-full text-[#252525]">
         {/* Filter Tabs */}
         <div ref={filterBarRef} className="flex items-center gap-2 overflow-x-auto pb-4 mb-10 no-scrollbar">
           {filterTabs.map((tab) => {
@@ -160,8 +160,8 @@ export function ProjectsSection({
                 onClick={() => setActiveFilter(tab.id)}
                 className={`rounded-full px-5 py-2 text-xs font-medium tracking-wider uppercase transition-all whitespace-nowrap ${
                   isActive
-                    ? "bg-[#C6A36A] text-black font-semibold shadow-md"
-                    : "bg-[#171A1D] text-[#A0A4A8] hover:text-[#F3F0E8] border border-white/10"
+                    ? "bg-[#C5A253] text-black font-semibold shadow-md"
+                    : "bg-[#FFFFFF] text-[#666666] hover:text-[#252525] border border-[#C5A253]/25"
                 }`}
               >
                 {tab.label}
@@ -180,11 +180,11 @@ export function ProjectsSection({
             return (
               <div
                 key={project.id}
-                className="group rounded-2xl overflow-hidden border transition-all duration-300 flex flex-col justify-between bg-[#171A1D] border-white/10 hover:border-[#C6A36A]/40"
+                className="group rounded-2xl overflow-hidden border transition-all duration-300 flex flex-col justify-between bg-[#FFFFFF] border-[#C5A253]/25 hover:border-[#C5A253]/40"
               >
                 <div>
                   {/* Visual Image Header */}
-                  <div className="relative aspect-16-11 w-full overflow-hidden bg-[#0A0C0E]">
+                  <div className="relative aspect-16-11 w-full overflow-hidden bg-[#FAF9F6]">
                     <Image
                       src={imageSrc}
                       alt={project.title}
@@ -196,7 +196,7 @@ export function ProjectsSection({
 
                     {/* Category Pill */}
                     <div className="absolute top-4 left-4 z-10">
-                      <span className="rounded-full bg-black/60 backdrop-blur-md px-3 py-1 text-[10px] font-mono uppercase tracking-widest text-[#F3F0E8] border border-white/20">
+                      <span className="rounded-full bg-black/60 backdrop-blur-md px-3 py-1 text-[10px] font-mono uppercase tracking-widest text-[#252525] border border-white/20">
                         {project.category}
                       </span>
                     </div>
@@ -206,7 +206,7 @@ export function ProjectsSection({
                       {project.scope.slice(0, 2).map((s, idx) => (
                         <span
                           key={idx}
-                          className="rounded bg-black/70 backdrop-blur-sm px-2 py-0.5 text-[9px] font-mono text-[#C6A36A]"
+                          className="rounded bg-black/70 backdrop-blur-sm px-2 py-0.5 text-[9px] font-mono text-[#C5A253]"
                         >
                           {s}
                         </span>
@@ -216,23 +216,23 @@ export function ProjectsSection({
 
                   {/* Content */}
                   <div className="p-6">
-                    <span className="text-[11px] font-mono uppercase tracking-widest block mb-1.5 text-[#C6A36A]">
+                    <span className="text-[11px] font-mono uppercase tracking-widest block mb-1.5 text-[#C5A253]">
                       {project.categoryLabel}
                     </span>
 
-                    <h3 className="text-xl font-medium tracking-tight mb-2.5 transition-colors text-[#F3F0E8] group-hover:text-[#C6A36A]">
+                    <h3 className="text-xl font-medium tracking-tight mb-2.5 transition-colors text-[#252525] group-hover:text-[#C5A253]">
                       {project.title}
                     </h3>
 
-                    <p className="text-xs line-clamp-3 leading-relaxed text-[#A0A4A8]">
+                    <p className="text-xs line-clamp-3 leading-relaxed text-[#666666]">
                       {project.description}
                     </p>
                   </div>
                 </div>
 
                 {/* Bottom WhatsApp Button */}
-                <div className="p-6 pt-0 border-t mt-4 pt-4 flex items-center justify-between border-white/10">
-                  <span className="text-[11px] font-mono text-[#A0A4A8]">
+                <div className="p-6 pt-0 border-t mt-4 pt-4 flex items-center justify-between border-[#C5A253]/25">
+                  <span className="text-[11px] font-mono text-[#666666]">
                     Concept Study
                   </span>
                   <WhatsAppButton
@@ -255,8 +255,8 @@ export function ProjectsSection({
       id="projects"
       className={
         isDark
-          ? "relative py-4 text-[#F3F0E8] overflow-hidden"
-          : "relative py-28 bg-[#F5F3EC] text-[#111315] overflow-hidden"
+          ? "relative py-4 text-[#252525] overflow-hidden"
+          : "relative py-16 bg-[#FAF9F6] text-[#252525] overflow-hidden"
       }
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -265,20 +265,18 @@ export function ProjectsSection({
           <div ref={headerRef} className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="space-y-4 max-w-xl">
               <div className="inline-flex items-center gap-2.5">
-                <span className="h-px w-6 bg-[#C6A36A]" />
-                <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#C6A36A]">
+                <span className="h-px w-6 bg-[#C5A253]" />
+                <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#C5A253]">
                   FEATURED RESIDENTIAL & COMMERCIAL WORK
                 </span>
               </div>
 
-              <h2 className={`font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight leading-[1.08] ${
-                isDark ? "text-[#F3F0E8]" : "text-[#111315]"
-              }`}>
+              <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight leading-[1.08] text-[#252525]">
                 Real Spaces. Real Impact.
               </h2>
 
               <p className={`text-base font-light leading-relaxed ${
-                isDark ? "text-[#A0A4A8]" : "text-[#4A4F55]"
+                isDark ? "text-[#666666]" : "text-[#4A4F55]"
               }`}>
                 Explore our architectural portfolio spanning residential apartment developments, multi-level independent houses, residential interiors, and commercial projects.
               </p>
@@ -287,10 +285,10 @@ export function ProjectsSection({
             {/* Development Disclosure Notice */}
             <div className={`flex items-center gap-2 rounded-xl border p-3 text-xs max-w-xs shrink-0 shadow-sm ${
               isDark
-                ? "border-white/10 bg-[#171A1D]/80 text-[#A0A4A8]"
-                : "border-[#111315]/10 bg-white/70 text-[#4A4F55]"
+                ? "border-[#C5A253]/25 bg-[#FFFFFF]/80 text-[#666666]"
+                : "border-[#FFFFFF]/10 bg-white/70 text-[#4A4F55]"
             }`}>
-              <AlertCircle className="h-4 w-4 text-[#C6A36A] shrink-0" />
+              <AlertCircle className="h-4 w-4 text-[#C5A253] shrink-0" />
               <span>Development Demonstration: Demonstrating capabilities pending client case study assets.</span>
             </div>
           </div>
@@ -298,19 +296,19 @@ export function ProjectsSection({
 
         {/* Working Filter Tabs */}
         <div ref={filterBarRef} className={`flex flex-wrap items-center gap-2 mb-12 border-b pb-4 ${
-          isDark ? "border-white/10" : "border-[#111315]/10"
+          isDark ? "border-[#C5A253]/25" : "border-[#FFFFFF]/10"
         }`}>
           {filterTabs.map((tab) => {
             const isActive = activeFilter === tab.id;
             let tabClasses = "";
             if (isDark) {
               tabClasses = isActive
-                ? "bg-[#C6A36A] text-[#090B0D] font-semibold shadow-md"
-                : "bg-transparent text-[#A0A4A8] hover:text-[#F3F0E8] hover:bg-white/5";
+                ? "bg-[#C5A253] text-[#FFFFFF] font-semibold shadow-md"
+                : "bg-transparent text-[#666666] hover:text-[#252525] hover:bg-[#FAF9F6]";
             } else {
               tabClasses = isActive
-                ? "bg-[#111315] text-[#F3F0E8] font-semibold shadow-md"
-                : "bg-transparent text-[#4A4F55] hover:text-[#111315] hover:bg-black/5";
+                ? "bg-[#FFFFFF] text-[#252525] font-semibold shadow-md"
+                : "bg-transparent text-[#4A4F55] hover:text-[#252525] hover:bg-black/5";
             }
 
             return (
@@ -329,71 +327,46 @@ export function ProjectsSection({
         <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {displayProjects.map((project) => {
             const imageSrc = projectImages[project.id] || "/images/hero-indian-morning.webp";
+
             return (
               <div
                 key={project.id}
-                className={`group relative flex flex-col justify-between rounded-2xl border overflow-hidden shadow-sm transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 ${
-                  isDark
-                    ? "border-white/10 bg-[#171A1D]/80 backdrop-blur-md hover:border-[#C6A36A]/40 hover:bg-[#1A1E22]"
-                    : "border-[#111315]/10 bg-white hover:border-[#C6A36A]/40"
-                }`}
+                className="group relative flex flex-col justify-between rounded-2xl border border-[#C5A253]/25 bg-white overflow-hidden shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:border-[#C5A253]/50"
               >
                 <div>
-                  {/* Top Image Banner */}
-                  <div style={{ aspectRatio: "16 / 11" }} className="relative aspect-16-11 w-full overflow-hidden bg-[#16191D]">
+                  {/* Top Image Banner (4:3) */}
+                  <div style={{ aspectRatio: "4 / 3" }} className="relative aspect-4-3 w-full overflow-hidden bg-[#FAF9F6]">
                     <Image
                       src={imageSrc}
                       alt={project.title}
                       width={600}
-                      height={412}
+                      height={450}
                       sizes="(max-width: 1024px) 100vw, 33vw"
-                      className="w-full h-auto aspect-[16/11] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="w-full h-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-105"
                     />
-                    {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                    {/* Subtle Bottom Gradient */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
 
                     {/* Category Tag */}
-                    <div className="absolute top-4 left-4 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-mono tracking-wider text-[#C6A36A] border border-white/10">
+                    <div className="absolute top-3.5 left-3.5 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-mono tracking-wider text-[#D6BC83] border border-[#C5A253]/30">
                       {project.categoryLabel}
-                    </div>
-
-                    {/* Status Pill */}
-                    <div className="absolute bottom-4 left-4 text-[#F3F0E8]">
-                      <span className="text-[10px] font-mono tracking-wider opacity-80 block">
-                        YEAR {project.year} · DEMO ARCHIVE
-                      </span>
                     </div>
                   </div>
 
                   {/* Content */}
                   <div className="p-6 space-y-3">
-                    <h3 className={`font-serif text-xl sm:text-2xl font-normal leading-snug transition-colors group-hover:text-[#C6A36A] ${
-                      isDark ? "text-[#F3F0E8]" : "text-[#111315]"
-                    }`}>
+                    <h3 className="font-serif text-xl sm:text-2xl font-normal leading-snug text-[#252525] transition-colors duration-300 group-hover:text-[#A48337]">
                       {project.title}
                     </h3>
 
-                    <p className={`text-xs leading-relaxed line-clamp-2 ${
-                      isDark ? "text-[#A0A4A8]" : "text-[#4A4F55]"
-                    }`}>
+                    <p className="text-sm text-[#555555] leading-relaxed line-clamp-3">
                       {project.description}
                     </p>
 
                     {/* Scope Tags */}
-                    <div className={`pt-3 border-t flex flex-wrap gap-1.5 ${
-                      isDark ? "border-white/10" : "border-[#111315]/10"
-                    }`}>
+                    <div className="pt-3 border-t border-[#C5A253]/25 flex flex-wrap gap-1.5">
                       {project.scope.map((tag) => (
-                        <span
-                          key={tag}
-                          className={`rounded px-2 py-0.5 text-[10px] font-medium border ${
-                            isDark
-                              ? "bg-[#090B0D] text-[#C6A36A] border-[#C6A36A]/20"
-                              : "bg-[#F5F3EC] text-[#111315] border-[#111315]/5"
-                          }`}
-                        >
-                          {tag}
-                        </span>
+                        <CapabilityChip key={tag} label={tag} />
                       ))}
                     </div>
                   </div>
@@ -401,10 +374,10 @@ export function ProjectsSection({
 
                 {/* Bottom WhatsApp Button */}
                 <div className={`p-6 pt-0 border-t mt-4 pt-4 flex items-center justify-between ${
-                  isDark ? "border-white/10" : "border-[#111315]/10"
+                  isDark ? "border-[#C5A253]/25" : "border-[#FFFFFF]/10"
                 }`}>
                   <span className={`text-[11px] font-mono ${
-                    isDark ? "text-[#A0A4A8]" : "text-[#5A5D62]"
+                    isDark ? "text-[#666666]" : "text-[#5A5D62]"
                   }`}>
                     Concept Study
                   </span>
@@ -424,7 +397,7 @@ export function ProjectsSection({
           <div className="mt-16 text-center">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 rounded-full border border-[#111315] bg-transparent px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#111315] transition-all duration-300 hover:bg-[#111315] hover:text-[#F3F0E8] active:scale-[0.98]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#252525] px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-white shadow-md transition-all duration-300 hover:bg-[#C5A253] hover:text-white active:scale-[0.98]"
             >
               <span>View Full Project Archive</span>
               <ArrowUpRight className="h-4 w-4" />

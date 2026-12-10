@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Sparkles, Building2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 
 interface HeroSpotlightItem {
   id: string;
@@ -77,7 +77,7 @@ export function BrandingHeroSpotlight() {
   };
 
   return (
-    <div className="relative w-full h-[460px] sm:h-[520px] lg:h-[580px] rounded-xl border border-white/10 bg-[#121417] overflow-hidden shadow-2xl group">
+    <div className="relative w-full h-[460px] sm:h-[520px] lg:h-[580px] rounded-xl border border-[#C5A253]/25 bg-[#FAF9F6] overflow-hidden shadow-2xl group">
       {/* Background Image with Crossfade */}
       {HERO_SPOTLIGHT_ITEMS.map((item, idx) => (
         <div
@@ -98,19 +98,19 @@ export function BrandingHeroSpotlight() {
       ))}
 
       {/* Deep Gradient Overlay */}
-      <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#090B0D] via-[#090B0D]/30 to-black/20" />
+      <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#FFFFFF] via-[#FFFFFF]/30 to-black/20" />
 
       {/* Top Badges */}
       <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between">
-        <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/70 backdrop-blur-md px-3.5 py-1 text-xs font-mono text-[#C6A36A]">
-          <Sparkles className="h-3 w-3 text-[#C6A36A]" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/70 backdrop-blur-md px-3.5 py-1 text-xs font-mono text-[#C5A253]">
+          <Sparkles className="h-3 w-3 text-[#C5A253]" />
           <span>FEATURED ON-SITE INSTALLATION</span>
         </div>
 
         {/* Reference Counter & Arrow Controls */}
         <div className="flex items-center gap-3 bg-black/75 backdrop-blur-md border border-white/15 rounded-full px-3 py-1">
-          <span className="text-xs font-mono text-[#F3F0E8]">
-            <span className="text-[#C6A36A] font-bold">{current.number}</span>
+          <span className="text-xs font-mono text-[#252525]">
+            <span className="text-[#C5A253] font-bold">{current.number}</span>
             <span className="text-white/40"> / </span>
             <span>04</span>
           </span>
@@ -135,16 +135,16 @@ export function BrandingHeroSpotlight() {
       </div>
 
       {/* Bottom Info Card */}
-      <div className="absolute bottom-4 left-4 right-4 z-20 rounded-lg border border-white/10 bg-[#090B0D]/85 backdrop-blur-md p-4 sm:p-5">
+      <div className="absolute bottom-4 left-4 right-4 z-20 rounded-lg border border-[#C5A253]/25 bg-[#FFFFFF]/85 backdrop-blur-md p-4 sm:p-5">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C6A36A]" />
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#C6A36A]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C5A253]" />
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#C5A253]">
                 {current.category}
               </span>
             </div>
-            <h4 className="text-base sm:text-lg font-serif font-normal text-[#F3F0E8] leading-snug">
+            <h4 className="text-base sm:text-lg font-serif font-normal text-[#252525] leading-snug">
               {current.title}
             </h4>
             <p className="text-xs text-[#8C929A] font-mono">
@@ -153,10 +153,10 @@ export function BrandingHeroSpotlight() {
           </div>
 
           <div className="shrink-0 text-right">
-            <span className="text-[9px] font-mono text-[#C6A36A] uppercase tracking-wider block">
+            <span className="text-[9px] font-mono text-[#C5A253] uppercase tracking-wider block">
               EXECUTION
             </span>
-            <span className="text-xs font-mono text-[#F3F0E8] font-bold">
+            <span className="text-xs font-mono text-[#252525] font-bold">
               VERIFIED
             </span>
           </div>

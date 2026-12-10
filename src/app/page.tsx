@@ -2,6 +2,7 @@ import React from "react";
 import { HeroSection } from "@/components/home/HeroSection";
 import { AboutSection } from "@/components/home/AboutSection";
 import { ServicesPreviewSection } from "@/components/home/ServicesPreviewSection";
+import { ProcessTimelineSection } from "@/components/home/ProcessTimelineSection";
 import { ArchitecturalVisionSection } from "@/components/home/ArchitecturalVisionSection";
 import { ProjectsSection } from "@/components/home/ProjectsSection";
 import { WhyChooseSection } from "@/components/home/WhyChooseSection";
@@ -18,8 +19,11 @@ export default function HomePage() {
       {/* 2. About Vcube (Warm Ivory Asymmetrical Composition) */}
       <AboutSection />
 
-      {/* 3. Our Services (Dark Charcoal Image-Led Cards) */}
+      {/* 3. Our Services */}
       <ServicesPreviewSection />
+
+      {/* 3b. How We Work Process Timeline */}
+      <ProcessTimelineSection />
 
       {/* 4. Built With Vision. Executed With Precision. (Editorial Architectural Photography Showcase) */}
       <ArchitecturalVisionSection />

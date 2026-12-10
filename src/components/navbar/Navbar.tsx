@@ -3,9 +3,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X, ArrowUpRight, MessageSquare } from "lucide-react";
+import { ChevronDown, Menu, X, MessageSquare } from "lucide-react";
 import gsap from "gsap";
-import { SITE_CONFIG, generateWhatsAppLink } from "@/config/site";
+import { generateWhatsAppLink } from "@/config/site";
 import { Logo } from "@/components/ui/Logo";
 
 export function Navbar() {
@@ -66,10 +66,12 @@ export function Navbar() {
     };
   }, []);
 
-  useEffect(() => {
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
     setServicesDropdownOpen(false);
     setMobileMenuOpen(false);
-  }, [pathname]);
+  }
 
   if (pathname?.startsWith("/design-preview")) {
     return null;
@@ -117,8 +119,8 @@ export function Navbar() {
       ref={headerRef}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-[#090B0D]/95 backdrop-blur-md border-b border-white/10 py-3 shadow-xl"
-          : "bg-gradient-to-b from-[#090B0D]/90 via-[#090B0D]/40 to-transparent py-4 sm:py-5"
+          ? "bg-white/95 backdrop-blur-md border-b border-[#C5A253]/25 py-3 shadow-sm"
+          : "bg-white/90 backdrop-blur-md border-b border-[#C5A253]/15 py-4 sm:py-5"
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -148,16 +150,16 @@ export function Navbar() {
                         }}
                         aria-expanded={servicesDropdownOpen}
                         aria-haspopup="true"
-                        className={`flex items-center gap-1 text-[13px] tracking-wide font-normal transition-colors py-2 cursor-pointer ${
+                        className={`flex items-center gap-1 text-[13px] tracking-wide font-medium transition-colors py-2 cursor-pointer ${
                           pathname.startsWith("/services")
-                            ? "text-[#C6A36A]"
-                            : "text-[#F3F0E8]/85 hover:text-[#C6A36A]"
+                            ? "text-[#C5A253]"
+                            : "text-[#252525] hover:text-[#C5A253]"
                         }`}
                       >
                         <span>{item.label}</span>
                         <ChevronDown
                           className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                            servicesDropdownOpen ? "rotate-180 text-[#C6A36A]" : ""
+                            servicesDropdownOpen ? "rotate-180 text-[#C5A253]" : ""
                           }`}
                         />
                       </button>
@@ -165,7 +167,7 @@ export function Navbar() {
                       {/* Clean Dropdown Panel */}
                       {servicesDropdownOpen && (
                         <div
-                          className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-72 rounded-xl border border-white/10 bg-[#111315]/98 p-3 shadow-2xl backdrop-blur-xl animate-in fade-in slide-from-top-2 z-50"
+                          className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-72 rounded-xl border border-[#C5A253]/25 bg-white p-3 shadow-xl backdrop-blur-xl animate-in fade-in slide-from-top-2 z-50"
                           role="menu"
                         >
                           <div className="space-y-1">
@@ -174,13 +176,13 @@ export function Navbar() {
                                 key={sub.label}
                                 href={sub.href}
                                 onClick={() => setServicesDropdownOpen(false)}
-                                className="group block rounded-lg p-2.5 transition-all hover:bg-white/5"
+                                className="group block rounded-lg p-2.5 transition-all hover:bg-[#FAF9F6]"
                                 role="menuitem"
                               >
-                                <div className="text-sm font-medium text-[#F3F0E8] group-hover:text-[#C6A36A] transition-colors">
+                                <div className="text-sm font-medium text-[#252525] group-hover:text-[#C5A253] transition-colors">
                                   {sub.label}
                                 </div>
-                                <p className="text-[11px] text-[#A0A4A8] line-clamp-1 mt-0.5">
+                                <p className="text-[11px] text-[#777777] line-clamp-1 mt-0.5">
                                   {sub.desc}
                                 </p>
                               </Link>
@@ -199,15 +201,15 @@ export function Navbar() {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className={`text-[13px] tracking-wide font-normal transition-colors relative py-1 ${
+                    className={`text-[13px] tracking-wide font-medium transition-colors relative py-1 ${
                       isActive
-                        ? "text-[#C6A36A]"
-                        : "text-[#F3F0E8]/85 hover:text-[#C6A36A]"
+                        ? "text-[#C5A253]"
+                        : "text-[#252525] hover:text-[#C5A253]"
                     }`}
                   >
                     {item.label}
                     {isActive && (
-                      <span className="absolute bottom-0 left-0 right-0 h-px bg-[#C6A36A]" />
+                      <span className="absolute bottom-0 left-0 right-0 h-px bg-[#C5A253]" />
                     )}
                   </Link>
                 );
@@ -218,7 +220,7 @@ export function Navbar() {
             <div className="hidden sm:flex items-center">
               <button
                 onClick={handleWhatsAppEnquiry}
-                className="inline-flex items-center gap-2 rounded-full border border-[#25D366]/40 bg-[#16191D]/90 px-4 py-2 text-xs font-semibold text-[#F3F0E8] transition-all duration-300 hover:border-[#25D366] hover:bg-[#25D366]/15 hover:text-[#25D366] active:scale-[0.98] shadow-sm backdrop-blur-sm"
+                className="inline-flex items-center gap-2 rounded-full border border-[#C5A253]/50 bg-[#FAF9F6] px-4 py-2 text-xs font-semibold text-[#252525] transition-all duration-300 hover:border-[#C5A253] hover:bg-[#C5A253] hover:text-white active:scale-[0.98] shadow-sm"
               >
                 <MessageSquare className="h-3.5 w-3.5 text-[#25D366]" />
                 <span>WhatsApp Enquiry</span>
@@ -228,7 +230,7 @@ export function Navbar() {
             {/* Mobile Hamburger Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#171A1D] text-[#F3F0E8] hover:text-[#C6A36A] transition-colors shrink-0"
+              className="lg:hidden flex h-9 w-9 items-center justify-center rounded-lg border border-[#C5A253]/30 bg-[#FAF9F6] text-[#252525] hover:text-[#C5A253] transition-colors shrink-0"
               aria-label="Toggle Mobile Menu"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -239,22 +241,22 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-white/10 bg-[#090B0D]/98 px-6 py-6 backdrop-blur-2xl animate-in slide-in-from-top duration-300">
+        <div className="lg:hidden border-b border-[#C5A253]/20 bg-white/98 px-6 py-6 backdrop-blur-2xl animate-in slide-in-from-top duration-300 shadow-xl">
           <div className="flex flex-col space-y-4">
             {/* Mobile Drawer Brand Header */}
-            <div className="pb-3 border-b border-white/10 flex items-center justify-between">
+            <div className="pb-3 border-b border-[#C5A253]/15 flex items-center justify-between">
               <div onClick={() => setMobileMenuOpen(false)}>
                 <Logo variant="drawer" />
               </div>
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C6A36A]">
+              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C5A253]">
                 Navigation
               </span>
             </div>
             {navLinks.map((item) => {
               if (item.hasDropdown) {
                 return (
-                  <div key={item.label} className="space-y-2 border-b border-white/5 pb-3">
-                    <span className="text-xs uppercase tracking-widest text-[#A0A4A8] font-semibold">
+                  <div key={item.label} className="space-y-2 border-b border-black/5 pb-3">
+                    <span className="text-xs uppercase tracking-widest text-[#777777] font-semibold">
                       {item.label}
                     </span>
                     <div className="grid grid-cols-1 gap-2 pl-2 pt-1">
@@ -263,7 +265,7 @@ export function Navbar() {
                           key={sub.label}
                           href={sub.href}
                           onClick={() => setMobileMenuOpen(false)}
-                          className="py-1 text-sm text-[#F3F0E8] hover:text-[#C6A36A]"
+                          className="py-1 text-sm text-[#252525] hover:text-[#C5A253]"
                         >
                           {sub.label}
                         </Link>
@@ -278,8 +280,8 @@ export function Navbar() {
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`text-sm py-1.5 border-b border-white/5 ${
-                    pathname === item.href ? "text-[#C6A36A]" : "text-[#F3F0E8]"
+                  className={`text-sm py-1.5 border-b border-black/5 ${
+                    pathname === item.href ? "text-[#C5A253] font-medium" : "text-[#252525]"
                   }`}
                 >
                   {item.label}
@@ -293,7 +295,7 @@ export function Navbar() {
                   setMobileMenuOpen(false);
                   handleWhatsAppEnquiry();
                 }}
-                className="w-full flex items-center justify-center gap-2 rounded-full border border-[#25D366]/40 bg-[#171A1D] py-3 text-xs font-semibold uppercase tracking-wider text-[#F3F0E8] hover:border-[#25D366] hover:bg-[#25D366]/15 hover:text-[#25D366] transition-colors"
+                className="w-full flex items-center justify-center gap-2 rounded-full border border-[#C5A253]/50 bg-[#FAF9F6] py-3 text-xs font-semibold uppercase tracking-wider text-[#252525] hover:border-[#C5A253] hover:bg-[#C5A253] hover:text-white transition-colors"
               >
                 <MessageSquare className="h-4 w-4 text-[#25D366]" />
                 <span>WhatsApp Enquiry</span>

@@ -39,7 +39,7 @@ export function PreviewExpertise() {
   }, []);
 
   const handleServiceInquiry = (serviceSlug: string) => {
-    const url = generateWhatsAppLink({ service: serviceSlug as any });
+    const url = generateWhatsAppLink({ service: serviceSlug });
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
