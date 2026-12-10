@@ -43,7 +43,7 @@ export function ArchitecturalVisionSection({
       <div className="absolute top-1/4 -left-48 w-96 h-96 bg-[#C5A253]/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/4 -right-48 w-96 h-96 bg-[#1651B3]/5 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Section Header */}
         <div className="max-w-3xl space-y-4 mb-16 sm:mb-24">
           <ScrollReveal direction="up" distance={12} duration={0.4}>
@@ -53,7 +53,7 @@ export function ArchitecturalVisionSection({
           </ScrollReveal>
 
           <ScrollReveal direction="up" distance={14} duration={0.45} delay={0.03}>
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light tracking-tight text-[#252525] font-serif leading-[1.1]">
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#252525] font-serif leading-[1.1]">
               BUILT WITH VISION. <br />
               <span className="text-[#85651F] font-normal">EXECUTED WITH PRECISION.</span>
             </h2>

@@ -103,7 +103,7 @@ export function AboutSection() {
       id="about"
       className="relative py-16 bg-[#FAF9F6] text-[#252525] overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Narrative */}
           <div ref={narrativeRef} className="lg:col-span-6 space-y-6 lg:space-y-8">
@@ -116,7 +116,7 @@ export function AboutSection() {
             </div>
 
             {/* Headline in Elegant Serif */}
-            <h2 className="about-heading font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#252525] leading-[1.1]">
+            <h2 className="about-heading font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#252525] leading-[1.1]">
               Building More Than Structures.
             </h2>
 

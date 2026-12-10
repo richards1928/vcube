@@ -99,7 +99,7 @@ export function WhyChooseSection() {
       ref={sectionRef}
       className="relative py-16 bg-[#FFFFFF] text-[#252525] overflow-hidden border-t border-[#C5A253]/15"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Section Header */}
         <div ref={headerRef} className="max-w-2xl mb-16 space-y-4">
           <div className="inline-flex items-center gap-2.5">
@@ -109,7 +109,7 @@ export function WhyChooseSection() {
             </span>
           </div>
 
-          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#252525] leading-[1.08]">
+          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#252525] leading-[1.08]">
             Driven by Design. Built on Trust.
           </h2>
 
@@ -137,7 +137,7 @@ export function WhyChooseSection() {
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-xl font-normal text-[#252525] group-hover:text-[#85651F] transition-colors">
+                  <h3 className="font-serif text-xl font-semibold text-[#252525] group-hover:text-[#85651F] transition-colors">
                     {item.title}
                   </h3>
 

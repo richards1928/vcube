@@ -12,6 +12,7 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
+  const [isServicesInView, setIsServicesInView] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const servicesDropdownRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -73,6 +74,41 @@ export function Navbar() {
     setMobileMenuOpen(false);
   }
 
+  useEffect(() => {
+    if (pathname !== "/") {
+      setIsServicesInView(false);
+      return;
+    }
+
+    const syncHash = () => {
+      if (window.location.hash === "#services") {
+        setIsServicesInView(true);
+      }
+    };
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+
+    const servicesEl = document.getElementById("services");
+    if (!servicesEl) {
+      return () => window.removeEventListener("hashchange", syncHash);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          setIsServicesInView(entry.isIntersecting);
+        }
+      },
+      { threshold: 0.2, rootMargin: "-80px 0px -30% 0px" }
+    );
+    observer.observe(servicesEl);
+
+    return () => {
+      window.removeEventListener("hashchange", syncHash);
+      observer.disconnect();
+    };
+  }, [pathname]);
+
   if (pathname?.startsWith("/design-preview")) {
     return null;
   }
@@ -123,7 +159,7 @@ export function Navbar() {
           : "bg-white/90 backdrop-blur-md border-b border-[#C5A253]/15 py-4 sm:py-5"
       }`}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
         <div className="flex items-center justify-between w-full">
           {/* 1. LEFT: Official Brand Identity */}
           <Logo variant="navbar" priority />
@@ -134,6 +170,9 @@ export function Navbar() {
             <nav className="hidden lg:flex items-center gap-6 xl:gap-7">
               {navLinks.map((item) => {
                 if (item.hasDropdown) {
+                  const isServicesActive =
+                    pathname.startsWith("/services") ||
+                    (pathname === "/" && isServicesInView);
                   return (
                     <div
                       key={item.label}
@@ -150,18 +189,21 @@ export function Navbar() {
                         }}
                         aria-expanded={servicesDropdownOpen}
                         aria-haspopup="true"
-                        className={`flex items-center gap-1 text-[13px] tracking-wide font-medium transition-colors py-2 cursor-pointer ${
-                          pathname.startsWith("/services")
-                            ? "text-[#85651F]"
-                            : "text-[#252525] hover:text-[#85651F]"
+                        className={`relative flex items-center gap-1 text-[13px] tracking-wide font-medium transition-colors py-2 cursor-pointer ${
+                          isServicesActive
+                            ? "text-[#C5A253]"
+                            : "text-[#252525] hover:text-[#C5A253]"
                         }`}
                       >
                         <span>{item.label}</span>
                         <ChevronDown
                           className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                            servicesDropdownOpen ? "rotate-180 text-[#85651F]" : ""
+                            servicesDropdownOpen ? "rotate-180 text-[#C5A253]" : ""
                           }`}
                         />
+                        {isServicesActive && (
+                          <span className="absolute bottom-1 left-0 right-0 h-px bg-[#C5A253]" />
+                        )}
                       </button>
 
                       {/* Clean Dropdown Panel */}
@@ -195,7 +237,9 @@ export function Navbar() {
                 }
 
                 const isActive =
-                  item.href === "/" ? pathname === "/" : pathname === item.href;
+                  item.href === "/"
+                    ? pathname === "/" && !isServicesInView
+                    : pathname === item.href;
 
                 return (
                   <Link

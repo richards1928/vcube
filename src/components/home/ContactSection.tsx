@@ -206,7 +206,7 @@ export function ContactSection({
             </div>
 
             <div>
-              <h3 className="text-2xl sm:text-3xl font-light text-[#252525] font-heading">
+              <h3 className="text-2xl sm:text-3xl font-semibold text-[#252525] font-heading">
                 Serving Hyderabad & Regional Telangana
               </h3>
               <p className="text-sm text-[#666666] mt-3 leading-relaxed">
@@ -293,7 +293,7 @@ export function ContactSection({
       id="contact"
       className="relative py-16 bg-[#FFFFFF] border-t border-[#C5A253]/15"
     >
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
         {content}
       </div>
     </section>

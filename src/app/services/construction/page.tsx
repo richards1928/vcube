@@ -27,7 +27,7 @@ export default function ConstructionServicePage() {
 
   return (
     <div className="w-full pt-28 pb-24 bg-[#FFFFFF] text-[#252525] architectural-grid">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Breadcrumb / Back link */}
         <ScrollReveal direction="left" distance={15} duration={0.6} className="mb-8">
           <Link
@@ -46,7 +46,7 @@ export default function ConstructionServicePage() {
               <span>CIVIL & STRUCTURAL DIVISION</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-[#252525] font-serif leading-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#252525] font-serif leading-tight">
               Civil Construction & Structural Engineering
             </h1>
 
@@ -184,7 +184,7 @@ export default function ConstructionServicePage() {
             <span className="text-xs font-mono uppercase tracking-widest text-[#85651F]">
               Structural Feasibility & BOQ
             </span>
-            <h2 className="text-2xl sm:text-3xl font-light text-[#252525] font-serif">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-[#252525] font-serif">
               Ready to construct your next architectural development?
             </h2>
             <p className="text-sm text-[#666666] max-w-xl leading-relaxed">

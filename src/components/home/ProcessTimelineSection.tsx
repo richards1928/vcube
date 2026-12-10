@@ -44,7 +44,7 @@ export function ProcessTimelineSection() {
       id="process"
       className="relative w-full py-16 lg:py-24 bg-[#FAF9F6] text-[#252525] border-t border-[#C5A253]/20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
         <SectionHeading
           badge="HOW WE WORK"
           title="From First Sketch to Final Handover"

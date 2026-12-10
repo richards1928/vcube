@@ -150,7 +150,7 @@ export function ProjectQueriesSection({
                 </span>
               </div>
 
-              <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#252525] leading-[1.08]">
+              <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#252525] leading-[1.08]">
                 Have a Project in Mind?
               </h2>
 
@@ -167,7 +167,7 @@ export function ProjectQueriesSection({
                 </span>
               </div>
 
-              <h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-[#252525] leading-[1.15]">
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#252525] leading-[1.15]">
                 Direct Engineering Consultation
               </h2>
 
@@ -231,7 +231,7 @@ export function ProjectQueriesSection({
           className="rounded-3xl border border-[#C5A253]/25 bg-[#FAF9F6] p-7 sm:p-10 shadow-2xl space-y-6"
         >
           <div>
-            <h3 className="font-serif text-2xl font-normal text-[#252525]">
+            <h3 className="font-serif text-2xl font-semibold text-[#252525]">
               Request an Architectural Quote
             </h3>
             <p className="text-xs text-[#666666] mt-1">
@@ -437,7 +437,7 @@ export function ProjectQueriesSection({
       id="queries"
       className="relative py-16 bg-[#FFFFFF] text-[#252525] overflow-hidden border-t border-[#C5A253]/15"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
         {content}
       </div>
     </section>

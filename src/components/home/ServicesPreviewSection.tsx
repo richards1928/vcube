@@ -36,7 +36,7 @@ export function ServicesPreviewSection() {
     {
       data: branding,
       href: "/services/branding",
-      image: "/images/branding/branding-01-honeywell-acrylic-3d-signage.webp",
+      image: "/images/services/branding-division.jpg",
       number: "03",
       tagline: "ENVIRONMENTAL & FACADE SIGNAGE",
       description:
@@ -124,7 +124,7 @@ export function ServicesPreviewSection() {
       id="services"
       className="relative py-16 bg-[#FFFFFF] text-[#252525] overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Section Header */}
         <div ref={headerRef} className="max-w-2xl mb-16 space-y-4">
           <div className="services-eyebrow inline-flex items-center gap-2.5">
@@ -134,7 +134,7 @@ export function ServicesPreviewSection() {
             </span>
           </div>
 
-          <h2 className="services-title font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#252525] leading-[1.08]">
+          <h2 className="services-title font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#252525] leading-[1.08]">
             Everything Your Space Needs
           </h2>
 
@@ -190,7 +190,7 @@ export function ServicesPreviewSection() {
                       <span className="text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-[#85651F] block mb-1">
                         {card.tagline}
                       </span>
-                      <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#252525] group-hover:text-[#85651F] transition-colors">
+                      <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#252525] group-hover:text-[#85651F] transition-colors">
                         {data.title}
                       </h3>
                     </div>

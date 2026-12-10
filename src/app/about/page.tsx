@@ -39,14 +39,14 @@ export default function AboutPage() {
 
   return (
     <div className="w-full pt-28 pb-24 bg-[#FFFFFF] text-[#252525] architectural-grid">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Page Header */}
         <ScrollReveal direction="up" distance={30} duration={0.85} className="max-w-3xl mb-16 space-y-4">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A253]/30 bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#85651F]">
             <span>COMPANY PROFILE & ETHOS</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-[#252525] font-serif">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#252525] font-serif">
             Engineering Precision. <br />
             <span className="text-[#85651F] font-medium">Architectural Integrity.</span>
           </h1>
@@ -59,7 +59,7 @@ export default function AboutPage() {
         {/* Narrative Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start border-t border-[#C5A253]/20 pt-16 mb-20">
           <ScrollReveal direction="up" distance={25} duration={0.85} className="lg:col-span-5 space-y-6">
-            <h2 className="text-2xl sm:text-3xl font-light text-[#252525] font-serif">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-[#252525] font-serif">
               A Unified Operational Approach
             </h2>
             <div className="space-y-4 text-sm text-[#666666] leading-relaxed">

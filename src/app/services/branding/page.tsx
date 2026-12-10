@@ -1,169 +1,145 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowDown } from "lucide-react";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { BrandingPortfolioGallery } from "@/components/branding/BrandingPortfolioGallery";
-import { BrandingHeroSpotlight } from "@/components/branding/BrandingHeroSpotlight";
-import { BrandingSolutionsSection } from "@/components/branding/BrandingSolutionsSection";
+import Image from "next/image";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Architectural Branding & Signage | Editorial Portfolio & Capabilities",
+  title: "Branding Solutions | Glass Films, Wall Graphics, Wallpapers & Signages",
   description:
-    "Authentic environmental branding integrated into architecture: Glass Films, Wall Graphics, Wallpapers, Internal Signages, and External Signages.",
+    "Explore Vcube Infra Projects branding solutions: Glass Films, Wall Graphics, Wallpapers, Internal Signages, and External Signages.",
 };
 
+const BRANDING_CATEGORIES = [
+  {
+    number: "01",
+    slug: "glass-films",
+    title: "Glass Films",
+    description:
+      "Frosted privacy bands, acoustic partition graphics, and solar-control films tailored for modern corporate offices.",
+    image: "/images/branding/branding-14-zensar-frosted-glass-privacy-film.webp",
+  },
+  {
+    number: "02",
+    slug: "wall-graphics",
+    title: "Wall Graphics",
+    description:
+      "Large-scale custom vinyl murals, brand storytelling walls, and architectural wraps for offices and retail spaces.",
+    image: "/images/branding/wall-graphics/wall-graphic-01.jpg",
+  },
+  {
+    number: "03",
+    slug: "wallpapers",
+    title: "Wallpapers",
+    description:
+      "Textured architectural wallcoverings and bespoke feature finishes crafted for residential and commercial interiors.",
+    image: "/images/branding/branding-11-architectural-pattern-wallpaper.webp",
+  },
+  {
+    number: "04",
+    slug: "internal-signages",
+    title: "Internal Signages",
+    description:
+      "Reception logo walls, directional wayfinding systems, and room-identification plaques with crisp material detailing.",
+    image: "/images/branding/branding-01-honeywell-acrylic-3d-signage.webp",
+  },
+  {
+    number: "05",
+    slug: "external-signages",
+    title: "External Signages",
+    description:
+      "Illuminated facade letters, totem pylons, and weather-resistant exterior branding built for high visibility.",
+    image: "/images/branding/branding-18-kotak-springml-facade-signage.webp",
+  },
+];
+
 export default function BrandingServicePage() {
+  const firstRow = BRANDING_CATEGORIES.slice(0, 3);
+  const secondRow = BRANDING_CATEGORIES.slice(3, 5);
+
+  const renderCard = (item: (typeof BRANDING_CATEGORIES)[number]) => (
+    <Link
+      key={item.slug}
+      href={`/services/branding/${item.slug}`}
+      className="group flex flex-col justify-between rounded-xl border border-[#C5A253]/25 bg-white overflow-hidden shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C5A253]/60 hover:shadow-lg"
+    >
+      <div>
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#FAF9F6]">
+          <Image
+            src={item.image}
+            alt={item.title}
+            fill
+            sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"
+            aria-hidden="true"
+          />
+          <div className="absolute inset-x-0 bottom-0 p-5">
+            <span className="text-[11px] font-mono tracking-[0.22em] text-[#D6BC83] block mb-1">
+              {item.number}
+            </span>
+            <h2 className="font-serif text-2xl font-semibold text-white leading-tight">
+              {item.title}
+            </h2>
+          </div>
+        </div>
+
+        <div className="p-6">
+          <p className="text-sm text-[#555555] leading-relaxed">
+            {item.description}
+          </p>
+        </div>
+      </div>
+
+      <div className="px-6 pb-6">
+        <div className="h-px w-full bg-[#C5A253]/30 mb-4" />
+        <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#A48337] group-hover:text-[#252525] transition-colors">
+          <span>EXPLORE SERVICE</span>
+          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+        </span>
+      </div>
+    </Link>
+  );
+
   return (
-    <div className="w-full pt-28 pb-28 bg-[#FAF9F6] text-[#252525] architectural-grid">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb Navigation */}
-        <ScrollReveal direction="left" distance={15} duration={0.35} className="mb-8">
+    <div className="w-full pt-28 pb-24 bg-[#FAF9F6] text-[#252525] min-h-screen">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
+        {/* Back Link */}
+        <div className="mb-8">
           <Link
             href="/#services"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#5F656C] hover:text-[#85651F] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#666666] hover:text-[#A48337] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Services</span>
           </Link>
-        </ScrollReveal>
-
-        {/* Hero Section — Design Reference Architectural Editorial */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-24">
-          <ScrollReveal direction="up" distance={16} duration={0.4} className="lg:col-span-6 space-y-6">
-            {/* Reference Eyebrow: — OUR SERVICES */}
-            <div className="flex items-center gap-3">
-              <span className="w-6 h-[1.5px] bg-[#C5A253]" />
-              <span className="text-xs font-mono uppercase tracking-[0.3em] text-[#85651F] font-semibold">
-                OUR SERVICES
-              </span>
-            </div>
-
-            {/* Reference Title: BRANDING in stately serif */}
-            <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-[#252525] font-normal leading-none">
-              BRANDING
-            </h1>
-
-            {/* Reference Subtitle: BUILDING BRANDS THAT MAKE LASTING IMPRESSIONS */}
-            <h2 className="text-xs sm:text-sm font-mono uppercase tracking-[0.22em] text-[#85651F] font-medium leading-relaxed">
-              BUILDING BRANDS THAT MAKE LASTING IMPRESSIONS
-            </h2>
-
-            {/* Reference Editorial Description */}
-            <p className="text-sm sm:text-base text-[#9DA2A8] leading-relaxed max-w-xl">
-              We craft powerful brand identities that tell your story, connect with your audience and set you apart. From architectural concept to physical site execution, we bring your brand to life across commercial facades, 3D dimensional signage, environmental murals, and precision acoustic glass partitions.
-            </p>
-
-            {/* Reference CTAs */}
-            <div className="pt-3 flex flex-wrap items-center gap-4">
-              <a
-                href="#editorial-portfolio"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#252525]/25 bg-[#FFFFFF] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#252525] hover:border-[#C5A253] hover:bg-[#FFFFFF] transition-all group"
-              >
-                <span>Explore Our Work</span>
-                <ArrowDown className="h-3.5 w-3.5 text-[#85651F] group-hover:translate-y-0.5 transition-transform" />
-              </a>
-
-              <WhatsAppButton
-                service="branding"
-                label="Discuss Scope on WhatsApp"
-                variant="primary"
-              />
-            </div>
-          </ScrollReveal>
-
-          {/* Right Column: Hero Architectural Carousel (Reference 01/04) */}
-          <ScrollReveal direction="up" distance={16} scale={0.99} duration={0.45} delay={0.05} className="lg:col-span-6">
-            <BrandingHeroSpotlight />
-          </ScrollReveal>
         </div>
 
-        {/* SECTION 1: Redesigned Architectural Branding Solutions (3 + 2 Editorial Grid) */}
-        <BrandingSolutionsSection />
-
-        {/* SECTION 2: Editorial Masonry Portfolio Showcase */}
-        <div className="border-t border-[#C5A253]/25 pt-16 mb-24">
-          <ScrollReveal direction="up" distance={16} duration={0.4} className="mb-12">
-            <div className="flex items-center gap-3 mb-2">
-              <span className="text-xs font-mono text-[#85651F] uppercase tracking-[0.25em]">
-                02 // EDITORIAL PORTFOLIO
-              </span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-[#252525] font-normal tracking-tight">
-              Authentic Architectural & Environmental Showcase
-            </h2>
-            <p className="text-sm text-[#9DA2A8] max-w-3xl mt-3 leading-relaxed">
-              An editorial masonry portfolio spanning 29 verified on-site installations: high-rise commercial facades, dimensional 3D signage, custom murals, and precision glass privacy partitions.
-            </p>
-          </ScrollReveal>
-
-          <BrandingPortfolioGallery />
-        </div>
-
-        {/* SECTION 3: Technical & Structural Engineering Specifications */}
-        <div className="border-t border-[#C5A253]/25 pt-16 mb-24">
-          <div className="rounded-xl border border-[#C5A253]/25 bg-[#FAF9F6]/70 p-8 sm:p-10 backdrop-blur-md">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="space-y-2">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#85651F]">
-                  Weather-Proof Modules
-                </span>
-                <h3 className="text-lg font-medium text-[#252525] font-heading">
-                  IP67 Sealed LED Systems
-                </h3>
-                <p className="text-xs text-[#9DA2A8] leading-relaxed">
-                  All external 3D illuminated letters, facade boxes, and pylon lights are engineered with Samsung/Osram IP67 waterproof LED modules with Meanwell drivers for monsoon and thermal endurance.
-                </p>
-              </div>
-
-              <div className="space-y-2">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#85651F]">
-                  Substrate Engineering
-                </span>
-                <h3 className="text-lg font-medium text-[#252525] font-heading">
-                  PVDF Coated 4mm ACP
-                </h3>
-                <p className="text-xs text-[#9DA2A8] leading-relaxed">
-                  External facade cladding utilizes 4mm PVDF-coated aluminum composite panels (0.5mm coil thickness) anchored to anti-corrosive galvanized iron framework grids.
-                </p>
-              </div>
-
-              <div className="space-y-2">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#85651F]">
-                  Solar & Glazing Control
-                </span>
-                <h3 className="text-lg font-medium text-[#252525] font-heading">
-                  99% UV Rejection Films
-                </h3>
-                <p className="text-xs text-[#9DA2A8] leading-relaxed">
-                  Commercial privacy and sun-control architectural films reject up to 78% total solar heat and 99% UV rays, protecting interiors while preserving exterior visibility.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* SECTION 4: Bottom Consultation Banner */}
-        <div className="rounded-xl border border-[#C5A253]/30 bg-gradient-to-r from-[#FAF9F6] via-[#F4EFE6] to-[#FAF9F6] p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="space-y-3">
-            <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#85651F]">
-              FACADE & ENVIRONMENTAL ESTIMATION
+        {/* Section Heading */}
+        <div className="max-w-3xl mb-14">
+          <div className="flex items-center gap-3 mb-3">
+            <span className="h-px w-6 bg-[#C5A253]" />
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#A48337]">
+              OUR BRANDING SOLUTIONS
             </span>
-            <h2 className="text-2xl sm:text-3xl font-serif text-[#252525] font-normal leading-tight">
-              Ready to transform your commercial facade or workspace?
-            </h2>
-            <p className="text-sm text-[#9DA2A8] max-w-xl leading-relaxed">
-              Connect directly with our architectural branding team on WhatsApp to review CAD elevations, verify material specifications, or schedule an on-site survey.
-            </p>
           </div>
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#252525] leading-[1.1]">
+            Transforming Spaces Through Branding.
+          </h1>
+          <p className="mt-4 text-base text-[#555555] leading-relaxed max-w-2xl">
+            From elegant interior finishes to impactful exterior signage, we deliver branding solutions that bring spaces and businesses to life.
+          </p>
+        </div>
 
-          <div className="shrink-0">
-            <WhatsAppButton
-              service="branding"
-              label="Open Branding WhatsApp"
-              variant="primary"
-            />
+        {/* Desktop: 3 + 2 Centered Grid | Tablet: 2 cols | Mobile: 1 col */}
+        <div className="space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {firstRow.map(renderCard)}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:max-w-[66.666%] lg:mx-auto">
+            {secondRow.map(renderCard)}
           </div>
         </div>
       </div>

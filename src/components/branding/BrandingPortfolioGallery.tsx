@@ -19,6 +19,7 @@ import {
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { GlassFilmsMarquee } from "@/components/branding/GlassFilmsMarquee";
 import { WallpapersMarquee } from "@/components/branding/WallpapersMarquee";
+import { WallGraphicsMarquee } from "@/components/branding/WallGraphicsMarquee";
 import { ExternalSignagesMarquee } from "@/components/branding/ExternalSignagesMarquee";
 import { InternalSignagesMarquee } from "@/components/branding/InternalSignagesMarquee";
 
@@ -195,7 +196,7 @@ export function BrandingPortfolioGallery() {
           {/* Active Filter Header */}
           <div className="flex items-center justify-between border-b border-[#C5A253]/25 pb-4">
             <div className="flex items-center gap-3">
-              <h2 className="text-xl sm:text-2xl font-serif text-[#252525] font-normal tracking-wide">
+              <h2 className="text-xl sm:text-2xl font-serif text-[#252525] font-semibold tracking-wide">
                 {activeMeta.label}
               </h2>
               <span className="text-xs font-mono text-[#85651F] bg-[#C5A253]/10 px-2 py-0.5 rounded border border-[#C5A253]/20">
@@ -229,6 +230,12 @@ export function BrandingPortfolioGallery() {
             />
           ) : activeCategory === "internal-signage" ? (
             <InternalSignagesMarquee
+              photos={filteredPhotos}
+              isPaused={Boolean(selectedPhoto)}
+              onSelectPhoto={setSelectedPhoto}
+            />
+          ) : activeCategory === "murals" ? (
+            <WallGraphicsMarquee
               photos={filteredPhotos}
               isPaused={Boolean(selectedPhoto)}
               onSelectPhoto={setSelectedPhoto}
@@ -397,7 +404,7 @@ export function BrandingPortfolioGallery() {
                   <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#85651F] block">
                     {selectedPhoto.tag}
                   </span>
-                  <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#252525] leading-tight">
+                  <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#252525] leading-tight">
                     {selectedPhoto.title}
                   </h3>
                   <p className="text-xs font-mono text-[#5F656C]">

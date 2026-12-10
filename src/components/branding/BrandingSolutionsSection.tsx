@@ -107,7 +107,7 @@ export function BrandingSolutionsSection() {
 
         <h2
           id="branding-solutions-heading"
-          className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#252525] leading-[1.12]"
+          className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#252525] leading-[1.12]"
         >
           Transforming Spaces Through Branding.
         </h2>
@@ -172,7 +172,7 @@ export function BrandingSolutionsSection() {
                     <span className="block text-[11px] font-mono tracking-[0.22em] text-[#D6BC83] mb-1">
                       {item.number}
                     </span>
-                    <h3 className="font-serif text-xl sm:text-2xl font-normal tracking-wide text-white leading-snug transition-colors duration-300 group-hover:text-[#D6BC83]">
+                    <h3 className="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-white leading-snug transition-colors duration-300 group-hover:text-[#D6BC83]">
                       {item.title}
                     </h3>
                   </div>

@@ -258,7 +258,7 @@ export function ProjectsSection({
           : "relative py-16 bg-[#FAF9F6] text-[#252525] overflow-hidden"
       }
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Section Header (Rendered on homepage, bypassed on standalone page where H1 is provided) */}
         {showHeading && (
           <div ref={headerRef} className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -270,7 +270,7 @@ export function ProjectsSection({
                 </span>
               </div>
 
-              <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight leading-[1.08] text-[#252525]">
+              <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.08] text-[#252525]">
                 Real Spaces. Real Impact.
               </h2>
 
@@ -352,7 +352,7 @@ export function ProjectsSection({
 
                   {/* Content */}
                   <div className="p-6 space-y-3">
-                    <h3 className="font-serif text-xl sm:text-2xl font-normal leading-snug text-[#252525] transition-colors duration-300 group-hover:text-[#85651F]">
+                    <h3 className="font-serif text-xl sm:text-2xl font-semibold leading-snug text-[#252525] transition-colors duration-300 group-hover:text-[#85651F]">
                       {project.title}
                     </h3>
 

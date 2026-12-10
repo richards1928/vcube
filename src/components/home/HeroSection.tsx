@@ -119,7 +119,7 @@ export function HeroSection() {
       ref={sectionRef}
       className="relative w-full overflow-hidden bg-[#FAF9F6] lg:min-h-screen flex items-center"
     >
-      <div className="relative mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 pt-28 pb-16 sm:pt-32 lg:pt-28 lg:pb-12">
+      <div className="relative mx-auto max-w-[1440px] w-full px-4 sm:px-6 lg:px-10 xl:px-12 pt-28 pb-16 sm:pt-32 lg:pt-28 lg:pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
           {/* Left: Text Column */}
           <div className="lg:col-span-5 space-y-6 sm:space-y-8">
@@ -134,7 +134,7 @@ export function HeroSection() {
             {/* Headline in Elegant Serif Display with line-by-line reveal */}
             <h1
               ref={headlineRef}
-              className="font-serif text-5xl sm:text-7xl lg:text-7xl xl:text-8xl font-normal tracking-tight text-[#252525] leading-[1.02]"
+              className="font-serif text-5xl sm:text-7xl lg:text-7xl xl:text-8xl font-semibold tracking-tight text-[#252525] leading-[1.02]"
             >
               <span className="block overflow-hidden">
                 <span className="headline-line block">SPACES</span>

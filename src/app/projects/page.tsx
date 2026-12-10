@@ -16,14 +16,14 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <div className="w-full pt-28 pb-24 bg-[#FFFFFF] text-[#252525] architectural-grid">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Page Top Header */}
         <ScrollReveal direction="up" distance={30} duration={0.85} className="max-w-3xl mb-8 space-y-4">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A253]/30 bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#85651F]">
             <span>PROJECT REPERTORY & CASE STUDIES</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-[#252525] font-serif">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#252525] font-serif">
             Our Architectural Projects
           </h1>
 
@@ -57,7 +57,7 @@ export default function ProjectsPage() {
               <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A253]/30 bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#85651F]">
                 <span>VERIFIED PHYSICAL IMPLEMENTATION</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-light text-[#252525] font-serif">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-[#252525] font-serif">
                 Authentic Environmental Branding Works
               </h2>
               <p className="text-xs sm:text-sm text-[#666666] max-w-2xl leading-relaxed">
@@ -123,7 +123,7 @@ export default function ProjectsPage() {
                     <span className="text-[11px] font-mono uppercase tracking-widest text-[#85651F] block">
                       {item.category}
                     </span>
-                    <h3 className="font-serif text-base font-normal text-[#252525] group-hover:text-[#85651F] transition-colors leading-snug">
+                    <h3 className="font-serif text-base font-semibold text-[#252525] group-hover:text-[#85651F] transition-colors leading-snug">
                       {item.title}
                     </h3>
                     <p className="text-[11px] text-[#666666] leading-relaxed">
@@ -152,7 +152,7 @@ export default function ProjectsPage() {
             <span className="text-xs font-mono uppercase tracking-widest text-[#85651F]">
               Custom Project Commissioning
             </span>
-            <h2 className="text-2xl sm:text-3xl font-light text-[#252525] font-serif">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-[#252525] font-serif">
               Have a residential or commercial project in mind?
             </h2>
             <p className="text-sm text-[#666666] max-w-xl leading-relaxed">

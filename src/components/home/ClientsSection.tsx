@@ -23,7 +23,7 @@ export function ClientsSection({ showHeading = true }: ClientsSectionProps) {
       id="clients"
       className="relative w-full py-16 lg:py-24 bg-[#FAF9F6] text-[#252525] overflow-hidden border-t border-[#C5A253]/20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Header + NDA Badge */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           {showHeading && (

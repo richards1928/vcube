@@ -59,7 +59,7 @@ export function GlassFilmsMarquee({
             <span className="block text-[11px] font-mono uppercase tracking-[0.22em] text-[#D6BC83] mb-1">
               {String(idx + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
             </span>
-            <h3 className="font-serif text-base sm:text-lg font-normal text-white leading-snug line-clamp-2 transition-colors duration-300 group-hover:text-[#D6BC83]">
+            <h3 className="font-serif text-base sm:text-lg font-semibold text-white leading-snug line-clamp-2 transition-colors duration-300 group-hover:text-[#D6BC83]">
               {photo.title}
             </h3>
           </div>
@@ -85,7 +85,7 @@ export function GlassFilmsMarquee({
 
         <h3
           id="glass-films-gallery-heading"
-          className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-[#252525] leading-[1.15]"
+          className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#252525] leading-[1.15]"
         >
           Redefining Spaces Through Glass.
         </h3>

@@ -7,6 +7,7 @@ import { SITE_CONFIG } from "@/config/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { InteriorsGallerySection } from "@/components/interiors/InteriorsGallerySection";
 
 export const metadata: Metadata = {
   title: "Interior Services | Architectural Fit-outs & Finishes",
@@ -51,7 +52,7 @@ export default function InteriorsServicePage() {
 
   return (
     <div className="w-full pt-28 pb-24 bg-[#FFFFFF] text-[#252525] architectural-grid">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Breadcrumb */}
         <ScrollReveal direction="left" distance={15} duration={0.6} className="mb-8">
           <Link
@@ -70,7 +71,7 @@ export default function InteriorsServicePage() {
               <span>SPATIAL & ARCHITECTURAL FINISHES</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-[#252525] font-serif leading-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#252525] font-serif leading-tight">
               Architectural Interiors & Bespoke Fit-outs
             </h1>
 
@@ -151,7 +152,7 @@ export default function InteriorsServicePage() {
             <div key={cIdx} className="space-y-6">
               <ScrollReveal direction="up" distance={20} duration={0.7} className="border-b border-[#C5A253]/25 pb-4">
                 <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-                  <h2 className="text-2xl font-light text-[#252525] font-serif flex items-center gap-3">
+                  <h2 className="text-2xl font-semibold text-[#252525] font-serif flex items-center gap-3">
                     <span className="text-xs font-mono font-bold text-[#85651F] border border-[#C5A253]/30 bg-[#FFFFFF] px-2.5 py-1 rounded">
                       0{cIdx + 1}
                     </span>
@@ -221,7 +222,7 @@ export default function InteriorsServicePage() {
             <span className="text-xs font-mono uppercase tracking-widest text-[#85651F]">
               Turnkey Interior Fit-out & BOQ
             </span>
-            <h2 className="text-2xl sm:text-3xl font-light text-[#252525] font-serif">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-[#252525] font-serif">
               Ready to elevate your residential or commercial interior?
             </h2>
             <p className="text-sm text-[#666666] max-w-xl leading-relaxed">
@@ -237,6 +238,8 @@ export default function InteriorsServicePage() {
             />
           </div>
         </ScrollReveal>
+
+        <InteriorsGallerySection />
       </div>
     </div>
   );
