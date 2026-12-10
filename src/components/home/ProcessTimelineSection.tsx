@@ -76,7 +76,7 @@ export function ProcessTimelineSection() {
                     <span className="h-1.5 w-1.5 rounded-full bg-white" />
                   </div>
                   <div className="rounded-xl border border-[#C5A253]/25 bg-white p-5 shadow-sm h-full">
-                    <span className="text-[11px] font-mono font-semibold text-[#A48337]">
+                    <span className="text-[11px] font-mono font-semibold text-[#85651F]">
                       {item.step}
                     </span>
                     <h3 className="font-serif text-lg text-[#252525] mt-1">

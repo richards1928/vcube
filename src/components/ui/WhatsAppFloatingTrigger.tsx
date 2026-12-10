@@ -94,7 +94,7 @@ export function WhatsAppFloatingTrigger() {
                 onClick={() => setSelectedService(s.id)}
                 className={`py-1.5 px-2 rounded border text-center transition-all ${
                   selectedService === s.id
-                    ? "border-[#C5A253] bg-[#C5A253]/15 text-[#C5A253]"
+                    ? "border-[#C5A253] bg-[#C5A253]/15 text-[#85651F]"
                     : "border-[#C5A253]/15 bg-[#FAF9F6] text-[#666666] hover:text-[#252525]"
                 }`}
               >
@@ -112,7 +112,7 @@ export function WhatsAppFloatingTrigger() {
               onChange={(e) => setCustomQuery(e.target.value)}
               placeholder="Optional: Mention project size, location, or requirements..."
               rows={2}
-              className="w-full rounded-lg border border-[#C5A253]/25 bg-[#FFFFFF]/80 p-2.5 text-xs text-[#252525] placeholder-[#777777]/60 focus:border-[#C5A253] focus:outline-none focus:ring-1 focus:ring-[#C5A253]"
+              className="w-full rounded-lg border border-[#C5A253]/25 bg-[#FFFFFF]/80 p-2.5 text-xs text-[#252525] placeholder-[#8A8F96] focus:border-[#C5A253] focus:outline-none focus:ring-1 focus:ring-[#C5A253]"
             />
           </div>
 
@@ -124,8 +124,8 @@ export function WhatsAppFloatingTrigger() {
               <span>Open in WhatsApp</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </button>
-            <p className="mt-2 text-center text-[10px] text-[#666666]">
-              Configured for: {SITE_CONFIG.whatsapp.displayNumber}
+            <p className="mt-2 text-center text-[11px] text-[#666666]">
+              WhatsApp: {SITE_CONFIG.whatsapp.displayNumber}
             </p>
           </div>
         </div>
@@ -134,7 +134,7 @@ export function WhatsAppFloatingTrigger() {
       {/* Trigger Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="group flex items-center gap-2.5 rounded-full bg-[#168A45] px-5 py-3 text-xs font-semibold text-white shadow-lg shadow-black/20 transition-all duration-300 hover:bg-[#127339] hover:shadow-xl active:scale-[0.98]"
+        className="group flex items-center gap-2.5 rounded-full bg-[#12773B] px-5 py-3 text-xs font-semibold text-white shadow-lg shadow-black/20 transition-all duration-300 hover:bg-[#0F6532] hover:shadow-xl active:scale-[0.98]"
         aria-label="Open WhatsApp Project Enquiry"
       >
         <MessageSquare className="h-4 w-4 text-white shrink-0" />

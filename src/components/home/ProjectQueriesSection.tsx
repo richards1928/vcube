@@ -145,7 +145,7 @@ export function ProjectQueriesSection({
             <>
               <div className="inline-flex items-center gap-2.5">
                 <span className="h-px w-6 bg-[#C5A253]" />
-                <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#C5A253]">
+                <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#85651F]">
                   PROJECT INITIATION
                 </span>
               </div>
@@ -162,7 +162,7 @@ export function ProjectQueriesSection({
             <>
               <div className="inline-flex items-center gap-2.5">
                 <span className="h-px w-6 bg-[#C5A253]" />
-                <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#C5A253]">
+                <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#85651F]">
                   CONSULTATION PROTOCOL
                 </span>
               </div>
@@ -190,7 +190,7 @@ export function ProjectQueriesSection({
 
           <a
             href="#quote-form"
-            className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-transparent px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#252525] transition-all hover:border-[#C5A253] hover:text-[#C5A253] active:scale-[0.98]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#252525]/25 bg-[#FFFFFF] px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#252525] transition-all hover:border-[#C5A253] hover:text-[#85651F] active:scale-[0.98]"
           >
             <span>Get a Quote</span>
             <ArrowUpRight className="h-4 w-4" />
@@ -209,18 +209,18 @@ export function ProjectQueriesSection({
             className="w-full h-auto object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-6 flex flex-col justify-end">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#C5A253]">
+            <span className="text-[11px] font-mono uppercase tracking-widest text-[#D6BC83]">
               VCUBE INFRA PROJECTS
             </span>
-            <p className="text-xs text-[#333333] font-serif italic mt-0.5">
+            <p className="text-xs text-white/90 font-serif italic mt-0.5">
               Civil structural works · Custom interiors · Environmental signage
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2 text-xs text-[#666666]">
-          <ShieldCheck className="h-4 w-4 text-[#C5A253]" />
-          <span>Centrally configured: {SITE_CONFIG.whatsapp.displayNumber}</span>
+          <ShieldCheck className="h-4 w-4 text-[#85651F]" />
+          <span>WhatsApp: {SITE_CONFIG.whatsapp.displayNumber}</span>
         </div>
       </div>
 
@@ -241,7 +241,7 @@ export function ProjectQueriesSection({
 
           {/* Step 1: Division Selection */}
           <div>
-            <label className="text-[11px] font-mono uppercase tracking-wider text-[#C5A253] block mb-2.5">
+            <label className="text-[11px] font-mono uppercase tracking-wider text-[#85651F] block mb-2.5">
               1. Primary Division
             </label>
             <div className="grid grid-cols-3 gap-2 sm:gap-3">
@@ -262,7 +262,7 @@ export function ProjectQueriesSection({
                     }}
                     className={`py-3 px-3 rounded-xl border text-center transition-all text-xs font-medium ${
                       isSelected
-                        ? "border-[#C5A253] bg-[#C5A253]/15 text-[#C5A253] font-semibold"
+                        ? "border-[#C5A253] bg-[#C5A253]/15 text-[#85651F] font-semibold"
                         : "border-[#C5A253]/25 bg-[#FAF9F6]/60 text-[#666666] hover:text-[#252525]"
                     }`}
                   >
@@ -275,7 +275,7 @@ export function ProjectQueriesSection({
 
           {/* Step 2: Specific Services Scope Chips */}
           <div>
-            <label className="text-[11px] font-mono uppercase tracking-wider text-[#C5A253] block mb-2.5">
+            <label className="text-[11px] font-mono uppercase tracking-wider text-[#85651F] block mb-2.5">
               2. Select Scopes of Interest ({currentServiceData.title})
             </label>
             <div className="flex flex-wrap gap-2">
@@ -289,7 +289,7 @@ export function ProjectQueriesSection({
                     className={`px-3 py-1.5 rounded-lg border text-xs transition-all ${
                       isChecked
                         ? "border-[#C5A253] bg-[#C5A253] text-black font-semibold"
-                        : "border-[#C5A253]/25 bg-[#FAF9F6]/50 text-[#666666] hover:text-[#252525] hover:border-white/20"
+                        : "border-[#C5A253]/25 bg-[#FAF9F6]/50 text-[#666666] hover:text-[#252525] hover:border-[#C5A253]/50"
                     }`}
                   >
                     {isChecked ? `✓ ${item.name}` : `+ ${item.name}`}
@@ -359,7 +359,7 @@ export function ProjectQueriesSection({
               }}
               placeholder="Mention area size, location, structural floors, or specific interior finishes..."
               rows={2}
-              className="w-full rounded-xl border border-[#C5A253]/25 bg-[#FAF9F6] p-3 text-xs text-[#252525] placeholder-[#777777]/60 focus:border-[#C5A253] focus:outline-none"
+              className="w-full rounded-xl border border-[#C5A253]/25 bg-[#FAF9F6] p-3 text-xs text-[#252525] placeholder-[#8A8F96] focus:border-[#C5A253] focus:outline-none"
             />
           </div>
 
@@ -373,7 +373,7 @@ export function ProjectQueriesSection({
               <span>Generate Pre-filled WhatsApp Enquiry</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </button>
-            <p className="mt-2 text-center text-[10px] text-[#666666]">
+            <p className="mt-2 text-center text-[11px] text-[#666666]">
               Will open directly in WhatsApp for you to review and send.
             </p>
 
@@ -401,7 +401,7 @@ export function ProjectQueriesSection({
             {feedbackState === "blocked" && (
               <div className="mt-4 p-4 rounded-2xl bg-[#C5A253]/15 border border-[#C5A253]/40 text-xs text-[#252525] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-in fade-in">
                 <div className="flex items-center gap-2.5">
-                  <AlertCircle className="h-4 w-4 text-[#C5A253] shrink-0" />
+                  <AlertCircle className="h-4 w-4 text-[#85651F] shrink-0" />
                   <span>Browser blocked popup. Click below to open directly:</span>
                 </div>
                 {activeEnquiryUrl && (
@@ -409,7 +409,7 @@ export function ProjectQueriesSection({
                     href={activeEnquiryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#25D366] text-black font-bold uppercase text-[10px] tracking-wider hover:bg-[#20ba5a] transition-colors shrink-0 shadow-md"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#25D366] text-black font-bold uppercase text-[11px] tracking-wider hover:bg-[#20ba5a] transition-colors shrink-0 shadow-md"
                   >
                     <MessageSquare className="h-3.5 w-3.5" />
                     <span>Open WhatsApp Directly</span>

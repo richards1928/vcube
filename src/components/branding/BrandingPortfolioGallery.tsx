@@ -101,7 +101,7 @@ export function BrandingPortfolioGallery() {
         {/* Left Column: Numbered Category Navigation & Editorial Context (Desktop Sidebar) */}
         <aside className="lg:col-span-3 lg:sticky lg:top-28 space-y-8">
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.25em] text-[#C5A253] mb-4">
+            <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.25em] text-[#85651F] mb-4">
               <span className="w-4 h-[1px] bg-[#C5A253]" />
               <span>DISCIPLINE INDEX</span>
             </div>
@@ -117,13 +117,13 @@ export function BrandingPortfolioGallery() {
                     className={`group w-full flex items-center justify-between text-left py-3 px-4 border-l-2 transition-all duration-300 ${
                       isActive
                         ? "border-[#C5A253] bg-[#FFFFFF]/80 text-[#252525] font-medium shadow-sm"
-                        : "border-transparent text-[#7E848C] hover:text-[#C5A253] hover:bg-[#FFFFFF]/30"
+                        : "border-transparent text-[#5F656C] hover:text-[#85651F] hover:bg-[#FFFFFF]/30"
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <span
                         className={`text-xs font-mono transition-colors ${
-                          isActive ? "text-[#C5A253]" : "text-[#555C66] group-hover:text-[#C5A253]"
+                          isActive ? "text-[#85651F]" : "text-[#555C66] group-hover:text-[#85651F]"
                         }`}
                       >
                         {cat.number}
@@ -133,10 +133,10 @@ export function BrandingPortfolioGallery() {
                       </span>
                     </div>
                     <span
-                      className={`text-[10px] font-mono px-2 py-0.5 rounded ${
+                      className={`text-[11px] font-mono px-2 py-0.5 rounded ${
                         isActive
-                          ? "bg-[#C5A253]/20 text-[#C5A253]"
-                          : "bg-[#FAF9F6] text-[#555C66] group-hover:text-[#7E848C]"
+                          ? "bg-[#C5A253]/20 text-[#85651F]"
+                          : "bg-[#FAF9F6] text-[#555C66] group-hover:text-[#5F656C]"
                       }`}
                     >
                       {cat.count}
@@ -156,13 +156,13 @@ export function BrandingPortfolioGallery() {
                     onClick={() => setActiveCategory(cat.id)}
                     className={`shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-full border text-xs font-mono tracking-wider uppercase transition-all ${
                       isActive
-                        ? "border-[#C5A253] bg-[#C5A253]/15 text-[#C5A253]"
-                        : "border-[#C5A253]/25 bg-[#FFFFFF] text-[#666666] hover:border-white/30"
+                        ? "border-[#C5A253] bg-[#C5A253]/15 text-[#85651F]"
+                        : "border-[#C5A253]/25 bg-[#FFFFFF] text-[#555555] hover:border-[#C5A253]/50"
                     }`}
                   >
-                    <span className="text-[10px] opacity-70">{cat.number}</span>
+                    <span className="text-[11px] opacity-70">{cat.number}</span>
                     <span>{cat.shortLabel}</span>
-                    <span className="text-[10px] opacity-60">({cat.count})</span>
+                    <span className="text-[11px] opacity-60">({cat.count})</span>
                   </button>
                 );
               })}
@@ -173,7 +173,7 @@ export function BrandingPortfolioGallery() {
           <div className="border border-[#C5A253]/25 bg-[#FAF9F6]/90 p-6 rounded-lg space-y-3 backdrop-blur-sm">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C5A253]" />
-              <span className="text-[10px] font-mono tracking-[0.2em] text-[#C5A253] uppercase font-bold">
+              <span className="text-[11px] font-mono tracking-[0.2em] text-[#85651F] uppercase font-bold">
                 {activeMeta.headline}
               </span>
             </div>
@@ -198,12 +198,12 @@ export function BrandingPortfolioGallery() {
               <h2 className="text-xl sm:text-2xl font-serif text-[#252525] font-normal tracking-wide">
                 {activeMeta.label}
               </h2>
-              <span className="text-xs font-mono text-[#C5A253] bg-[#C5A253]/10 px-2 py-0.5 rounded border border-[#C5A253]/20">
+              <span className="text-xs font-mono text-[#85651F] bg-[#C5A253]/10 px-2 py-0.5 rounded border border-[#C5A253]/20">
                 {filteredPhotos.length} {filteredPhotos.length === 1 ? "Installation" : "Installations"}
               </span>
             </div>
 
-            <div className="text-[11px] font-mono text-[#7E848C] hidden sm:block">
+            <div className="text-[11px] font-mono text-[#5F656C] hidden sm:block">
               CLICK CARD TO INSPECT ARCHITECTURAL SPECS
             </div>
           </div>
@@ -266,11 +266,11 @@ export function BrandingPortfolioGallery() {
 
                       {/* Top Pill: Category & Verified Tag */}
                       <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-                        <span className="inline-flex items-center gap-1 rounded bg-black/60 backdrop-blur-md px-2 py-0.5 text-[9px] font-mono uppercase tracking-wider text-[#C5A253] border border-[#C5A253]/25">
+                        <span className="inline-flex items-center gap-1 rounded bg-black/60 backdrop-blur-md px-2 py-0.5 text-[11px] font-mono uppercase tracking-wider text-[#C5A253] border border-[#C5A253]/25">
                           {photo.category}
                         </span>
                         {photo.featured && (
-                          <span className="inline-flex items-center gap-1 rounded bg-[#C5A253]/20 backdrop-blur-md px-2 py-0.5 text-[9px] font-mono uppercase tracking-wider text-[#C5A253] border border-[#C5A253]/30">
+                          <span className="inline-flex items-center gap-1 rounded bg-[#C5A253]/20 backdrop-blur-md px-2 py-0.5 text-[11px] font-mono uppercase tracking-wider text-[#D6BC83] border border-[#C5A253]/30">
                             <Sparkles className="h-2.5 w-2.5" />
                             <span>FEATURED</span>
                           </span>
@@ -286,18 +286,18 @@ export function BrandingPortfolioGallery() {
 
                       {/* Bottom Metadata Bar */}
                       <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 space-y-1.5">
-                        <p className="text-[10px] font-mono text-[#666666] uppercase tracking-wider">
+                        <p className="text-[11px] font-mono text-white/75 uppercase tracking-wider">
                           {photo.clientContext}
                         </p>
-                        <h3 className="font-serif text-base sm:text-lg text-[#252525] group-hover:text-[#C5A253] transition-colors leading-snug line-clamp-2">
+                        <h3 className="font-serif text-base sm:text-lg text-white group-hover:text-[#D6BC83] transition-colors leading-snug">
                           {photo.title}
                         </h3>
-                        <div className="pt-2 flex items-center justify-between border-t border-[#C5A253]/25 text-[11px] font-mono text-[#7E848C]">
-                          <span className="group-hover:text-[#252525] transition-colors flex items-center gap-1">
+                        <div className="pt-2 flex items-center justify-between border-t border-white/20 text-[11px] font-mono text-white/70">
+                          <span className="group-hover:text-white transition-colors flex items-center gap-1">
                             Inspect Specs
-                            <ArrowUpRight className="h-3 w-3 text-[#C5A253]" />
+                            <ArrowUpRight className="h-3 w-3 text-[#D6BC83]" />
                           </span>
-                          <span className="text-[9px] uppercase tracking-widest text-[#C5A253]">
+                          <span className="text-[11px] uppercase tracking-widest text-[#D6BC83]">
                             VERIFIED
                           </span>
                         </div>
@@ -311,7 +311,7 @@ export function BrandingPortfolioGallery() {
 
           {/* Bottom Action Bar */}
           <div className="pt-8 border-t border-[#C5A253]/25 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-xs text-[#7E848C] font-mono">
+            <p className="text-xs text-[#5F656C] font-mono">
               Displaying {filteredPhotos.length} verified physical installations across commercial sites
             </p>
             <div className="flex items-center gap-3">
@@ -381,8 +381,8 @@ export function BrandingPortfolioGallery() {
               </div>
 
               {/* Counter Pill */}
-              <div className="absolute bottom-4 left-4 bg-black/75 backdrop-blur-md border border-white/15 rounded-md px-3 py-1 text-xs font-mono text-[#252525]">
-                <span className="text-[#C5A253]">
+              <div className="absolute bottom-4 left-4 bg-black/75 backdrop-blur-md border border-white/15 rounded-md px-3 py-1 text-xs font-mono text-white">
+                <span className="text-[#D6BC83]">
                   {String(currentIndex + 1).padStart(2, "0")}
                 </span>
                 <span className="text-white/40"> / </span>
@@ -391,32 +391,32 @@ export function BrandingPortfolioGallery() {
             </div>
 
             {/* Architectural Specs Sidebar */}
-            <div className="w-full lg:w-[350px] shrink-0 border-t lg:border-t-0 lg:border-l border-[#C5A253]/25 p-6 sm:p-7 flex flex-col justify-between bg-[#FAF9F6]/95 overflow-y-auto max-h-[45vh] lg:max-h-none space-y-6">
+            <div className="w-full lg:w-[350px] shrink-0 border-t lg:border-t-0 lg:border-l border-[#C5A253]/25 p-6 sm:p-7 flex flex-col justify-between bg-[#FAF9F6] overflow-y-auto max-h-[45vh] lg:max-h-none space-y-6">
               <div className="space-y-4">
                 <div className="space-y-1">
-                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C5A253] block">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#85651F] block">
                     {selectedPhoto.tag}
                   </span>
                   <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#252525] leading-tight">
                     {selectedPhoto.title}
                   </h3>
-                  <p className="text-xs font-mono text-[#8C929A]">
+                  <p className="text-xs font-mono text-[#5F656C]">
                     {selectedPhoto.clientContext}
                   </p>
                 </div>
 
                 <div className="pt-3 border-t border-[#C5A253]/25">
-                  <h4 className="text-[10px] font-mono uppercase tracking-wider text-[#C5A253] mb-2">
+                  <h4 className="text-[11px] font-mono uppercase tracking-wider text-[#85651F] mb-2">
                     Architectural & Physical Specs
                   </h4>
-                  <p className="text-xs text-[#B0B5BA] leading-relaxed">
+                  <p className="text-xs text-[#555555] leading-relaxed">
                     {selectedPhoto.description}
                   </p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 pt-3 border-t border-[#C5A253]/25 text-[11px] font-mono">
                   <div className="p-2.5 rounded bg-[#FAF9F6] border border-[#C5A253]/15">
-                    <span className="text-[#7E848C] block text-[9px] uppercase">
+                    <span className="text-[#5F656C] block text-[11px] uppercase">
                       Category
                     </span>
                     <span className="text-[#252525] font-medium truncate block">
@@ -424,7 +424,7 @@ export function BrandingPortfolioGallery() {
                     </span>
                   </div>
                   <div className="p-2.5 rounded bg-[#FAF9F6] border border-[#C5A253]/15">
-                    <span className="text-[#7E848C] block text-[9px] uppercase">
+                    <span className="text-[#5F656C] block text-[11px] uppercase">
                       Orientation
                     </span>
                     <span className="text-[#252525] font-medium capitalize block">
@@ -440,7 +440,7 @@ export function BrandingPortfolioGallery() {
                   label="Enquire This Installation"
                   variant="primary"
                 />
-                <p className="text-[10px] font-mono text-center text-[#7E848C]">
+                <p className="text-[11px] font-mono text-center text-[#5F656C]">
                   Direct WhatsApp dispatch to VCube fabrication team
                 </p>
               </div>

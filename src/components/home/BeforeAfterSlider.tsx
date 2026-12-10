@@ -49,16 +49,16 @@ export function BeforeAfterSlider() {
                 className="absolute top-0 bottom-0 w-0.5 bg-[#C5A253] shadow-sm pointer-events-none"
                 style={{ left: `${position}%` }}
               >
-                <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#C5A253] text-white flex items-center justify-center shadow-lg text-xs font-bold">
+                <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#C5A253] text-[#1C1C1E] flex items-center justify-center shadow-lg text-xs font-bold">
                   ↔
                 </div>
               </div>
 
               {/* Labels */}
-              <span className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
+              <span className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
                 Structure
               </span>
-              <span className="absolute bottom-3 right-3 rounded-full bg-black/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#D6BC83]">
+              <span className="absolute bottom-3 right-3 rounded-full bg-black/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#D6BC83]">
                 Finished
               </span>
 

@@ -32,7 +32,7 @@ export default function ConstructionServicePage() {
         <ScrollReveal direction="left" distance={15} duration={0.6} className="mb-8">
           <Link
             href="/#services"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#666666] hover:text-[#C5A253] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#666666] hover:text-[#85651F] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Services</span>
@@ -42,7 +42,7 @@ export default function ConstructionServicePage() {
         {/* Hero Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
           <ScrollReveal direction="up" distance={30} duration={0.85} className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A253]/30 bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#C5A253]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A253]/30 bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#85651F]">
               <span>CIVIL & STRUCTURAL DIVISION</span>
             </div>
 
@@ -62,7 +62,7 @@ export default function ConstructionServicePage() {
               />
               <Link
                 href="/queries"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-[#FFFFFF] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#252525] hover:border-[#C5A253] transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#252525]/25 bg-[#FFFFFF] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#252525] hover:border-[#C5A253] transition-colors"
               >
                 <span>Request BOQ Estimate</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -81,11 +81,10 @@ export default function ConstructionServicePage() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#FFFFFF] via-[#FFFFFF]/30 to-transparent" />
 
               {/* Top Status Pill */}
-              <div className="absolute top-4 left-4 flex items-center gap-2 rounded-full border border-[#C5A253]/25 bg-[#FFFFFF]/80 backdrop-blur-md px-3.5 py-1 text-xs font-mono text-[#C5A253]">
-                <HardHat className="h-3.5 w-3.5 text-[#C5A253]" />
+              <div className="absolute top-4 left-4 flex items-center gap-2 rounded-full border border-[#C5A253]/25 bg-[#FFFFFF]/80 backdrop-blur-md px-3.5 py-1 text-xs font-mono text-[#85651F]">
+                <HardHat className="h-3.5 w-3.5 text-[#85651F]" />
                 <span>ON-SITE STRUCTURAL EXECUTION</span>
               </div>
 
@@ -101,7 +100,7 @@ export default function ConstructionServicePage() {
                     </p>
                   </div>
                   <div className="shrink-0 text-right">
-                    <span className="text-[10px] font-mono text-[#C5A253] uppercase tracking-wider block">
+                    <span className="text-[11px] font-mono text-[#85651F] uppercase tracking-wider block">
                       Execution Protocol
                     </span>
                     <span className="text-xs font-mono text-[#252525] font-bold">
@@ -135,15 +134,15 @@ export default function ConstructionServicePage() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-5">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#C5A253]/30 bg-[#FFFFFF] text-[#C5A253] group-hover:border-[#C5A253] transition-colors">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#C5A253]/30 bg-[#FFFFFF] text-[#85651F] group-hover:border-[#C5A253] transition-colors">
                         <Icon className="h-5 w-5" />
                       </div>
-                      <span className="text-xs font-mono font-bold text-[#C5A253]">
+                      <span className="text-xs font-mono font-bold text-[#85651F]">
                         0{idx + 1}
                       </span>
                     </div>
 
-                    <h3 className="text-xl font-medium text-[#252525] font-heading group-hover:text-[#C5A253] transition-colors">
+                    <h3 className="text-xl font-medium text-[#252525] font-heading group-hover:text-[#85651F] transition-colors">
                       {item.name}
                     </h3>
 
@@ -155,7 +154,7 @@ export default function ConstructionServicePage() {
                       <div className="mt-5 pt-4 border-t border-[#C5A253]/15 space-y-2">
                         {item.details.map((detail, dIdx) => (
                           <div key={dIdx} className="flex items-start gap-2 text-xs text-[#252525]">
-                            <CheckCircle2 className="h-3.5 w-3.5 text-[#C5A253] mt-0.5 shrink-0" />
+                            <CheckCircle2 className="h-3.5 w-3.5 text-[#85651F] mt-0.5 shrink-0" />
                             <span>{detail}</span>
                           </div>
                         ))}
@@ -164,7 +163,7 @@ export default function ConstructionServicePage() {
                   </div>
 
                   <div className="mt-6 pt-4 border-t border-[#C5A253]/25 flex items-center justify-between">
-                    <span className="text-[10px] font-mono uppercase text-[#666666]">
+                    <span className="text-[11px] font-mono uppercase text-[#666666]">
                       Civil Scope
                     </span>
                     <WhatsAppButton
@@ -182,7 +181,7 @@ export default function ConstructionServicePage() {
         {/* Bottom Consultation Banner */}
         <ScrollReveal direction="up" distance={25} duration={0.85} className="mt-20 rounded-2xl border border-[#C5A253]/30 bg-gradient-to-r from-[#FFFFFF] via-[#FFFFFF]/90 to-[#FFFFFF] p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-3">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#C5A253]">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#85651F]">
               Structural Feasibility & BOQ
             </span>
             <h2 className="text-2xl sm:text-3xl font-light text-[#252525] font-serif">

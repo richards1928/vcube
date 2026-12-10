@@ -16,13 +16,13 @@ export const metadata: Metadata = {
 
 export default function BrandingServicePage() {
   return (
-    <div className="w-full pt-28 pb-28 bg-[#080A0C] text-[#252525] architectural-grid">
+    <div className="w-full pt-28 pb-28 bg-[#FAF9F6] text-[#252525] architectural-grid">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
         <ScrollReveal direction="left" distance={15} duration={0.35} className="mb-8">
           <Link
             href="/#services"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#8C929A] hover:text-[#C5A253] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#5F656C] hover:text-[#85651F] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Services</span>
@@ -35,7 +35,7 @@ export default function BrandingServicePage() {
             {/* Reference Eyebrow: — OUR SERVICES */}
             <div className="flex items-center gap-3">
               <span className="w-6 h-[1.5px] bg-[#C5A253]" />
-              <span className="text-xs font-mono uppercase tracking-[0.3em] text-[#C5A253] font-semibold">
+              <span className="text-xs font-mono uppercase tracking-[0.3em] text-[#85651F] font-semibold">
                 OUR SERVICES
               </span>
             </div>
@@ -46,7 +46,7 @@ export default function BrandingServicePage() {
             </h1>
 
             {/* Reference Subtitle: BUILDING BRANDS THAT MAKE LASTING IMPRESSIONS */}
-            <h2 className="text-xs sm:text-sm font-mono uppercase tracking-[0.22em] text-[#C5A253] font-medium leading-relaxed">
+            <h2 className="text-xs sm:text-sm font-mono uppercase tracking-[0.22em] text-[#85651F] font-medium leading-relaxed">
               BUILDING BRANDS THAT MAKE LASTING IMPRESSIONS
             </h2>
 
@@ -59,10 +59,10 @@ export default function BrandingServicePage() {
             <div className="pt-3 flex flex-wrap items-center gap-4">
               <a
                 href="#editorial-portfolio"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-[#FAF9F6] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#252525] hover:border-[#C5A253] hover:bg-[#FFFFFF] transition-all group"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#252525]/25 bg-[#FFFFFF] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#252525] hover:border-[#C5A253] hover:bg-[#FFFFFF] transition-all group"
               >
                 <span>Explore Our Work</span>
-                <ArrowDown className="h-3.5 w-3.5 text-[#C5A253] group-hover:translate-y-0.5 transition-transform" />
+                <ArrowDown className="h-3.5 w-3.5 text-[#85651F] group-hover:translate-y-0.5 transition-transform" />
               </a>
 
               <WhatsAppButton
@@ -86,7 +86,7 @@ export default function BrandingServicePage() {
         <div className="border-t border-[#C5A253]/25 pt-16 mb-24">
           <ScrollReveal direction="up" distance={16} duration={0.4} className="mb-12">
             <div className="flex items-center gap-3 mb-2">
-              <span className="text-xs font-mono text-[#C5A253] uppercase tracking-[0.25em]">
+              <span className="text-xs font-mono text-[#85651F] uppercase tracking-[0.25em]">
                 02 // EDITORIAL PORTFOLIO
               </span>
             </div>
@@ -106,7 +106,7 @@ export default function BrandingServicePage() {
           <div className="rounded-xl border border-[#C5A253]/25 bg-[#FAF9F6]/70 p-8 sm:p-10 backdrop-blur-md">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="space-y-2">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#C5A253]">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#85651F]">
                   Weather-Proof Modules
                 </span>
                 <h3 className="text-lg font-medium text-[#252525] font-heading">
@@ -118,7 +118,7 @@ export default function BrandingServicePage() {
               </div>
 
               <div className="space-y-2">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#C5A253]">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#85651F]">
                   Substrate Engineering
                 </span>
                 <h3 className="text-lg font-medium text-[#252525] font-heading">
@@ -130,7 +130,7 @@ export default function BrandingServicePage() {
               </div>
 
               <div className="space-y-2">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#C5A253]">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#85651F]">
                   Solar & Glazing Control
                 </span>
                 <h3 className="text-lg font-medium text-[#252525] font-heading">
@@ -145,9 +145,9 @@ export default function BrandingServicePage() {
         </div>
 
         {/* SECTION 4: Bottom Consultation Banner */}
-        <div className="rounded-xl border border-[#C5A253]/30 bg-gradient-to-r from-[#FAF9F6] via-[#14171A] to-[#FAF9F6] p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="rounded-xl border border-[#C5A253]/30 bg-gradient-to-r from-[#FAF9F6] via-[#F4EFE6] to-[#FAF9F6] p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-3">
-            <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#C5A253]">
+            <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#85651F]">
               FACADE & ENVIRONMENTAL ESTIMATION
             </span>
             <h2 className="text-2xl sm:text-3xl font-serif text-[#252525] font-normal leading-tight">

@@ -97,8 +97,6 @@ export function BrandingHeroSpotlight() {
         </div>
       ))}
 
-      {/* Deep Gradient Overlay */}
-      <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#FFFFFF] via-[#FFFFFF]/30 to-black/20" />
 
       {/* Top Badges */}
       <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between">
@@ -109,8 +107,8 @@ export function BrandingHeroSpotlight() {
 
         {/* Reference Counter & Arrow Controls */}
         <div className="flex items-center gap-3 bg-black/75 backdrop-blur-md border border-white/15 rounded-full px-3 py-1">
-          <span className="text-xs font-mono text-[#252525]">
-            <span className="text-[#C5A253] font-bold">{current.number}</span>
+          <span className="text-xs font-mono text-white">
+            <span className="text-[#D6BC83] font-bold">{current.number}</span>
             <span className="text-white/40"> / </span>
             <span>04</span>
           </span>
@@ -140,20 +138,20 @@ export function BrandingHeroSpotlight() {
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C5A253]" />
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#C5A253]">
+              <span className="text-[11px] font-mono uppercase tracking-widest text-[#85651F]">
                 {current.category}
               </span>
             </div>
             <h4 className="text-base sm:text-lg font-serif font-normal text-[#252525] leading-snug">
               {current.title}
             </h4>
-            <p className="text-xs text-[#8C929A] font-mono">
+            <p className="text-xs text-[#5F656C] font-mono">
               {current.clientContext}
             </p>
           </div>
 
           <div className="shrink-0 text-right">
-            <span className="text-[9px] font-mono text-[#C5A253] uppercase tracking-wider block">
+            <span className="text-[11px] font-mono text-[#85651F] uppercase tracking-wider block">
               EXECUTION
             </span>
             <span className="text-xs font-mono text-[#252525] font-bold">

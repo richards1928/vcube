@@ -192,11 +192,10 @@ export function ProjectsSection({
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
 
                     {/* Category Pill */}
                     <div className="absolute top-4 left-4 z-10">
-                      <span className="rounded-full bg-black/60 backdrop-blur-md px-3 py-1 text-[10px] font-mono uppercase tracking-widest text-[#252525] border border-white/20">
+                      <span className="rounded-full bg-black/60 backdrop-blur-md px-3 py-1 text-[11px] font-mono uppercase tracking-widest text-white border border-white/20">
                         {project.category}
                       </span>
                     </div>
@@ -206,7 +205,7 @@ export function ProjectsSection({
                       {project.scope.slice(0, 2).map((s, idx) => (
                         <span
                           key={idx}
-                          className="rounded bg-black/70 backdrop-blur-sm px-2 py-0.5 text-[9px] font-mono text-[#C5A253]"
+                          className="rounded bg-black/70 backdrop-blur-sm px-2 py-0.5 text-[11px] font-mono text-[#C5A253]"
                         >
                           {s}
                         </span>
@@ -216,15 +215,15 @@ export function ProjectsSection({
 
                   {/* Content */}
                   <div className="p-6">
-                    <span className="text-[11px] font-mono uppercase tracking-widest block mb-1.5 text-[#C5A253]">
+                    <span className="text-[11px] font-mono uppercase tracking-widest block mb-1.5 text-[#85651F]">
                       {project.categoryLabel}
                     </span>
 
-                    <h3 className="text-xl font-medium tracking-tight mb-2.5 transition-colors text-[#252525] group-hover:text-[#C5A253]">
+                    <h3 className="text-xl font-medium tracking-tight mb-2.5 transition-colors text-[#252525] group-hover:text-[#85651F]">
                       {project.title}
                     </h3>
 
-                    <p className="text-xs line-clamp-3 leading-relaxed text-[#666666]">
+                    <p className="text-sm leading-relaxed text-[#555555]">
                       {project.description}
                     </p>
                   </div>
@@ -266,7 +265,7 @@ export function ProjectsSection({
             <div className="space-y-4 max-w-xl">
               <div className="inline-flex items-center gap-2.5">
                 <span className="h-px w-6 bg-[#C5A253]" />
-                <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#C5A253]">
+                <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#85651F]">
                   FEATURED RESIDENTIAL & COMMERCIAL WORK
                 </span>
               </div>
@@ -288,7 +287,7 @@ export function ProjectsSection({
                 ? "border-[#C5A253]/25 bg-[#FFFFFF]/80 text-[#666666]"
                 : "border-[#FFFFFF]/10 bg-white/70 text-[#4A4F55]"
             }`}>
-              <AlertCircle className="h-4 w-4 text-[#C5A253] shrink-0" />
+              <AlertCircle className="h-4 w-4 text-[#85651F] shrink-0" />
               <span>Development Demonstration: Demonstrating capabilities pending client case study assets.</span>
             </div>
           </div>
@@ -303,7 +302,7 @@ export function ProjectsSection({
             let tabClasses = "";
             if (isDark) {
               tabClasses = isActive
-                ? "bg-[#C5A253] text-[#FFFFFF] font-semibold shadow-md"
+                ? "bg-[#C5A253] text-[#1C1C1E] font-semibold shadow-md"
                 : "bg-transparent text-[#666666] hover:text-[#252525] hover:bg-[#FAF9F6]";
             } else {
               tabClasses = isActive
@@ -344,22 +343,20 @@ export function ProjectsSection({
                       sizes="(max-width: 1024px) 100vw, 33vw"
                       className="w-full h-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-105"
                     />
-                    {/* Subtle Bottom Gradient */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
 
                     {/* Category Tag */}
-                    <div className="absolute top-3.5 left-3.5 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-mono tracking-wider text-[#D6BC83] border border-[#C5A253]/30">
+                    <div className="absolute top-3.5 left-3.5 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-mono tracking-wider text-[#D6BC83] border border-[#C5A253]/30">
                       {project.categoryLabel}
                     </div>
                   </div>
 
                   {/* Content */}
                   <div className="p-6 space-y-3">
-                    <h3 className="font-serif text-xl sm:text-2xl font-normal leading-snug text-[#252525] transition-colors duration-300 group-hover:text-[#A48337]">
+                    <h3 className="font-serif text-xl sm:text-2xl font-normal leading-snug text-[#252525] transition-colors duration-300 group-hover:text-[#85651F]">
                       {project.title}
                     </h3>
 
-                    <p className="text-sm text-[#555555] leading-relaxed line-clamp-3">
+                    <p className="text-sm text-[#555555] leading-relaxed">
                       {project.description}
                     </p>
 
@@ -397,7 +394,7 @@ export function ProjectsSection({
           <div className="mt-16 text-center">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 rounded-full bg-[#252525] px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-white shadow-md transition-all duration-300 hover:bg-[#C5A253] hover:text-white active:scale-[0.98]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#252525] px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-white shadow-md transition-all duration-300 hover:bg-[#C5A253] hover:text-[#1C1C1E] active:scale-[0.98]"
             >
               <span>View Full Project Archive</span>
               <ArrowUpRight className="h-4 w-4" />

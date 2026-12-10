@@ -36,7 +36,7 @@ export function SectionHeading({
       {cleanEyebrow && (
         <div className="flex items-center gap-3 mb-3">
           <div className="h-px w-6 bg-[#C5A253]" />
-          <span className="text-[length:var(--text-eyebrow)] font-sans font-semibold uppercase tracking-[0.25em] text-[#A48337]">
+          <span className="text-[length:var(--text-eyebrow)] font-sans font-semibold uppercase tracking-[0.25em] text-[#85651F]">
             {cleanEyebrow}
           </span>
           {align === "center" && <div className="h-px w-6 bg-[#C5A253]" />}

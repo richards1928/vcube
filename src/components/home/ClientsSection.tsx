@@ -36,7 +36,7 @@ export function ClientsSection({ showHeading = true }: ClientsSectionProps) {
           )}
 
           <div className="inline-flex items-center gap-2 self-start lg:self-end rounded-full border border-[#C5A253]/35 bg-white px-4 py-2 text-xs font-medium text-[#252525] shadow-sm shrink-0">
-            <ShieldCheck className="h-4 w-4 text-[#C5A253]" />
+            <ShieldCheck className="h-4 w-4 text-[#85651F]" />
             <span>Confidentiality &amp; NDA compliant</span>
           </div>
         </div>
@@ -61,10 +61,10 @@ export function ClientsSection({ showHeading = true }: ClientsSectionProps) {
                     />
                   ) : (
                     <div className="text-center">
-                      <span className="font-serif text-sm font-semibold tracking-wide text-[#333333] group-hover:text-[#A48337] transition-colors block">
+                      <span className="font-serif text-sm font-semibold tracking-wide text-[#333333] group-hover:text-[#85651F] transition-colors block">
                         {client.name}
                       </span>
-                      <span className="text-[10px] font-medium uppercase tracking-wider text-[#777777] block mt-0.5">
+                      <span className="text-[11px] font-medium uppercase tracking-wider text-[#5F656C] block mt-0.5">
                         {client.sector}
                       </span>
                     </div>
@@ -87,7 +87,7 @@ export function ClientsSection({ showHeading = true }: ClientsSectionProps) {
                 className="flex flex-col justify-between rounded-2xl border border-[#C5A253]/25 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-[#C5A253]/50"
               >
                 <div className="space-y-4">
-                  <Quote className="h-6 w-6 text-[#C5A253]/70" />
+                  <Quote className="h-6 w-6 text-[#85651F]" />
                   <p className="text-sm text-[#555555] leading-relaxed">
                     &ldquo;{item.quote}&rdquo;
                   </p>
@@ -97,7 +97,7 @@ export function ClientsSection({ showHeading = true }: ClientsSectionProps) {
                   <div className="font-serif text-base font-normal text-[#252525]">
                     {item.name}
                   </div>
-                  <div className="text-xs font-medium text-[#A48337] mt-0.5">
+                  <div className="text-xs font-medium text-[#85651F] mt-0.5">
                     {item.role}
                   </div>
                   <div className="text-[11px] text-[#666666] mt-0.5">

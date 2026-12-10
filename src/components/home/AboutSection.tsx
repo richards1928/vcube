@@ -110,7 +110,7 @@ export function AboutSection() {
             {/* Eyebrow */}
             <div className="about-eyebrow inline-flex items-center gap-2.5">
               <span className="h-px w-6 bg-[#C5A253]" />
-              <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#C5A253]">
+              <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#85651F]">
                 ABOUT VCUBE
               </span>
             </div>
@@ -133,19 +133,19 @@ export function AboutSection() {
             {/* Verified Pillars */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#252525]/10">
               <div className="about-pillar flex items-start gap-2.5 text-xs text-[#252525]">
-                <CheckCircle2 className="h-4 w-4 text-[#C5A253] shrink-0 mt-0.5" />
+                <CheckCircle2 className="h-4 w-4 text-[#85651F] shrink-0 mt-0.5" />
                 <span>Multi-Story Residential Apartments</span>
               </div>
               <div className="about-pillar flex items-start gap-2.5 text-xs text-[#252525]">
-                <CheckCircle2 className="h-4 w-4 text-[#C5A253] shrink-0 mt-0.5" />
+                <CheckCircle2 className="h-4 w-4 text-[#85651F] shrink-0 mt-0.5" />
                 <span>Multi-Level Independent Residences</span>
               </div>
               <div className="about-pillar flex items-start gap-2.5 text-xs text-[#252525]">
-                <CheckCircle2 className="h-4 w-4 text-[#C5A253] shrink-0 mt-0.5" />
+                <CheckCircle2 className="h-4 w-4 text-[#85651F] shrink-0 mt-0.5" />
                 <span>Turnkey Architectural Interiors</span>
               </div>
               <div className="about-pillar flex items-start gap-2.5 text-xs text-[#252525]">
-                <CheckCircle2 className="h-4 w-4 text-[#C5A253] shrink-0 mt-0.5" />
+                <CheckCircle2 className="h-4 w-4 text-[#85651F] shrink-0 mt-0.5" />
                 <span>Exterior Signage & Facade Finishes</span>
               </div>
             </div>
@@ -190,11 +190,11 @@ export function AboutSection() {
                 </div>
 
                 {/* Subtle bottom gradient & architectural caption */}
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-6 text-[#252525]">
-                  <span className="text-[10px] font-sans font-medium uppercase tracking-[0.25em] text-[#C5A253] block">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-6 text-white">
+                  <span className="text-[11px] font-sans font-medium uppercase tracking-[0.25em] text-[#D6BC83] block">
                     FOUNDATION TO FINISHING
                   </span>
-                  <p className="text-sm font-serif italic text-[#333333] mt-1">
+                  <p className="text-sm font-serif italic text-white/90 mt-1">
                     Multi-floor residential houses & apartment developments.
                   </p>
                 </div>

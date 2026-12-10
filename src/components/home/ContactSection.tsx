@@ -123,11 +123,11 @@ export function ContactSection({
           <div className="p-6 rounded-2xl border border-[#C5A253]/25 bg-[#FFFFFF]/70 backdrop-blur-md">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-2">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#C5A253]/10 text-[#C5A253] shrink-0">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#C5A253]/10 text-[#85651F] shrink-0">
                   <Phone className="h-4 w-4" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#666666]">
+                  <span className="text-[11px] font-mono uppercase tracking-widest text-[#666666]">
                     Phone &amp; WhatsApp Direct
                   </span>
                   <p className="text-base font-semibold text-[#252525]">
@@ -138,14 +138,14 @@ export function ContactSection({
               <div className="flex items-center gap-2 ml-12 sm:ml-0">
                 <a
                   href={`tel:+${SITE_CONFIG.whatsapp.phoneNumber}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#C5A253]/40 bg-[#FAF9F6] px-4 py-2 text-xs font-semibold text-[#252525] hover:border-[#C5A253] hover:bg-[#C5A253] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#C5A253]/40 bg-[#FAF9F6] px-4 py-2 text-xs font-semibold text-[#252525] hover:border-[#C5A253] hover:bg-[#C5A253] hover:text-[#1C1C1E] transition-colors"
                 >
                   <Phone className="h-3.5 w-3.5" />
                   <span>Call</span>
                 </a>
                 <button
                   onClick={handleLaunchWhatsApp}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#168A45] px-4 py-2 text-xs font-semibold text-white hover:bg-[#127339] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#12773B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F6532] transition-colors"
                   aria-label="Direct WhatsApp Link"
                 >
                   <MessageSquare className="h-3.5 w-3.5" />
@@ -161,15 +161,15 @@ export function ContactSection({
           {/* Email Card */}
           <div className="p-6 rounded-2xl border border-[#C5A253]/25 bg-[#FFFFFF]/70 backdrop-blur-md">
             <div className="flex items-center gap-3 mb-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#C5A253]/10 text-[#C5A253]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#C5A253]/10 text-[#85651F]">
                 <Mail className="h-4 w-4" />
               </div>
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#666666]">
+                <span className="text-[11px] font-mono uppercase tracking-widest text-[#666666]">
                   Electronic Mail
                 </span>
                 <p className="text-base font-semibold text-[#252525]">
-                  <a href={`mailto:${contact.email}`} className="hover:text-[#C5A253] transition-colors">
+                  <a href={`mailto:${contact.email}`} className="hover:text-[#85651F] transition-colors">
                     {contact.email}
                   </a>
                 </p>
@@ -182,7 +182,7 @@ export function ContactSection({
 
           {/* Hours Card */}
           <div className="p-6 rounded-2xl border border-[#C5A253]/25 bg-[#FFFFFF]/70 backdrop-blur-md flex items-center gap-3">
-            <Clock className="h-5 w-5 text-[#C5A253] shrink-0" />
+            <Clock className="h-5 w-5 text-[#85651F] shrink-0" />
             <div className="text-xs text-[#666666]">
               <span className="text-[#252525] font-medium block">
                 {contact.businessHours}
@@ -197,12 +197,12 @@ export function ContactSection({
           <div className="space-y-6">
             <div className="flex items-center justify-between border-b border-[#C5A253]/25 pb-4">
               <div className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-[#C5A253]" />
-                <span className="text-xs font-mono uppercase tracking-widest text-[#C5A253]">
+                <MapPin className="h-4 w-4 text-[#85651F]" />
+                <span className="text-xs font-mono uppercase tracking-widest text-[#85651F]">
                   Operational Hub & Service Region
                 </span>
               </div>
-              <span className="text-[10px] font-mono text-[#666666]">HYDERABAD, TELANGANA</span>
+              <span className="text-[11px] font-mono text-[#666666]">HYDERABAD, TELANGANA</span>
             </div>
 
             <div>
@@ -229,13 +229,13 @@ export function ContactSection({
 
             {/* Structured Project Engagement Steps */}
             <div className="rounded-xl border border-[#C5A253]/25 bg-[#FFFFFF]/80 p-6 space-y-4">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#C5A253] block">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#85651F] block">
                 How We Engage On New Projects
               </span>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="space-y-1.5 border-l-2 border-[#C5A253]/40 pl-3">
-                  <span className="text-[10px] font-mono text-[#C5A253]">01 // INITIATE</span>
+                  <span className="text-[11px] font-mono text-[#85651F]">01 // INITIATE</span>
                   <h4 className="text-xs font-medium text-[#252525]">Direct Contact</h4>
                   <p className="text-[11px] text-[#666666] leading-normal">
                     Call or message on WhatsApp with your project location and scope.
@@ -243,7 +243,7 @@ export function ContactSection({
                 </div>
 
                 <div className="space-y-1.5 border-l-2 border-[#C5A253]/40 pl-3">
-                  <span className="text-[10px] font-mono text-[#C5A253]">02 // EVALUATION</span>
+                  <span className="text-[11px] font-mono text-[#85651F]">02 // EVALUATION</span>
                   <h4 className="text-xs font-medium text-[#252525]">Drawings & BOQ</h4>
                   <p className="text-[11px] text-[#666666] leading-normal">
                     Share CAD plans or architectural layouts for itemized quantity estimation.
@@ -251,7 +251,7 @@ export function ContactSection({
                 </div>
 
                 <div className="space-y-1.5 border-l-2 border-[#C5A253]/40 pl-3">
-                  <span className="text-[10px] font-mono text-[#C5A253]">03 // INSPECTION</span>
+                  <span className="text-[11px] font-mono text-[#85651F]">03 // INSPECTION</span>
                   <h4 className="text-xs font-medium text-[#252525]">On-Site Visit</h4>
                   <p className="text-[11px] text-[#666666] leading-normal">
                     Coordinated site inspection and technical discussion with site engineers.
@@ -263,12 +263,12 @@ export function ContactSection({
 
           <div className="pt-4 border-t border-[#C5A253]/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#666666]">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-[#C5A253] shrink-0" />
+              <ShieldCheck className="h-4 w-4 text-[#85651F] shrink-0" />
               <span>Official Channels: +91 90143 03773 · vcubeinfraprojects@gmail.com</span>
             </div>
             <button
               onClick={handleLaunchWhatsApp}
-              className="text-[#C5A253] hover:underline font-semibold flex items-center gap-1 shrink-0"
+              className="text-[#85651F] hover:underline font-semibold flex items-center gap-1 shrink-0"
             >
               <span>Connect on WhatsApp</span>
               <ArrowUpRight className="h-3.5 w-3.5" />

@@ -152,14 +152,14 @@ export function Navbar() {
                         aria-haspopup="true"
                         className={`flex items-center gap-1 text-[13px] tracking-wide font-medium transition-colors py-2 cursor-pointer ${
                           pathname.startsWith("/services")
-                            ? "text-[#C5A253]"
-                            : "text-[#252525] hover:text-[#C5A253]"
+                            ? "text-[#85651F]"
+                            : "text-[#252525] hover:text-[#85651F]"
                         }`}
                       >
                         <span>{item.label}</span>
                         <ChevronDown
                           className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                            servicesDropdownOpen ? "rotate-180 text-[#C5A253]" : ""
+                            servicesDropdownOpen ? "rotate-180 text-[#85651F]" : ""
                           }`}
                         />
                       </button>
@@ -179,10 +179,10 @@ export function Navbar() {
                                 className="group block rounded-lg p-2.5 transition-all hover:bg-[#FAF9F6]"
                                 role="menuitem"
                               >
-                                <div className="text-sm font-medium text-[#252525] group-hover:text-[#C5A253] transition-colors">
+                                <div className="text-sm font-medium text-[#252525] group-hover:text-[#85651F] transition-colors">
                                   {sub.label}
                                 </div>
-                                <p className="text-[11px] text-[#777777] line-clamp-1 mt-0.5">
+                                <p className="text-[11px] text-[#5F656C] line-clamp-1 mt-0.5">
                                   {sub.desc}
                                 </p>
                               </Link>
@@ -203,8 +203,8 @@ export function Navbar() {
                     href={item.href}
                     className={`text-[13px] tracking-wide font-medium transition-colors relative py-1 ${
                       isActive
-                        ? "text-[#C5A253]"
-                        : "text-[#252525] hover:text-[#C5A253]"
+                        ? "text-[#85651F]"
+                        : "text-[#252525] hover:text-[#85651F]"
                     }`}
                   >
                     {item.label}
@@ -220,7 +220,7 @@ export function Navbar() {
             <div className="hidden sm:flex items-center">
               <button
                 onClick={handleWhatsAppEnquiry}
-                className="inline-flex items-center gap-2 rounded-full border border-[#C5A253]/50 bg-[#FAF9F6] px-4 py-2 text-xs font-semibold text-[#252525] transition-all duration-300 hover:border-[#C5A253] hover:bg-[#C5A253] hover:text-white active:scale-[0.98] shadow-sm"
+                className="inline-flex items-center gap-2 rounded-full border border-[#C5A253]/50 bg-[#FAF9F6] px-4 py-2 text-xs font-semibold text-[#252525] transition-all duration-300 hover:border-[#C5A253] hover:bg-[#C5A253] hover:text-[#1C1C1E] active:scale-[0.98] shadow-sm"
               >
                 <MessageSquare className="h-3.5 w-3.5 text-[#25D366]" />
                 <span>WhatsApp Enquiry</span>
@@ -230,7 +230,7 @@ export function Navbar() {
             {/* Mobile Hamburger Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden flex h-9 w-9 items-center justify-center rounded-lg border border-[#C5A253]/30 bg-[#FAF9F6] text-[#252525] hover:text-[#C5A253] transition-colors shrink-0"
+              className="lg:hidden flex h-9 w-9 items-center justify-center rounded-lg border border-[#C5A253]/30 bg-[#FAF9F6] text-[#252525] hover:text-[#85651F] transition-colors shrink-0"
               aria-label="Toggle Mobile Menu"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -243,20 +243,11 @@ export function Navbar() {
       {mobileMenuOpen && (
         <div className="lg:hidden border-b border-[#C5A253]/20 bg-white/98 px-6 py-6 backdrop-blur-2xl animate-in slide-in-from-top duration-300 shadow-xl">
           <div className="flex flex-col space-y-4">
-            {/* Mobile Drawer Brand Header */}
-            <div className="pb-3 border-b border-[#C5A253]/15 flex items-center justify-between">
-              <div onClick={() => setMobileMenuOpen(false)}>
-                <Logo variant="drawer" />
-              </div>
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C5A253]">
-                Navigation
-              </span>
-            </div>
             {navLinks.map((item) => {
               if (item.hasDropdown) {
                 return (
                   <div key={item.label} className="space-y-2 border-b border-black/5 pb-3">
-                    <span className="text-xs uppercase tracking-widest text-[#777777] font-semibold">
+                    <span className="text-xs uppercase tracking-widest text-[#5F656C] font-semibold">
                       {item.label}
                     </span>
                     <div className="grid grid-cols-1 gap-2 pl-2 pt-1">
@@ -265,7 +256,7 @@ export function Navbar() {
                           key={sub.label}
                           href={sub.href}
                           onClick={() => setMobileMenuOpen(false)}
-                          className="py-1 text-sm text-[#252525] hover:text-[#C5A253]"
+                          className="py-1 text-sm text-[#252525] hover:text-[#85651F]"
                         >
                           {sub.label}
                         </Link>
@@ -281,7 +272,7 @@ export function Navbar() {
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`text-sm py-1.5 border-b border-black/5 ${
-                    pathname === item.href ? "text-[#C5A253] font-medium" : "text-[#252525]"
+                    pathname === item.href ? "text-[#85651F] font-medium" : "text-[#252525]"
                   }`}
                 >
                   {item.label}
@@ -295,7 +286,7 @@ export function Navbar() {
                   setMobileMenuOpen(false);
                   handleWhatsAppEnquiry();
                 }}
-                className="w-full flex items-center justify-center gap-2 rounded-full border border-[#C5A253]/50 bg-[#FAF9F6] py-3 text-xs font-semibold uppercase tracking-wider text-[#252525] hover:border-[#C5A253] hover:bg-[#C5A253] hover:text-white transition-colors"
+                className="w-full flex items-center justify-center gap-2 rounded-full border border-[#C5A253]/50 bg-[#FAF9F6] py-3 text-xs font-semibold uppercase tracking-wider text-[#252525] hover:border-[#C5A253] hover:bg-[#C5A253] hover:text-[#1C1C1E] transition-colors"
               >
                 <MessageSquare className="h-4 w-4 text-[#25D366]" />
                 <span>WhatsApp Enquiry</span>

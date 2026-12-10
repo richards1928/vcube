@@ -5,12 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MessageSquare } from "lucide-react";
 import gsap from "gsap";
-import { generateWhatsAppLink } from "@/config/site";
+import { SITE_CONFIG, generateWhatsAppLink } from "@/config/site";
 import { HERO_STATS } from "@/config/trust";
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const bgImageContainerRef = useRef<HTMLDivElement>(null);
+  const imagePanelRef = useRef<HTMLDivElement>(null);
   const eyebrowRef = useRef<HTMLDivElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const textRef = useRef<HTMLParagraphElement>(null);
@@ -35,7 +35,7 @@ export function HeroSection() {
       if (prefersReducedMotion) {
         gsap.set(
           [
-            bgImageContainerRef.current,
+            imagePanelRef.current,
             eyebrowRef.current,
             textRef.current,
             buttonsRef.current,
@@ -49,21 +49,9 @@ export function HeroSection() {
       // Master entrance timeline: snappy initial response without delaying content
       const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
 
-      // 1. Cinematic Background Image Parallax
-      if (bgImageContainerRef.current) {
-        if (!isMobile) {
-          gsap.to(bgImageContainerRef.current, {
-            yPercent: 8,
-            ease: "none",
-            force3D: true,
-            scrollTrigger: {
-              trigger: section,
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.4,
-            },
-          });
-        }
+      // 1. Image panel gentle reveal
+      if (imagePanelRef.current) {
+        tl.fromTo(imagePanelRef.current, { opacity: 0.2, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 0.05);
       }
 
       // 2. Eyebrow animation
@@ -129,116 +117,119 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      style={{ minHeight: "100vh", height: "100vh" }}
-      className="relative min-h-screen h-screen w-full flex items-center justify-center overflow-hidden bg-[#FFFFFF]"
+      className="relative w-full overflow-hidden bg-[#FAF9F6] lg:min-h-screen flex items-center"
     >
-      {/* Background Hero Image — Absolute Inset Locked to Viewport Dimensions */}
-      <div
-        style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, width: "100%", height: "100%" }}
-        className="absolute inset-0 z-0 overflow-hidden pointer-events-none"
-      >
-        <div
-          ref={bgImageContainerRef}
-          style={{ width: "100%", height: "100%" }}
-          className="relative w-full h-full origin-center transform-gpu hero-ken-burns"
-        >
-          <Image
-            src="/images/hero-indian-morning.webp"
-            alt="Contemporary Indian architectural development under morning sunlight showcasing civil construction, turnkey interiors, and architectural branding"
-            fill
-            priority
-            sizes="100vw"
-            quality={82}
-            className="object-cover object-[75%_center] sm:object-center"
-          />
-
-          {/* Left-to-right gradient from cream 95% to 0% between 0% and 50% width */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#FAF9F6]/95 via-[#FAF9F6]/85 via-30% to-transparent to-50%" />
-          <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#FFFFFF]/55 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#FFFFFF]/75 to-transparent" />
-        </div>
-      </div>
-
-      {/* Hero Content Container */}
-      <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 pt-32 pb-20 flex flex-col justify-center">
-        <div className="max-w-2xl space-y-6 sm:space-y-8">
-          {/* Eyebrow */}
-          <div ref={eyebrowRef} className="inline-flex items-center gap-2.5">
-            <span className="eyebrow-line h-px w-8 bg-[#C5A253]" />
-            <span className="eyebrow-text text-xs sm:text-sm font-sans font-semibold uppercase tracking-[0.22em] text-[#A48337]">
-              Construction · Interiors · Branding
-            </span>
-          </div>
-
-          {/* Headline in Elegant Serif Display with line-by-line reveal */}
-          <h1
-            ref={headlineRef}
-            className="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal tracking-tight text-[#252525] leading-[1.02]"
-          >
-            <span className="block overflow-hidden">
-              <span className="headline-line block">SPACES</span>
-            </span>
-            <span className="block overflow-hidden">
-              <span className="headline-line block">THAT</span>
-            </span>
-            <span className="block overflow-hidden">
-              <span className="headline-line block">INSPIRE</span>
-            </span>
-          </h1>
-
-          {/* Supporting Text */}
-          <p
-            ref={textRef}
-            className="text-[18px] text-[#3A3A3A] max-w-lg font-normal leading-relaxed"
-          >
-            We build apartments, independent homes and commercial spaces, with construction, interiors and branding under one roof.
-          </p>
-
-          {/* Action Buttons */}
-          <div ref={buttonsRef} className="flex flex-wrap items-center gap-4 pt-2">
-            <Link
-              href="/#projects"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#252525] px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#FFFFFF] transition-all duration-300 hover:bg-[#C5A253] hover:text-[#FFFFFF] active:scale-[0.98] shadow-lg shadow-black/40"
-            >
-              <span>Explore Our Work</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-
-            <button
-              onClick={handleDiscussProject}
-              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-[#C5A253]/50 bg-[#FFFFFF]/85 px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#252525] backdrop-blur-md transition-all duration-300 hover:border-[#C5A253] hover:text-[#A48337] hover:bg-[#FFFFFF] active:scale-[0.98]"
-            >
-              <MessageSquare className="h-4 w-4 text-[#25D366]" />
-              <span>Discuss Your Project</span>
-            </button>
-          </div>
-          {/* Stat Strip (hidden when HERO_STATS is empty) */}
-          {HERO_STATS.length > 0 && (
-            <div className="grid grid-cols-3 gap-4 sm:gap-8 rounded-xl border border-[#C5A253]/25 bg-white/95 px-5 py-4 shadow-sm max-w-lg">
-              {HERO_STATS.map((stat) => (
-                <div key={stat.label}>
-                  <div className="font-serif text-xl sm:text-2xl font-normal text-[#252525]">
-                    {stat.value}
-                  </div>
-                  <div className="text-[11px] sm:text-xs font-medium text-[#555555] uppercase tracking-wider mt-0.5">
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
+      <div className="relative mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 pt-28 pb-16 sm:pt-32 lg:pt-28 lg:pb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
+          {/* Left: Text Column */}
+          <div className="lg:col-span-5 space-y-6 sm:space-y-8">
+            {/* Eyebrow */}
+            <div ref={eyebrowRef} className="inline-flex items-center gap-2.5">
+              <span className="eyebrow-line h-px w-8 bg-[#C5A253]" />
+              <span className="eyebrow-text text-xs sm:text-sm font-sans font-semibold uppercase tracking-[0.22em] text-[#85651F]">
+                Construction · Interiors · Branding
+              </span>
             </div>
-          )}
-        </div>
 
-        {/* Animated Scroll Indicator */}
-        <div
-          ref={scrollIndicatorRef}
-          className="hidden lg:flex items-center gap-3 pt-10"
-          aria-hidden="true"
-        >
-          <div className="w-5 h-8 rounded-full border border-[#C5A253]/70 flex items-start justify-center p-1.5 bg-[#FFFFFF]/60 backdrop-blur-sm">
-            <span className="w-1 h-1.5 rounded-full bg-[#C5A253] animate-bounce" />
+            {/* Headline in Elegant Serif Display with line-by-line reveal */}
+            <h1
+              ref={headlineRef}
+              className="font-serif text-5xl sm:text-7xl lg:text-7xl xl:text-8xl font-normal tracking-tight text-[#252525] leading-[1.02]"
+            >
+              <span className="block overflow-hidden">
+                <span className="headline-line block">SPACES</span>
+              </span>
+              <span className="block overflow-hidden">
+                <span className="headline-line block">THAT</span>
+              </span>
+              <span className="block overflow-hidden">
+                <span className="headline-line block">INSPIRE</span>
+              </span>
+            </h1>
+
+            {/* Supporting Text */}
+            <p
+              ref={textRef}
+              className="text-[17px] sm:text-[18px] text-[#3A3A3A] max-w-md font-normal leading-relaxed"
+            >
+              We build apartments, independent homes and commercial spaces, with construction, interiors and branding under one roof.
+            </p>
+
+            {/* Action Buttons */}
+            <div ref={buttonsRef} className="flex flex-wrap items-center gap-3 pt-2">
+              <Link
+                href="/#projects"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#252525] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#FFFFFF] transition-all duration-300 hover:bg-[#C5A253] hover:text-[#1C1C1E] active:scale-[0.98] shadow-lg shadow-black/20"
+              >
+                <span>Explore Our Work</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+
+              <button
+                onClick={handleDiscussProject}
+                className="inline-flex items-center justify-center gap-2.5 rounded-full border border-[#252525]/20 bg-[#FFFFFF] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#252525] transition-all duration-300 hover:border-[#C5A253] hover:text-[#85651F] active:scale-[0.98]"
+              >
+                <MessageSquare className="h-4 w-4 text-[#12773B]" />
+                <span>Discuss Your Project</span>
+              </button>
+            </div>
+
+            {/* Stat Strip (hidden when HERO_STATS is empty) */}
+            {HERO_STATS.length > 0 && (
+              <div className="grid grid-cols-3 gap-4 sm:gap-8 rounded-xl border border-[#C5A253]/25 bg-white px-5 py-4 shadow-sm max-w-lg">
+                {HERO_STATS.map((stat) => (
+                  <div key={stat.label}>
+                    <div className="font-serif text-xl sm:text-2xl font-normal text-[#252525]">
+                      {stat.value}
+                    </div>
+                    <div className="text-[11px] sm:text-xs font-medium text-[#555555] uppercase tracking-wider mt-0.5">
+                      {stat.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Animated Scroll Indicator */}
+            <div
+              ref={scrollIndicatorRef}
+              className="hidden lg:flex items-center gap-3 pt-4"
+              aria-hidden="true"
+            >
+              <div className="w-5 h-8 rounded-full border border-[#C5A253]/70 flex items-start justify-center p-1.5 bg-[#FFFFFF]">
+                <span className="w-1 h-1.5 rounded-full bg-[#C5A253] animate-bounce" />
+              </div>
+              <span className="h-px w-8 bg-gradient-to-r from-[#C5A253] to-transparent" />
+            </div>
           </div>
-          <span className="h-px w-8 bg-gradient-to-r from-[#C5A253] to-transparent" />
+
+          {/* Right: Framed Photo Panel (full clarity, no wash) */}
+          <div ref={imagePanelRef} className="lg:col-span-7 relative">
+            {/* Decorative gold offset frame */}
+            <div
+              className="hidden lg:block absolute -bottom-4 -left-4 top-6 right-6 rounded-2xl border border-[#C5A253]/40"
+              aria-hidden="true"
+            />
+            <div className="relative h-[52vh] min-h-[320px] sm:h-[60vh] lg:h-[calc(100vh-11rem)] lg:min-h-[480px] lg:max-h-[760px] rounded-2xl overflow-hidden shadow-xl shadow-black/10 bg-[#EAE6DD]">
+              <div className="absolute inset-0 origin-center transform-gpu hero-ken-burns">
+                <Image
+                  src="/images/hero-indian-morning.webp"
+                  alt="Contemporary Indian architectural development under morning sunlight showcasing civil construction, turnkey interiors, and architectural branding"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  quality={85}
+                  className="object-cover object-[60%_center]"
+                />
+              </div>
+
+              {/* Location Chip */}
+              <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-medium text-[#252525] shadow-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#C5A253]" aria-hidden="true" />
+                <span>{SITE_CONFIG.contact.address.region}</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

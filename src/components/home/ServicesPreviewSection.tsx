@@ -129,7 +129,7 @@ export function ServicesPreviewSection() {
         <div ref={headerRef} className="max-w-2xl mb-16 space-y-4">
           <div className="services-eyebrow inline-flex items-center gap-2.5">
             <span className="h-px w-6 bg-[#C5A253]" />
-            <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#C5A253]">
+            <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#85651F]">
               OUR SERVICES
             </span>
           </div>
@@ -177,10 +177,9 @@ export function ServicesPreviewSection() {
                       className="service-card-img w-full h-auto aspect-[16/11] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     {/* Dark gradient over image */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#FAF9F6] via-[#FAF9F6]/30 to-transparent" />
 
                     {/* Discipline Badge */}
-                    <div className="absolute top-4 left-4 bg-[#FFFFFF]/85 backdrop-blur-md border border-[#C5A253]/25 px-3 py-1 rounded-full text-[10px] font-mono tracking-widest text-[#C5A253]">
+                    <div className="absolute top-4 left-4 bg-[#FFFFFF]/85 backdrop-blur-md border border-[#C5A253]/25 px-3 py-1 rounded-full text-[11px] font-mono tracking-widest text-[#85651F]">
                       DIVISION {card.number}
                     </div>
                   </div>
@@ -188,21 +187,21 @@ export function ServicesPreviewSection() {
                   {/* Card Content */}
                   <div className="p-7 space-y-4">
                     <div>
-                      <span className="text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#C5A253] block mb-1">
+                      <span className="text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-[#85651F] block mb-1">
                         {card.tagline}
                       </span>
-                      <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#252525] group-hover:text-[#C5A253] transition-colors">
+                      <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#252525] group-hover:text-[#85651F] transition-colors">
                         {data.title}
                       </h3>
                     </div>
 
-                    <p className="text-xs text-[#666666] leading-relaxed line-clamp-2">
+                    <p className="text-sm text-[#555555] leading-relaxed">
                       {card.description}
                     </p>
 
                     {/* Complete Exact Services Scope from Handwritten Notes */}
                     <div className="pt-4 border-t border-[#C5A253]/25 space-y-2">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#555555] block mb-2">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-[#555555] block mb-2">
                         Included Capabilities:
                       </span>
                       <div className="flex flex-wrap gap-1.5">
@@ -218,7 +217,7 @@ export function ServicesPreviewSection() {
                 <div className="p-7 pt-5 flex items-center justify-between border-t border-[#C5A253]/25 mt-6">
                   <Link
                     href={card.href}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#252525] group-hover:text-[#A48337] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#252525] group-hover:text-[#85651F] transition-colors"
                   >
                     <span>Explore {data.title} →</span>
                   </Link>

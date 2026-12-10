@@ -43,7 +43,7 @@ export function InternalSignagesMarquee({
 
           {/* Subtle dark bottom gradient for caption legibility */}
           <div
-            className="absolute inset-0 bg-gradient-to-t from-[#080A0C]/85 via-[#080A0C]/20 to-transparent"
+            className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 via-35% to-transparent to-60%"
             aria-hidden="true"
           />
 
@@ -52,17 +52,17 @@ export function InternalSignagesMarquee({
             className="absolute top-3 right-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
             aria-hidden="true"
           >
-            <div className="rounded-md border border-[#C5A253]/40 bg-[#080A0C]/80 p-1.5 text-[#C5A253] backdrop-blur-sm">
+            <div className="rounded-md border border-[#C5A253]/40 bg-[#080A0C]/80 p-1.5 text-[#D6BC83] backdrop-blur-sm">
               <Maximize2 className="h-3.5 w-3.5" />
             </div>
           </div>
 
           {/* Minimal architectural caption anchored near bottom */}
           <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-            <span className="block text-[10px] font-mono uppercase tracking-[0.22em] text-[#C5A253] mb-1">
+            <span className="block text-[11px] font-mono uppercase tracking-[0.22em] text-[#D6BC83] mb-1">
               {String(idx + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
             </span>
-            <h3 className="font-serif text-base sm:text-lg font-normal text-[#252525] leading-snug line-clamp-1 transition-colors duration-300 group-hover:text-[#D6BC83]">
+            <h3 className="font-serif text-base sm:text-lg font-normal text-white leading-snug line-clamp-2 transition-colors duration-300 group-hover:text-[#D6BC83]">
               {photo.title}
             </h3>
           </div>
@@ -81,7 +81,7 @@ export function InternalSignagesMarquee({
       <div className="max-w-2xl space-y-3">
         <div className="inline-flex items-center gap-2.5">
           <span className="h-px w-6 bg-[#C5A253]" aria-hidden="true" />
-          <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.26em] text-[#C5A253]">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.26em] text-[#85651F]">
             INTERNAL SIGNAGE SOLUTIONS
           </span>
         </div>
@@ -106,11 +106,11 @@ export function InternalSignagesMarquee({
       >
         {/* Subtle edge fades matching obsidian background */}
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 sm:w-12 bg-gradient-to-r from-[#080A0C] to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 sm:w-12 bg-gradient-to-r from-[#FAF9F6] to-transparent"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 sm:w-12 bg-gradient-to-l from-[#080A0C] to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 sm:w-12 bg-gradient-to-l from-[#FAF9F6] to-transparent"
           aria-hidden="true"
         />
 
@@ -134,9 +134,9 @@ export function InternalSignagesMarquee({
       </div>
 
       {/* Subtle Interaction Hint */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#7E848C]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#5F656C]">
         <span>HOVER TO PAUSE · CLICK ANY INSTALLATION TO EXPAND</span>
-        <span className="text-[#C5A253]">{photos.length} CLIENT INSTALLATIONS</span>
+        <span className="text-[#85651F]">{photos.length} CLIENT INSTALLATIONS</span>
       </div>
     </section>
   );

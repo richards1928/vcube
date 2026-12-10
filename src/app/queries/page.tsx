@@ -17,7 +17,7 @@ export default function QueriesPage() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <ScrollReveal direction="up" distance={30} duration={0.85} className="max-w-3xl mb-12 space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A253]/30 bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#C5A253]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A253]/30 bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#85651F]">
             <span>PROJECT COMMISSIONING & CONSULTATION</span>
           </div>
 
@@ -38,11 +38,11 @@ export default function QueriesPage() {
         {/* Direct Telephone and Working Hours Info */}
         <ScrollReveal direction="up" distance={25} stagger={0.1} duration={0.8} className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 border-t border-[#C5A253]/25 pt-12">
           <div className="rounded-xl border border-[#C5A253]/25 bg-[#FFFFFF]/60 p-6 flex items-start gap-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#C5A253]/10 text-[#C5A253] shrink-0">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#C5A253]/10 text-[#85651F] shrink-0">
               <Phone className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#666666]">
+              <span className="text-[11px] font-mono uppercase tracking-widest text-[#666666]">
                 Direct Hotline
               </span>
               <p className="text-sm font-semibold text-[#252525] mt-0.5">
@@ -59,7 +59,7 @@ export default function QueriesPage() {
               <MessageSquare className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#25D366]">
+              <span className="text-[11px] font-mono uppercase tracking-widest text-[#25D366]">
                 Fastest Response
               </span>
               <p className="text-sm font-semibold text-[#252525] mt-0.5">
@@ -72,11 +72,11 @@ export default function QueriesPage() {
           </div>
 
           <div className="rounded-xl border border-[#C5A253]/25 bg-[#FFFFFF]/60 p-6 flex items-start gap-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#C5A253]/10 text-[#C5A253] shrink-0">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#C5A253]/10 text-[#85651F] shrink-0">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#666666]">
+              <span className="text-[11px] font-mono uppercase tracking-widest text-[#666666]">
                 Confidentiality
               </span>
               <p className="text-sm font-semibold text-[#252525] mt-0.5">

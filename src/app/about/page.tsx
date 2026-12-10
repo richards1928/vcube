@@ -42,13 +42,13 @@ export default function AboutPage() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
         <ScrollReveal direction="up" distance={30} duration={0.85} className="max-w-3xl mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A253]/30 bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#C5A253]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A253]/30 bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#85651F]">
             <span>COMPANY PROFILE & ETHOS</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-[#252525] font-serif">
             Engineering Precision. <br />
-            <span className="text-[#C5A253] font-medium">Architectural Integrity.</span>
+            <span className="text-[#85651F] font-medium">Architectural Integrity.</span>
           </h1>
 
           <p className="text-base sm:text-lg text-[#666666] leading-relaxed">
@@ -106,7 +106,7 @@ export default function AboutPage() {
                   },
                 ].map((std) => (
                   <div key={std.title} className="space-y-2">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#C5A253]">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#85651F]">
                       <CheckCircle2 className="h-4 w-4 shrink-0" />
                       <span>{std.title}</span>
                     </div>
@@ -140,13 +140,13 @@ export default function AboutPage() {
                   className="rounded-2xl border border-[#C5A253]/25 bg-[#FFFFFF]/60 p-7 backdrop-blur-md flex flex-col justify-between hover:border-[#C5A253]/40 transition-all"
                 >
                   <div>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#C5A253]/30 bg-[#FFFFFF] text-[#C5A253] mb-5">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#C5A253]/30 bg-[#FFFFFF] text-[#85651F] mb-5">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h3 className="text-xl font-medium text-[#252525] font-heading">
                       {pillar.title}
                     </h3>
-                    <p className="text-xs font-mono uppercase tracking-wider text-[#C5A253] mt-1">
+                    <p className="text-xs font-mono uppercase tracking-wider text-[#85651F] mt-1">
                       {pillar.tagline}
                     </p>
                     <p className="mt-3 text-xs text-[#666666] leading-relaxed">
@@ -157,7 +157,7 @@ export default function AboutPage() {
                   <div className="mt-6 pt-4 border-t border-[#C5A253]/25">
                     <Link
                       href={pillar.link}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#C5A253] hover:text-[#D6BC83]"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#85651F] hover:text-[#D6BC83]"
                     >
                       <span>Explore Division</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />

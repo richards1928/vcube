@@ -19,7 +19,7 @@ export default function ProjectsPage() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Page Top Header */}
         <ScrollReveal direction="up" distance={30} duration={0.85} className="max-w-3xl mb-8 space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A253]/30 bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#C5A253]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A253]/30 bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#85651F]">
             <span>PROJECT REPERTORY & CASE STUDIES</span>
           </div>
 
@@ -34,7 +34,7 @@ export default function ProjectsPage() {
 
         {/* Development Disclosure Callout */}
         <ScrollReveal direction="up" distance={20} duration={0.7} className="mb-12 rounded-xl border border-[#C5A253]/30 bg-[#FFFFFF]/80 p-5 flex items-start gap-3.5 text-xs text-[#666666]">
-          <AlertCircle className="h-5 w-5 text-[#C5A253] shrink-0 mt-0.5" />
+          <AlertCircle className="h-5 w-5 text-[#85651F] shrink-0 mt-0.5" />
           <div className="space-y-1">
             <span className="text-[#252525] font-semibold block">
               Development Phase Demonstration Archive
@@ -54,7 +54,7 @@ export default function ProjectsPage() {
         <div className="border-t border-[#C5A253]/20 pt-16 mt-16">
           <ScrollReveal direction="up" distance={16} duration={0.45} className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A253]/30 bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#C5A253]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A253]/30 bg-[#FFFFFF] px-3.5 py-1 text-[11px] font-mono tracking-widest text-[#85651F]">
                 <span>VERIFIED PHYSICAL IMPLEMENTATION</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-light text-[#252525] font-serif">
@@ -66,7 +66,7 @@ export default function ProjectsPage() {
             </div>
             <Link
               href="/services/branding"
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#C5A253] hover:text-[#D6BC83] transition-colors shrink-0"
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#85651F] hover:text-[#D6BC83] transition-colors shrink-0"
             >
               <span>Explore Complete 15-Work Gallery</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -118,13 +118,12 @@ export default function ProjectsPage() {
                       loading="lazy"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#FAF9F6] via-transparent to-transparent opacity-80" />
                   </div>
                   <div className="p-5 space-y-2">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#C5A253] block">
+                    <span className="text-[11px] font-mono uppercase tracking-widest text-[#85651F] block">
                       {item.category}
                     </span>
-                    <h3 className="font-serif text-base font-normal text-[#252525] group-hover:text-[#C5A253] transition-colors leading-snug">
+                    <h3 className="font-serif text-base font-normal text-[#252525] group-hover:text-[#85651F] transition-colors leading-snug">
                       {item.title}
                     </h3>
                     <p className="text-[11px] text-[#666666] leading-relaxed">
@@ -132,11 +131,11 @@ export default function ProjectsPage() {
                     </p>
                   </div>
                 </div>
-                <div className="p-5 pt-0 border-t border-[#C5A253]/15 mt-4 pt-3 flex items-center justify-between text-[10px] font-mono text-[#666666]">
+                <div className="p-5 pt-0 border-t border-[#C5A253]/15 mt-4 pt-3 flex items-center justify-between text-[11px] font-mono text-[#666666]">
                   <span>On-Site Execution</span>
                   <Link
                     href="/services/branding"
-                    className="text-[#C5A253] hover:underline inline-flex items-center gap-1"
+                    className="text-[#85651F] hover:underline inline-flex items-center gap-1"
                   >
                     <span>Details</span>
                     <ArrowUpRight className="h-3 w-3" />
@@ -150,7 +149,7 @@ export default function ProjectsPage() {
         {/* Bottom Banner */}
         <ScrollReveal direction="up" distance={25} duration={0.85} className="mt-20 rounded-2xl border border-[#C5A253]/30 bg-gradient-to-r from-[#FFFFFF] via-[#FFFFFF]/90 to-[#FFFFFF] p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-3">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#C5A253]">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#85651F]">
               Custom Project Commissioning
             </span>
             <h2 className="text-2xl sm:text-3xl font-light text-[#252525] font-serif">

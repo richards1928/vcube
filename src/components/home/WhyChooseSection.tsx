@@ -104,7 +104,7 @@ export function WhyChooseSection() {
         <div ref={headerRef} className="max-w-2xl mb-16 space-y-4">
           <div className="inline-flex items-center gap-2.5">
             <span className="h-px w-6 bg-[#C5A253]" />
-            <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#C5A253]">
+            <span className="text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#85651F]">
               OUR FOUNDATION
             </span>
           </div>
@@ -129,7 +129,7 @@ export function WhyChooseSection() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FAF9F6] border border-[#C5A253]/25 text-[#C5A253] group-hover:border-[#C5A253]/40 transition-colors">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FAF9F6] border border-[#C5A253]/25 text-[#85651F] group-hover:border-[#C5A253]/40 transition-colors">
                       <Icon className="h-5 w-5" />
                     </div>
                     <span className="text-xs font-mono text-[#666666]">
@@ -137,7 +137,7 @@ export function WhyChooseSection() {
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-xl font-normal text-[#252525] group-hover:text-[#C5A253] transition-colors">
+                  <h3 className="font-serif text-xl font-normal text-[#252525] group-hover:text-[#85651F] transition-colors">
                     {item.title}
                   </h3>
 
@@ -146,7 +146,7 @@ export function WhyChooseSection() {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#C5A253]/15 flex items-center gap-2 text-[11px] text-[#C5A253]">
+                <div className="mt-6 pt-4 border-t border-[#C5A253]/15 flex items-center gap-2 text-[11px] text-[#85651F]">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   <span>Verified Standard</span>
                 </div>

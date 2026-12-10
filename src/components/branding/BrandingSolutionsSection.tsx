@@ -99,7 +99,7 @@ export function BrandingSolutionsSection() {
       >
         <div className="inline-flex items-center justify-center gap-3">
           <span className="h-px w-6 bg-[#C5A253]" aria-hidden="true" />
-          <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.28em] text-[#C5A253]">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.28em] text-[#85651F]">
             OUR BRANDING SOLUTIONS
           </span>
           <span className="h-px w-6 bg-[#C5A253]" aria-hidden="true" />
@@ -163,16 +163,16 @@ export function BrandingSolutionsSection() {
 
                   {/* Subtle Dark Gradient Overlay for Crisp Title Legibility */}
                   <div
-                    className="absolute inset-0 bg-gradient-to-t from-[#FFFFFF]/90 via-[#FFFFFF]/25 to-transparent transition-opacity duration-300 group-hover:from-[#FFFFFF]/85"
+                    className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 via-35% to-transparent to-60%"
                     aria-hidden="true"
                   />
 
                   {/* Category Title Positioned Near Bottom of the Image */}
                   <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                    <span className="block text-[10px] font-mono tracking-[0.22em] text-[#C5A253] mb-1">
+                    <span className="block text-[11px] font-mono tracking-[0.22em] text-[#D6BC83] mb-1">
                       {item.number}
                     </span>
-                    <h3 className="font-serif text-xl sm:text-2xl font-normal tracking-wide text-[#252525] leading-snug transition-colors duration-300 group-hover:text-[#D6BC83]">
+                    <h3 className="font-serif text-xl sm:text-2xl font-normal tracking-wide text-white leading-snug transition-colors duration-300 group-hover:text-[#D6BC83]">
                       {item.title}
                     </h3>
                   </div>
@@ -185,11 +185,11 @@ export function BrandingSolutionsSection() {
                   </p>
 
                   <div className="pt-4 border-t border-[#C5A253]/25 flex items-center justify-between">
-                    <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#C5A253] group-hover:text-[#252525] transition-colors duration-300">
+                    <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#85651F] group-hover:text-[#252525] transition-colors duration-300">
                       Explore Service
                     </span>
                     <ArrowRight
-                      className="h-4 w-4 text-[#C5A253] transition-transform duration-300 ease-out group-hover:translate-x-1.5"
+                      className="h-4 w-4 text-[#85651F] transition-transform duration-300 ease-out group-hover:translate-x-1.5"
                       aria-hidden="true"
                     />
                   </div>

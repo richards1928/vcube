@@ -43,11 +43,11 @@ export function WhatsAppButton({
     return (
       <button
         onClick={handleClick}
-        className={`group inline-flex items-center gap-2 rounded-lg border border-[#C5A253]/50 bg-transparent px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#C5A253] transition-all duration-300 hover:border-[#C5A253] hover:bg-[#C5A253]/10 hover:text-[#252525] active:scale-[0.98] ${className}`}
+        className={`group inline-flex items-center gap-2 rounded-lg border border-[#C5A253]/50 bg-transparent px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#85651F] transition-all duration-300 hover:border-[#C5A253] hover:bg-[#C5A253]/10 hover:text-[#252525] active:scale-[0.98] ${className}`}
       >
         <MessageSquare className="h-4 w-4 text-[#25D366]" />
         <span>{displayLabel}</span>
-        <ArrowUpRight className="h-3.5 w-3.5 text-[#C5A253] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <ArrowUpRight className="h-3.5 w-3.5 text-[#85651F] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </button>
     );
   }
@@ -56,7 +56,7 @@ export function WhatsAppButton({
     return (
       <button
         onClick={handleClick}
-        className={`inline-flex items-center gap-1.5 text-xs font-medium text-[#C5A253] hover:text-[#D6BC83] transition-colors ${className}`}
+        className={`inline-flex items-center gap-1.5 text-xs font-medium text-[#85651F] hover:text-[#D6BC83] transition-colors ${className}`}
       >
         <MessageSquare className="h-3.5 w-3.5 text-[#25D366]" />
         <span>{displayLabel}</span>
@@ -68,7 +68,7 @@ export function WhatsAppButton({
   return (
     <button
       onClick={handleClick}
-      className={`group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-lg bg-[#C5A253] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-all duration-300 hover:bg-[#D6BC83] hover:shadow-[0_0_25px_rgba(198,163,106,0.4)] active:scale-[0.98] ${className}`}
+      className={`group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-lg bg-[#C5A253] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#1C1C1E] transition-all duration-300 hover:bg-[#D6BC83] hover:shadow-[0_0_25px_rgba(198,163,106,0.4)] active:scale-[0.98] ${className}`}
     >
       <span className="relative z-10 flex items-center gap-2">
         <MessageSquare className="h-4 w-4 text-[#FFFFFF]" />
