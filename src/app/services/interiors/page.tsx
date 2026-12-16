@@ -11,13 +11,14 @@ import { InteriorsGallerySection } from "@/components/interiors/InteriorsGallery
 
 export const metadata: Metadata = {
   alternates: { canonical: "/services/interiors" },
-  title: "Interior Services | Architectural Fit-outs & Finishes",
+  title: "Interior Services in Hyderabad | Architectural Fit-outs & Finishes",
   description:
-    "Comprehensive interior solutions by Vcube Infra Projects: False Ceilings, Bespoke Furniture, Luxury Flooring, Electrical MEP, Flutter Boards, Painting, Glass Films, Wallpapers, Foam Boards, Vinyl Stickers, and ACP Cladding.",
+    "Turnkey interior fit-outs in Hyderabad by Vcube Infra Projects: false ceilings, bespoke furniture, flooring, electrical MEP, and wall finishes.",
 };
 
 export default function InteriorsServicePage() {
   const service = SITE_CONFIG.services.interiors;
+  const jsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "Service", name: "Architectural Interiors & Fit-Outs", serviceType: "Turnkey Interior Execution", description: "Comprehensive interior solutions: false ceilings, bespoke furniture, flooring, electrical MEP, painting, and architectural cladding.", provider: { "@type": "GeneralContractor", name: "Vcube Infra Projects", url: "https://www.vcubeinfraprojects.com" }, areaServed: "Hyderabad, Telangana, India", url: "https://www.vcubeinfraprojects.com/services/interiors" }, { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://www.vcubeinfraprojects.com/" }, { "@type": "ListItem", position: 2, name: "Interiors", item: "https://www.vcubeinfraprojects.com/services/interiors" }] }] };
 
   // Grouped into attractive visual categories without omitting a single handwritten item
   const categories = [
@@ -52,7 +53,7 @@ export default function InteriorsServicePage() {
   ];
 
   return (
-    <div className="w-full pt-28 pb-24 bg-[#FFFFFF] text-[#252525] architectural-grid">
+    <div className="w-full pt-28 pb-24 bg-[#FFFFFF] text-[#252525] architectural-grid"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Breadcrumb */}
         <ScrollReveal direction="left" distance={15} duration={0.6} className="mb-8">

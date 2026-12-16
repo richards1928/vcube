@@ -86,12 +86,28 @@ export default async function BrandingCategoryPage({
   );
 
   return (
-    <BrandingCategoryGalleryView
-      slug={category}
-      eyebrow={config.eyebrow}
-      title={config.title}
-      description={config.description}
-      photos={photos}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://www.vcubeinfraprojects.com/" },
+              { "@type": "ListItem", position: 2, name: "Branding", item: "https://www.vcubeinfraprojects.com/services/branding" },
+              { "@type": "ListItem", position: 3, name: config.title, item: `https://www.vcubeinfraprojects.com/services/branding/${category}` },
+            ],
+          }),
+        }}
+      />
+      <BrandingCategoryGalleryView
+        slug={category}
+        eyebrow={config.eyebrow}
+        title={config.title}
+        description={config.description}
+        photos={photos}
+      />
+    </>
   );
 }

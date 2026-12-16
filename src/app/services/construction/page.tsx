@@ -11,13 +11,14 @@ import { ConstructionGallerySection } from "@/components/construction/Constructi
 
 export const metadata: Metadata = {
   alternates: { canonical: "/services/construction" },
-  title: "Construction Services | Turnkey Civil & Structural Engineering",
+  title: "Construction Services in Hyderabad | Turnkey Civil & Structural Engineering",
   description:
-    "End-to-end structural construction by Vcube Infra Projects: Estimations, Construction Development, Plans, Structural Work, and Meticulous Execution.",
+    "Turnkey civil and structural construction in Hyderabad by Vcube Infra Projects: estimations, plans, RCC framing, and residential or commercial execution.",
 };
 
 export default function ConstructionServicePage() {
   const service = SITE_CONFIG.services.construction;
+  const jsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "Service", name: "Civil & Structural Construction", serviceType: "Turnkey Civil Construction", description: "End-to-end structural construction: estimations, plans, RCC structural framing, and turnkey residential and commercial execution.", provider: { "@type": "GeneralContractor", name: "Vcube Infra Projects", url: "https://www.vcubeinfraprojects.com" }, areaServed: "Hyderabad, Telangana, India", url: "https://www.vcubeinfraprojects.com/services/construction" }, { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://www.vcubeinfraprojects.com/" }, { "@type": "ListItem", position: 2, name: "Construction", item: "https://www.vcubeinfraprojects.com/services/construction" }] }] };
 
   const itemIcons: Record<string, React.ElementType> = {
     estimations: FileText,
@@ -28,7 +29,7 @@ export default function ConstructionServicePage() {
   };
 
   return (
-    <div className="w-full pt-28 pb-24 bg-[#FFFFFF] text-[#252525] architectural-grid">
+    <div className="w-full pt-28 pb-24 bg-[#FFFFFF] text-[#252525] architectural-grid"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Breadcrumb / Back link */}
         <ScrollReveal direction="left" distance={15} duration={0.6} className="mb-8">

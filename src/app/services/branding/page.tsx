@@ -6,9 +6,9 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/services/branding" },
-  title: "Branding Solutions | Glass Films, Wall Graphics, Wallpapers & Signages",
+  title: "Architectural Branding & Signage in Hyderabad | Vcube Infra Projects",
   description:
-    "Explore Vcube Infra Projects branding solutions: Glass Films, Wall Graphics, Wallpapers, Internal Signages, and External Signages.",
+    "Glass films, wall graphics, wallpapers, internal wayfinding, and external building signage in Hyderabad by Vcube Infra Projects.",
 };
 
 const BRANDING_CATEGORIES = [
@@ -55,6 +55,33 @@ const BRANDING_CATEGORIES = [
 ];
 
 export default function BrandingServicePage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        name: "Architectural Branding & Signage",
+        serviceType: "Environmental Branding & Signage",
+        description:
+          "Glass films, wall graphics, wallpapers, internal wayfinding, and external building signage for commercial and residential spaces.",
+        provider: {
+          "@type": "GeneralContractor",
+          name: "Vcube Infra Projects",
+          url: "https://www.vcubeinfraprojects.com",
+        },
+        areaServed: "Hyderabad, Telangana, India",
+        url: "https://www.vcubeinfraprojects.com/services/branding",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.vcubeinfraprojects.com/" },
+          { "@type": "ListItem", position: 2, name: "Branding", item: "https://www.vcubeinfraprojects.com/services/branding" },
+        ],
+      },
+    ],
+  };
+
   const firstRow = BRANDING_CATEGORIES.slice(0, 3);
   const secondRow = BRANDING_CATEGORIES.slice(3, 5);
 
@@ -106,6 +133,10 @@ export default function BrandingServicePage() {
 
   return (
     <div className="w-full pt-28 pb-24 bg-[#FAF9F6] text-[#252525] min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Back Link */}
         <div className="mb-8">
