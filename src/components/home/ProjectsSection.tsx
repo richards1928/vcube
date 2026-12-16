@@ -39,12 +39,9 @@ export function ProjectsSection({
 
   // Map high-performance WebP imagery to residential and commercial projects
   const projectImages: Record<string, string> = {
-    "proj-1": "/images/project-apartment-g4.webp",
-    "proj-2": "/images/project-independent-house.webp",
-    "proj-3": "/images/project-residential-interior.webp",
-    "proj-4": "/images/project-construction-site.webp",
-    "proj-5": "/images/branding/branding-14-zensar-frosted-glass-privacy-film.webp",
-    "proj-6": "/images/project-commercial.webp",
+    "proj-1": "/images/projects/featured-residence.jpg",
+    "proj-2": "/images/hero-residential-building.jpg",
+    "proj-3": "/images/construction/construction-09.jpg",
   };
 
   const filteredProjects = SITE_CONFIG.demoProjects.filter((item) => {

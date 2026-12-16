@@ -372,75 +372,48 @@ export const SITE_CONFIG = {
     }
   },
 
-  // Demonstration Portfolio Projects (Prioritizing residential apartments, independent houses & commercial structures)
+  // Verified Vcube Infra Projects Portfolio
   demoProjects: [
     {
       id: "proj-1",
-      title: "Surya Heights Residential Apartments",
+      title: "Residential Construction Project",
       category: "construction",
-      categoryLabel: "Apartment Construction",
-      description: "Turnkey multi-story residential apartment development featuring ground stilt parking, spacious residential units, earthquake-resistant RCC frame, cantilevered glass balconies, and modern exterior elevation.",
-      scope: ["Foundation & Plinth", "RCC Structural Frame", "Floor Slabs & Staircase", "Elevation & Finishing"],
-      status: "Demonstration Concept",
-      year: "2025",
-      isDemo: true
+      categoryLabel: "Residential Construction",
+      description:
+        "A contemporary multi-level residential building featuring modern architectural detailing, spacious balconies, a pergola terrace and carefully coordinated exterior finishes.",
+      scope: ["RCC Structural Frame", "Exterior Finishes", "Terrace Pergola"],
+      image: "/images/projects/featured-residence.jpg",
+      status: "Verified Project",
+      year: "",
+      isDemo: false,
     },
     {
       id: "proj-2",
-      title: "The Courtyard Modern Independent House",
+      title: "Multi-Story Residential Building",
       category: "construction",
-      categoryLabel: "Independent Multi-Floor House",
-      description: "Contemporary multi-level private residence with covered parking entrance, cantilevered box balconies with teakwood louvers, terrace garden pergola, and custom architectural joinery.",
-      scope: ["Architectural Plans", "Structural RCC Frame", "Modern Facade Finishes", "Terrace Pergola"],
-      status: "Demonstration Concept",
-      year: "2025",
-      isDemo: true
+      categoryLabel: "Residential Construction",
+      description:
+        "A multi-story residential building featuring glass-railing balconies, textured exterior finishes, and covered stilt parking.",
+      scope: ["Civil Structure", "Glass Balconies", "Exterior Elevation"],
+      image: "/images/hero-residential-building.jpg",
+      status: "Verified Project",
+      year: "",
+      isDemo: false,
     },
     {
       id: "proj-3",
-      title: "Contemporary Residential Living & Spatial Interiors",
-      category: "interiors",
-      categoryLabel: "Residential Interiors",
-      description: "High-end apartment interior transformation featuring gypsum false ceilings with warm cove lighting, teak flutter boards, Italian vitrified flooring, and bespoke modular cabinetry.",
-      scope: ["False Ceilings", "Flutter Boards", "Flooring", "Custom Furniture", "Electrical Work"],
-      status: "Demonstration Concept",
-      year: "2024",
-      isDemo: true
-    },
-    {
-      id: "proj-4",
-      title: "Vaishnavi Enclave Residential Project",
+      title: "Residential Apartment Building",
       category: "construction",
-      categoryLabel: "Apartment Construction",
-      description: "Turnkey residential apartment development progressing through deep foundation, RCC column grid, floor slabs, AAC block masonry, and exterior weather-coat elevation.",
-      scope: ["Civil Execution", "Structural Slabs", "Brickwork & Masonry", "Site Supervision"],
-      status: "Demonstration Concept",
-      year: "2024",
-      isDemo: true
+      categoryLabel: "Construction",
+      description:
+        "A multi-story white residential apartment building featuring fluted vertical pilasters, recessed balconies, and stilt-level parking.",
+      scope: ["RCC Structural Frame", "Exterior Elevation", "Stilt Parking"],
+      image: "/images/construction/construction-09.jpg",
+      status: "Verified Project",
+      year: "",
+      isDemo: false,
     },
-    {
-      id: "proj-5",
-      title: "Vcube Residency Architectural Signage & Branding",
-      category: "branding",
-      categoryLabel: "Residential Community Branding",
-      description: "Complete architectural identity package for residential apartment community: 3D illuminated entrance gate emblem, floor wayfinding directories, and UV solar sun control window films.",
-      scope: ["External Signage", "3D Illuminated Logos", "Internal Wayfinding", "Sun Control Films"],
-      status: "Demonstration Concept",
-      year: "2024",
-      isDemo: true
-    },
-    {
-      id: "proj-6",
-      title: "Arcadia Boutique Commercial & Retail Hub",
-      category: "construction",
-      categoryLabel: "Commercial Development (Secondary)",
-      description: "A 3-storey boutique commercial and retail building featuring exterior ACP cladding, ground floor double-height showroom glazing, and illuminated corporate signage.",
-      scope: ["Structural Work", "ACP Facade Cladding", "Commercial Glazing", "External Signage"],
-      status: "Demonstration Concept",
-      year: "2024",
-      isDemo: true
-    }
-  ]
+  ],
 };
 
 // WhatsApp Link Generator Helper

@@ -213,7 +213,7 @@ export function HeroSection() {
             <div className="relative h-[52vh] min-h-[320px] sm:h-[60vh] lg:h-[calc(100vh-11rem)] lg:min-h-[480px] lg:max-h-[760px] rounded-2xl overflow-hidden shadow-xl shadow-black/10 bg-[#EAE6DD]">
               <div className="absolute inset-0 origin-center transform-gpu hero-ken-burns">
                 <Image
-                  src="/images/hero-indian-morning.webp"
+                  src="/images/hero-residential-building.jpg"
                   alt="Contemporary Indian architectural development under morning sunlight showcasing civil construction, turnkey interiors, and architectural branding"
                   fill
                   priority

@@ -37,6 +37,13 @@ html {
   background-color: #FFFFFF;
   color: #252525;
   overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Ensure sticky navbar doesn't cover section headings when jumping to anchors */

@@ -7,6 +7,7 @@ import { SITE_CONFIG } from "@/config/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { ConstructionGallerySection } from "@/components/construction/ConstructionGallerySection";
 
 export const metadata: Metadata = {
   title: "Construction Services | Turnkey Civil & Structural Engineering",
@@ -200,6 +201,8 @@ export default function ConstructionServicePage() {
             />
           </div>
         </ScrollReveal>
+
+        <ConstructionGallerySection />
       </div>
     </div>
   );
