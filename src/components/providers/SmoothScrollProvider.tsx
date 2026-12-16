@@ -32,6 +32,15 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   const [lenisState, setLenisState] = useState<Lenis | null>(null);
   const pathname = usePathname();
   const prevPathnameRef = useRef<string>(pathname);
+  const isPopStateRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    const onPopState = () => {
+      isPopStateRef.current = true;
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
 
   useEffect(() => {
     // Check for reduced motion preference
@@ -143,40 +152,42 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     };
   }, []);
 
-  // Handle route transitions
+  // Handle route transitions on both mobile (native) and desktop (Lenis)
   useEffect(() => {
     const isNewRoute = prevPathnameRef.current !== pathname;
     prevPathnameRef.current = pathname;
 
-    if (isNewRoute && lenisRef.current) {
-      // If navigating to a new route without a hash, reset scroll position cleanly
-      if (typeof window !== "undefined") {
-        const hash = window.location.hash;
-        if (hash) {
-          setTimeout(() => {
-            const targetEl = document.querySelector(hash);
-            if (targetEl && lenisRef.current) {
-              lenisRef.current.scrollTo(targetEl as HTMLElement, {
-                offset: -80,
-                immediate: false,
-                duration: 0.9,
-              });
-            }
-          }, 150);
+    if (!isNewRoute) return;
+
+    // Preserve native browser scroll restoration on Back/Forward navigation
+    if (isPopStateRef.current) {
+      isPopStateRef.current = false;
+      return;
+    }
+
+    const hash = window.location.hash;
+    if (hash) {
+      const targetEl = document.querySelector(hash);
+      if (targetEl) {
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(targetEl as HTMLElement, {
+            offset: -80,
+            immediate: false,
+            duration: 0.9,
+          });
         } else {
-          // New route starts at the top
-          lenisRef.current.scrollTo(0, { immediate: true });
-          window.scrollTo(0, 0);
+          const top = targetEl.getBoundingClientRect().top + window.pageYOffset - 80;
+          window.scrollTo({ top, behavior: "smooth" });
         }
       }
-
-      // Refresh ScrollTrigger after route has mounted
-      const refreshTimeout = setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 250);
-
-      return () => clearTimeout(refreshTimeout);
+    } else {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true });
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
+
+    ScrollTrigger.refresh();
   }, [pathname]);
 
   const scrollTo = (
