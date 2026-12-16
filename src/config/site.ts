@@ -393,9 +393,9 @@ export const SITE_CONFIG = {
       category: "construction",
       categoryLabel: "Residential Construction",
       description:
-        "A multi-story residential building featuring glass-railing balconies, textured exterior finishes, and covered stilt parking.",
-      scope: ["Civil Structure", "Glass Balconies", "Exterior Elevation"],
-      image: "/images/hero-residential-building.jpg",
+        "A multi-story residential building with yellow accent bands, grey stone-effect cladding and a gated entrance.",
+      scope: ["Civil Structure", "Stone Cladding", "Exterior Elevation"],
+      image: "/images/construction/construction-07.jpg",
       status: "Verified Project",
       year: "",
       isDemo: false,

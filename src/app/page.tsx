@@ -1,47 +1,75 @@
 import React from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { HeroSection } from "@/components/home/HeroSection";
-import { AboutSection } from "@/components/home/AboutSection";
 import { ServicesPreviewSection } from "@/components/home/ServicesPreviewSection";
-import { ProcessTimelineSection } from "@/components/home/ProcessTimelineSection";
-import { ArchitecturalVisionSection } from "@/components/home/ArchitecturalVisionSection";
-import { ProjectsSection } from "@/components/home/ProjectsSection";
 import { WhyChooseSection } from "@/components/home/WhyChooseSection";
-import { ClientsSection } from "@/components/home/ClientsSection";
-import { ProjectQueriesSection } from "@/components/home/ProjectQueriesSection";
-import { ContactSection } from "@/components/home/ContactSection";
+import { ProjectsSection } from "@/components/home/ProjectsSection";
+import { ProcessTimelineSection } from "@/components/home/ProcessTimelineSection";
 
 export default function HomePage() {
   return (
     <div className="w-full flex flex-col">
-      {/* 1. Cinematic Architectural Hero */}
+      {/* SECTION 01 — HERO (1 photograph) */}
       <HeroSection />
 
-      {/* 2. About Vcube (Warm Ivory Asymmetrical Composition) */}
-      <AboutSection />
+      {/* SECTION 02 — ABOUT VCUBE (typography only, no photographs) */}
+      <section
+        id="about"
+        className="w-full py-16 lg:py-24 bg-[#FAF9F6] text-[#252525] border-t border-[#C5A253]/20"
+      >
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
+          <div className="max-w-3xl space-y-5">
+            <div className="flex items-center gap-3">
+              <span className="h-px w-8 bg-[#C5A253]" />
+              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#A48337]">
+                ABOUT VCUBE
+              </span>
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#252525] leading-[1.12]">
+              BUILDING SPACES. CREATING VALUE.
+            </h2>
+            <p className="text-base sm:text-lg font-medium text-[#555555] leading-relaxed max-w-2xl">
+              Vcube Infra Projects brings civil construction, bespoke interiors, and architectural branding together under one roof—delivering residential and commercial spaces with single-point accountability from foundation to handover.
+            </p>
+          </div>
+        </div>
+      </section>
 
-      {/* 3. Our Services */}
+      {/* SECTION 03 — OUR SERVICES (3 division photographs) */}
       <ServicesPreviewSection />
 
-      {/* 3b. How We Work Process Timeline */}
-      <ProcessTimelineSection />
-
-      {/* 4. Built With Vision. Executed With Precision. (Editorial Architectural Photography Showcase) */}
-      <ArchitecturalVisionSection />
-
-      {/* 5. Featured Projects (Warm Ivory Portfolio with Working Filters) */}
-      <ProjectsSection limit={6} />
-
-      {/* 6. Why Choose Vcube (Driven by Design. Built on Trust.) */}
+      {/* SECTION 04 — WHY VCUBE (minimal line icons, no photographs) */}
       <WhyChooseSection />
 
-      {/* 7. Clients & Enterprise Partners */}
-      <ClientsSection />
+      {/* SECTION 05 — FEATURED PROJECTS (3 verified project photographs) */}
+      <ProjectsSection limit={3} />
 
-      {/* 8. Project Enquiry (Have a Project in Mind? - WhatsApp & Quote) */}
-      <ProjectQueriesSection />
+      {/* SECTION 06 — OUR PROCESS (4-step timeline, no photographs) */}
+      <ProcessTimelineSection />
 
-      {/* 9. Contact & Location */}
-      <ContactSection />
+      {/* SECTION 07 — FINAL CTA */}
+      <section className="w-full py-20 lg:py-28 bg-[#FFFFFF] text-[#252525] border-t border-[#C5A253]/20">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12 text-center">
+          <div className="max-w-2xl mx-auto space-y-6">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#252525]">
+              LET&apos;S BUILD SOMETHING MEANINGFUL.
+            </h2>
+            <p className="text-base font-medium text-[#555555] leading-relaxed">
+              Have a residential, commercial or interior project in mind? Let&apos;s discuss how Vcube can bring your vision to life.
+            </p>
+            <div className="pt-2">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#C5A253] px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-md transition-all duration-300 hover:bg-[#A48337] hover:shadow-lg"
+              >
+                <span>DISCUSS YOUR PROJECT</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

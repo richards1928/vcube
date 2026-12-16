@@ -40,7 +40,7 @@ export function ProjectsSection({
   // Map high-performance WebP imagery to residential and commercial projects
   const projectImages: Record<string, string> = {
     "proj-1": "/images/projects/featured-residence.jpg",
-    "proj-2": "/images/hero-residential-building.jpg",
+    "proj-2": "/images/construction/construction-07.jpg",
     "proj-3": "/images/construction/construction-09.jpg",
   };
 
