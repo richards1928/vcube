@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/clients" },
   title: "Enterprise Client Network | Vcube Infra Projects",
   description:
     "Building lasting partnerships through trust, precision and consistently delivered infrastructure solutions across Hyderabad and Telangana.",

@@ -6,6 +6,7 @@ import { SITE_CONFIG } from "@/config/site";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/queries" },
   title: "Project Queries & Instant WhatsApp Consultation",
   description:
     "Submit your construction, interior fit-out, or architectural branding inquiry directly to Vcube Infra Projects with automatic pre-filled WhatsApp messaging.",

@@ -1,5 +1,12 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 import { ArrowRight } from "lucide-react";
 import { HeroSection } from "@/components/home/HeroSection";
 import { ServicesPreviewSection } from "@/components/home/ServicesPreviewSection";

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services/branding" },
   title: "Branding Solutions | Glass Films, Wall Graphics, Wallpapers & Signages",
   description:
     "Explore Vcube Infra Projects branding solutions: Glass Films, Wall Graphics, Wallpapers, Internal Signages, and External Signages.",

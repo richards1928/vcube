@@ -35,7 +35,7 @@ export const SITE_CONFIG = {
   legalName: "Vcube Infra Projects",
   tagline: "FROM FOUNDATION TO FORM",
   description: "Specialists in residential apartment construction, multi-level independent houses, commercial structures, turnkey interiors, and architectural branding.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://vcubeinfra.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.vcubeinfraprojects.com",
   
   // WhatsApp & Communication Configuration
   // Configurable phone number with country code (no spaces/symbols for API)

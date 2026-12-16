@@ -10,6 +10,7 @@ import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { ConstructionGallerySection } from "@/components/construction/ConstructionGallerySection";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services/construction" },
   title: "Construction Services | Turnkey Civil & Structural Engineering",
   description:
     "End-to-end structural construction by Vcube Infra Projects: Estimations, Construction Development, Plans, Structural Work, and Meticulous Execution.",

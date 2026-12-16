@@ -53,6 +53,23 @@ export function generateStaticParams() {
   return Object.keys(CATEGORY_MAP).map((category) => ({ category }));
 }
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ category: string }>;
+}) {
+  const { category } = await params;
+  const config = CATEGORY_MAP[category];
+  if (!config) return {};
+  return {
+    title: config.title,
+    description: config.description,
+    alternates: {
+      canonical: `/services/branding/${category}`,
+    },
+  };
+}
+
 export default async function BrandingCategoryPage({
   params,
 }: {

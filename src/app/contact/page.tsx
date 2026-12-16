@@ -4,6 +4,7 @@ import { ContactSection } from "@/components/home/ContactSection";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact Us | Office & Project Inquiries",
   description:
     "Get in touch with Vcube Infra Projects for civil construction estimations, interior fit-outs, and environmental branding.",

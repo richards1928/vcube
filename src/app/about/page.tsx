@@ -7,6 +7,7 @@ import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About Us | Engineering Precision & Architecture",
   description:
     "Learn about Vcube Infra Projects — an integrated architectural infrastructure company uniting civil construction, interior fit-outs, and environmental branding.",

@@ -49,6 +49,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.vcubeinfraprojects.com"),
   title: {
     default: "Vcube Infra Projects | From Foundation to Form",
     template: "%s | Vcube Infra Projects",
@@ -72,7 +73,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Vcube Infra Projects | Architectural Construction, Interiors & Branding",
     description: "From foundation to form: Structural execution, tailored interior environments, and physical brand identity.",
-    url: "https://vcubeinfra.com",
+    url: "https://www.vcubeinfraprojects.com",
     siteName: "Vcube Infra Projects",
     locale: "en_IN",
     type: "website",

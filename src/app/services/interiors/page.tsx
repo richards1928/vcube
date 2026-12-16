@@ -10,6 +10,7 @@ import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { InteriorsGallerySection } from "@/components/interiors/InteriorsGallerySection";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services/interiors" },
   title: "Interior Services | Architectural Fit-outs & Finishes",
   description:
     "Comprehensive interior solutions by Vcube Infra Projects: False Ceilings, Bespoke Furniture, Luxury Flooring, Electrical MEP, Flutter Boards, Painting, Glass Films, Wallpapers, Foam Boards, Vinyl Stickers, and ACP Cladding.",
